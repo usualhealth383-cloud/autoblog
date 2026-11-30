@@ -6874,7 +6874,7 @@ window.erMemoHtml = function (d) { const E = Array.isArray(d.erNote) ? d.erNote 
 /* ───────── 내 약 소식 (11-27 C1) — 담아 둔 «제품»에 식약처 회수 공지(content/recalls.json)가 걸리면 먼저 알린다.
    회수는 특정 제조번호만이라 「제조번호 확인」으로 말한다. 목록 받은 날을 함께 적는다. 지어낸 예시 없음 — 걸린 것이 없으면 「없어요」. */
 window.myNews = function (compact){
-  const items = takingItems().filter(x => x.pub); const at = D.meta?.recallsAt || '';
+  const all = takingItems(), items = all.filter(x => x.pub), rest = all.filter(x => !x.pub && !x.supp).length; const at = D.meta?.recallsAt || '';
   const hit = items.filter(x => recallNote(x.pub.seq, true, x.pub.full || x.name));
   const href = it => it.pub.seq ? '/pillinfo/' + it.pub.seq : '/me?t=meds';
   if (compact) return hit.length ? lrow(I.alert, `<span class="nw-red">내 약 ${hit.length}가지에 회수 공지</span>`, '일부 제조번호만 — 집에 있는 약을 확인하세요', `go('/news')`) : '';
@@ -6882,7 +6882,7 @@ window.myNews = function (compact){
   return `<section class="sec"><h2>내 약 소식</h2>${atLine}
     ${hit.length ? `<div class="nw-card red"><b>내 약 ${hit.length}가지에 식약처 회수 공지가 있어요</b><p>회수는 일부 제조번호만이에요. 약 상자의 제조번호를 확인해 주세요.</p>
       <ul>${hit.map(it => `<li><a href="#${href(it)}">${esc(it.name)} ›</a></li>`).join('')}</ul></div>`
-    : `<div class="nw-card ok"><b>담아 둔 약${items.length ? '' : '(제품)'}에 회수 공지가 없어요</b><p>${items.length ? `제품으로 담은 ${items.length}가지를 봤어요.` : '약을 제품 이름으로 담으시면 회수 공지가 있는지 봐 드려요.'}</p></div>`}
+    : `<div class="nw-card ok"><b>${items.length ? `제품으로 담은 ${items.length}가지에 회수 공지가 없어요` : '아직 제품 이름으로 담은 약이 없어요'}</b><p>${rest ? `성분·종류로 담은 ${rest}가지는 제품을 몰라 회수 공지를 볼 수 없어요. 약봉투 사진으로 담으시면 함께 봐 드려요.` : items.length ? '' : '회수는 제품마다 나와요. 약봉투 사진이나 제품 이름으로 담으시면 봐 드려요.'}</p></div>`}
     <p class="nw-src">식약처 회수·폐기 공지 목록${at ? ` · ${esc(at)} 받음` : ''} · <a href="https://nedrug.mfds.go.kr/pbp/CCBAI01" target="_blank" rel="noopener">식약처에서 최신 공지 보기 ›</a></p></section>
   <section class="sec"><h2>지금 문 연 약국</h2><div class="rows-l">
     ${lrow(I.clock, '지금 문 연 약국 찾기', '응급의료포털(국립중앙의료원)', `window.open('${GO_LINK.open[0]}','_blank','noopener')`)}
@@ -7774,7 +7774,7 @@ ${ext('기내칸')}`, 'sphone')}
    맨 위 「지금 챙기실 만한 것」은 내 약 개수·나이로 고른다: 약 5가지 이상이면 다제약물 관리 먼저. */
 const SUP_DAY = '2026-11-26';
 const SUP = [
-  { id: 'mymed', n: '내가 먹는 약 한눈에', g: '내 약 확인', what: '병원·약국에서 받은 약 기록을 **한 번에** 볼 수 있어요. 진료 때 보여 드리기 좋아요.', who: '누구나(본인 · 14세 미만 자녀는 보호자가 미리 등록)', where: [['심평원 누리집에서 보기', 'https://www.hira.or.kr/ra/medi/form.do'], ['카카오톡에서 「건강보험심사평가원」 채널']], bring: '휴대폰 본인 인증', src: ['hira_mymed', 'sbs_hira_kakao'], pick: n => n >= 1 },
+  { id: 'mymed', n: '내가 먹는 약 한눈에', g: '내 약 확인', what: '병원·약국에서 받은 약 기록을 **한 번에** 볼 수 있어요. 진료 때 보여 드리기 좋아요.', who: '누구나(본인 · 14세 미만 자녀는 보호자가 미리 등록)', where: [['심평원 누리집에서 보기', 'https://www.hira.or.kr/rb/dur/form.do?pgmid=HIRAA050300000100'], ['카카오톡에서 「건강보험심사평가원」 채널']], bring: '휴대폰 본인 인증', src: ['hira_mymed', 'sbs_hira_kakao'], pick: n => n >= 1 },
   { id: 'multi', n: '다제약물 관리(올바른 약물 이용 지원)', g: '약이 많을 때', what: '의사·약사·간호사가 집이나 약국에서 **드시는 약을 함께 점검**하고 상담해 드려요(최대 4번).', who: '만성질환이 있고 늘 드시는 약 성분이 **10가지 이상**인 분(공단 2023년 안내 기준). 병원에서 하는 곳은 65세 이상 위주예요.', where: [['국민건강보험공단 고객센터', 'tel:15771000', '1577-1000']], bring: '드시는 약 봉투나 약 목록', note: '시범사업이라 하는 지역·병원이 정해져 있어요. 사는 곳에서 되는지 먼저 물어보세요.', src: ['nhis_polypharm'], pick: (n, sr) => n >= 5 || (sr && n >= 3) },
   { id: 'harm', n: '의약품 부작용 피해구제', g: '부작용 피해', what: '정해진 대로 쓴 약 때문에 입원·장애·사망 피해를 입으면 **진료비(최대 3,000만 원)**·장애·사망 보상금·장례비를 받을 수 있어요.', who: '2014년 12월 19일 이후 생긴 피해. 국가예방접종·의료사고 등은 빠져요.', when: '진료비는 진료일부터, 보상금·장례비는 장애·사망일부터 **5년 안**', where: [['한국의약품안전관리원', 'tel:16446223', '1644-6223'], ['의약품안전나라에서 신청', 'https://nedrug.mfds.go.kr']], bring: '먼저 전화로 상담하면 필요한 서류를 알려 줘요', src: ['mfds_harm2024', 'korea_harm'], pick: () => (ME.ae || []).length > 0 },
   { id: 'cap', n: '본인부담상한제', g: '병원비·약값', what: '1년 동안 낸 건강보험 본인부담금이 소득 구간별 상한을 넘으면 **넘은 만큼 돌려받아요**.', who: '건강보험 가입자 누구나 — 대상이면 공단이 안내문을 보내요', where: [['국민건강보험공단 고객센터', 'tel:15771000', '1577-1000']], bring: '안내문을 받으면 그대로 신청', note: '2026년 구간별 금액은 공단 원문으로 다시 확인 중이에요.', src: ['nhis_cap'], pick: n => n >= 5 },
