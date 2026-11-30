@@ -7,7 +7,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=str(D))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{srv.server_address[1]}/'
-import datetime; T = datetime.date.today().isoformat()
+import datetime; T = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date().isoformat()
 ME = {'age': 'senior', 'kidney': True, 'taking': ['ibuprofen', 'naproxen', 'acetaminophen', 'cls:bp.arb', 'omeprazole', 'supp:calcium', 'pub:199902738'],
       'pub': {'pub:199902738': {'name': '에스로반연고', 'full': '에스로반연고(무피로신)', 'ingr': '무피로신', 'rx': '', 'seq': '199902738'}},
       'where': {'ibuprofen': '사랑정형외과', 'naproxen': '튼튼내과', 'cls:bp.arb': '튼튼내과'},

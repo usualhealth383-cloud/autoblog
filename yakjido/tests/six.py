@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         for p in common(b, 'D1 빈 약통', {}, '/map', '.empty'): ok(True, 'D1: 약 없을 때 안내')
         align('D1', ME6, '/map')
 
-    TODAY = __import__('datetime').date.today().isoformat()
+    import datetime as _dt; TODAY = (_dt.datetime.utcnow() + _dt.timedelta(hours=9)).date().isoformat()   # 화면은 서울 시각
     if not ONLY or 'D2' in ONLY:
         for me, h, nm in [({'age': 'adult'}, '/drug/ibuprofen?full=1', 'D2 자세히'), ({'age': 'senior'}, '/drug/ibuprofen', 'D2 간단히')]:
             for p in common(b, nm, me, h, '.wg', 'six-D2.png' if 'full' in h else None):
@@ -88,10 +88,28 @@ with sync_playwright() as pw:
         for p in common(b, 'C1 걸림', rec, '/news', '.nw-card', 'six-C1.png'):
             r = p.evaluate("()=>({red:!!document.querySelector('.nw-card.red'),src:document.querySelector('.nw-src').innerText})")
             ok(r['red'] and '받음' in r['src'], f'C1: 회수 공지 알림 · 「{r["src"][:30]}」')
-        for p in common(b, 'C1 홈', rec, '/home', '.hr2'):
-            ok(p.evaluate("/회수 공지/.test(document.querySelector('.hr2').innerText)"), 'C1: 홈 내 약 줄에 회수 공지')
+        for p in common(b, 'C1 홈', rec, '/home', '.ht'):
+            ok(p.evaluate("/회수 공지/.test((document.querySelector('.ht-news')||{}).innerText||'')"), 'C1: 홈 오늘 칸에 내 약 소식(회수 공지)')
         for p in common(b, 'C1 없음', {'taking': ['acetaminophen']}, '/news', '.nw-card'):
             ok(p.evaluate("!!document.querySelector('.nw-card.ok')&&!document.querySelector('.nw-card.red')"), 'C1: 걸린 것 없으면 없다고만(지어낸 예시 없음)')
         align('C1', rec, '/news')
+
+    if not ONLY or 'H' in ONLY:
+        c = b.new_context(locale='ko-KR', timezone_id='Asia/Seoul', viewport={'width': 390, 'height': 844})
+        c.clock.set_fixed_time('2026-11-30T14:00:00+09:00')
+        def home(me, extra=''):
+            c.clear_cookies(); p = c.new_page(); err = []; p.on('pageerror', lambda e: err.append(str(e)))
+            p.add_init_script("localStorage.clear();" + seed(me) + extra); p.goto(URL + '#/home'); p.wait_for_selector('.ht, .ha', timeout=20000, state='attached'); p.wait_for_timeout(900)
+            r = p.evaluate("()=>({start:!!document.querySelector('.ht-start'),btn:document.querySelectorAll('.ht-start button').length,rows:!!document.querySelector('.hr2'),sched:/먹는 시간 정하기/.test((document.querySelector('.ht')||{}).innerText||''),miss:!!document.querySelector('.ht-miss'),news:!!document.querySelector('.ht-news'),fam:!!document.querySelector('.ht-fam'),sw:document.documentElement.scrollWidth})")
+            r['err'] = err; p.close(); return r
+        r = home({})
+        ok(r['start'] and r['btn'] == 1 and not r['rows'] and not r['err'], f'H 약 없음: 약봉투 사진으로 시작 단추 하나만 ({r})')
+        r = home({'taking': ['acetaminophen']})
+        ok(r['sched'] and not r['start'], 'H 시간 없음: 먹는 시간 정하기')
+        me = {'taking': ['ibuprofen', 'naproxen', 'omeprazole'], 'sched': {'omeprazole': ['07:30', '19:00'], 'ibuprofen': ['13:00']}, 'taken': {}}
+        prof = "localStorage.setItem('yakjido.profiles.v1',JSON.stringify({active:'me',list:[{id:'me',name:'나'},{id:'mom',name:'어머니'}]}));localStorage.setItem('yakjido.me.v1@mom',JSON.stringify({taking:['omeprazole'],sched:{omeprazole:['08:00']},taken:{}}));"
+        r = home(me, prof)
+        ok(r['miss'] and r['news'] and r['fam'] and r['sw'] <= 390 and not r['err'], f'H 오늘: 놓친 약 {r["miss"]} · 내 약 소식 {r["news"]} · 가족 접힘 {r["fam"]} · 넘침 {r["sw"]}')
+        c.close()
     b.close()
 print('실패', fails); sys.exit(1 if fails else 0)

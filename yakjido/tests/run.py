@@ -1394,7 +1394,8 @@ def main():
         _h = pg.evaluate("""()=>{
           ME.taking=[]; ME.sched={}; ME.taken={}; route();
           /* 11-26 홈 「가」 — 오늘 약 카드는 .ht(먹었어요 = .ht-tick · 다 드심 = .ht-ok) */
-          const none = !document.querySelector('.ht');
+          /* 11-30 현욱님(Main 전달) — 약이 없으면 오늘 약 대신 「약봉투 사진으로 시작」 단추 하나만(.ht-start) */
+          const none = !document.querySelector('.ht:not(.ht-start)') && document.querySelectorAll('.ht-start button').length === 1;
           /* 앞 검사(단추 전부 누르기)가 아세트아미노펜을 담았다 빼면서 «필요할 때만»으로 표시해 둘 수 있다 — 비우고 본다 */
           ME.prn={}; ME.taking=['acetaminophen']; ME.sched={acetaminophen:['00:01']}; ME.taken={}; route();
           const card = document.querySelector('.ht');
@@ -1403,7 +1404,7 @@ def main():
           const ok = !!document.querySelector('.ht-ok');
           ME.taking=[]; ME.sched={}; ME.taken={}; ME.days={}; saveMe();
           return {none, has:!!card, due, ok};}""")
-        if not _h['none']: fails.append('담아 둔 약이 없는데 홈에 「오늘 약」이 뜹니다')
+        if not _h['none']: fails.append('담아 둔 약이 없는데 홈에 「오늘 약」이 뜨거나, 「약봉투 사진으로 시작」 단추 하나가 아닙니다')
         if not _h['has']: fails.append('약을 담고 시간을 골랐는데 홈에 「오늘 약」이 없습니다')
         if not _h['due']: fails.append('드실 시간이 지났는데 홈에서 「드셨어요」를 누를 수 없습니다')
         if not _h['ok']: fails.append('홈에서 「드셨어요」를 눌러도 다 드신 것으로 바뀌지 않습니다')
