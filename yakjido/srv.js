@@ -4399,10 +4399,12 @@ window.언어칸 = function () {
   try { setTimeout(function () { try { rxLoad(); } catch (e) {} }, 0); } catch (e) {}
   function 내약류(류) { var R = (류말.find(function (x) { return x[0] === 류; }) || [])[1]; return R ? takingItems().filter(function (it) { return R.test(it.id + ' ' + it.name); }) : []; }
   function 앞문(t) { return String(t || '').replace(/\*\*/g, '').split(/\s*[(（]/)[0].replace(/[.。\s]+$/, ''); }
-  function 내조건(d) { var fl = activeFlags(), H = []; (d.avoid || []).concat(d.caution || []).forEach(function (a) { if (a && typeof a === 'object' && (a.flags || []).some(function (x) { return fl.indexOf(x) >= 0; })) H.push(a.text); }); return H; }
+  function 내플래그() { var fl = activeFlags().slice(), it = takingItems().map(function (x) { return x.id + ' ' + x.name; }).join(' ');
+    if (/cls:blood|와파린|항응고|피를 묽게/.test(it) && fl.indexOf('anticoag') < 0) fl.push('anticoag'); if (/cls:bp|혈압/.test(it) && fl.indexOf('heart') < 0) fl.push('heart'); if (/cls:dm|당뇨/.test(it) && fl.indexOf('diabetes') < 0) fl.push('diabetes'); return fl; }
+  function 내조건(d) { var fl = 내플래그(), H = []; (d.avoid || []).concat(d.caution || []).forEach(function (a) { if (a && typeof a === 'object' && (a.flags || []).some(function (x) { return fl.indexOf(x) >= 0; })) H.push({ t: a.text, k: (a.flags || []).indexOf('anticoag') >= 0 ? 0 : 1 }); }); return H.sort(function (p, q) { return p.k - q.k; }).map(function (x) { return x.t; }); }   /* 피 묽게 하는 약 문구가 먼저(12-01 Main) */
   function 시각더하기(h) { var n = new Date(Date.now() + h * 3600000); return (n.getHours() < 12 ? '오전 ' : '오후 ') + ((n.getHours() % 12) || 12) + '시' + (n.getMinutes() ? ' ' + n.getMinutes() + '분' : ''); }
   function 첫수(t) { var m = String(t || '').match(/(\d+(?:\.\d+)?)/); return m ? +m[1] : null; }
-  function 쪽지말(d) { var E = d && Array.isArray(d.erNote) ? d.erNote : []; return E.length ? '응급실 의사가 덧붙이면 — ' + E.slice(0, 2).map(function (x) { return 앞문(x.h || x.s); }).join(' · ') + '.' : ''; }
+  function 쪽지말(d, t) { var 낱 = String(t || '').match(/[가-힣]{2,}/g) || [], E = (d && Array.isArray(d.erNote) ? d.erNote : []).filter(function (x) { var h = (x.h || '') + ' ' + (x.s || ''); return 낱.some(function (w) { return w.length >= 2 && !/먹어|드셔|돼요|되나|있어|어요|아요|해요|인데|는데/.test(w) && h.indexOf(w.slice(0, 2)) >= 0; }); }); return E.length ? '응급실 의사가 덧붙이면 — ' + E.slice(0, 2).map(function (x) { return 앞문(x.h || x.s); }).join(' · ') + '.' : ''; }
   window.__상담사실 = function (t) { return 상담사실(t); };
   window.약상담 = function (t) {
     var f = 상담사실(t), 문 = [], 근 = [], me = takingItems(), d = f.ids.length ? drug(f.ids[0]) : null, 이름 = d ? ingrName(d) : '';
@@ -4415,9 +4417,10 @@ window.언어칸 = function () {
       if (간 != null && 지난 != null) 첫 += 지난 >= 간 ? '마지막으로 드신 지 ' + Math.round(지난 * 10) / 10 + '시간이 지났으니 지금 드셔도 되는 간격이에요.' : '마지막으로 드신 지 ' + Math.round(지난 * 10) / 10 + '시간이라 ' + Math.round((간 - 지난) * 10) / 10 + '시간 더 기다려 ' + 시각더하기(간 - 지난) + ' 이후에 드세요.';
       else 첫 += '마지막으로 드신 시각을 알면 다음 시각을 계산해 드릴 수 있어요 — 「필요할 때 먹은 기록」에 적어 두시면 다음부터 제가 읽어요.';
       문.push(첫);
-      var 둘 = d.dose.max ? '하루에 넘기지 말 양은 ' + 앞문(d.dose.max) + '이에요.' : '';
+      var mx = String(d.dose.max || ''), 덧 = mx.split('·').slice(1).join('·').trim(), 줄임 = /senior|kidney|liver|alcohol|lvs/.test(내플래그().join(' '));
+      var 둘 = mx ? '하루에 넘기지 말 양은 ' + 앞문(mx) + '이에요.' + (덧 && 줄임 ? ' 다만 ' + 덧.replace(/[.。\s]+$/, '') + '.' : 줄임 ? ' 나이·콩팥·간 상태에 따라 하루 양을 줄여 쓰기도 하니 의사·약사에게 확인하세요.' : '') : '';
       if (오늘.length) 둘 += ' 오늘 기록으로는 ' + 오늘.length + '번 드셨어요(' + 오늘.map(function (x) { return x.t; }).join(', ') + ').';
-      var 조 = 내조건(d); if (조.length) 둘 += ' 적어 두신 내 정보로 보면 — ' + 앞문(조[0]) + '.';
+      var 조 = 내조건(d); if (조.length) 둘 += ' ' + 이름 + ' 설명서에는 적어 두신 내 상태와 관련해 이런 말도 있어요 — ' + 앞문(조[0]) + '.';
       if (둘) 문.push(둘.trim());
       근거(d);
     }
@@ -4426,11 +4429,13 @@ window.언어칸 = function () {
     if (f.같이 && !후보.length && /감기약|종합감기|코감기|기침약/.test(t)) 후보 = ['pseudoephedrine', 'ibuprofen', 'chlorpheniramine', 'acetaminophen'].map(drug).filter(Boolean);
     if ((f.같이 || f.류.length) && 후보.length && me.length) {
       var 걸림 = [], 괜찮음 = [];
-      후보.forEach(function (x) { var R = ixRun([x]), H = R.hits.filter(function (h) { return h.r.lv !== 'info' && h.items.some(function (i) { return i.from === '지금 보는 약'; }); });
-        if (H.length) 걸림.push({ x: x, h: H[0] }); else 괜찮음.push(x); 근거(x); });
+      후보.forEach(function (x) { var R = ixRun([x]), H = R.hits.filter(function (h) { return h.r.lv !== 'info' && h.items.some(function (i) { return i.from === '지금 보는 약'; }); }).sort(function (p, q) { return (p.r.lv === 'stop' ? 0 : 1) - (q.r.lv === 'stop' ? 0 : 1); });
+        if (H.length) 걸림.push({ x: x, h: H[0], hs: H }); else 괜찮음.push(x); 근거(x); });
+      걸림.sort(function (p, q) { return (p.h.r.lv === 'stop' ? 0 : 1) - (q.h.r.lv === 'stop' ? 0 : 1); });
       var 내 = me.slice(0, 4).map(function (it) { return String(it.name).split(' (')[0]; }).join(' · ');
-      if (걸림.length) 문.push('지금 담아 두신 약(' + 내 + ')과 견줘 보면, ' + 걸림.map(function (g) { return ingrName(g.x) + '은 「' + g.h.r.t + '」'; }).join(', ') + ' — 이 성분이 든 감기약·진통제는 피하시는 게 좋아요.' + (걸림[0].h.r.do ? ' ' + 앞문(걸림[0].h.r.do) + '.' : ''));
-      if (괜찮음.length) 문.push(괜찮음.map(ingrName).join(' · ') + '은 담아 두신 약과 따로 걸리는 규칙이 없어요. 그래도 약국에서 ‘지금 먹는 약’을 보여 주고 고르세요.');
+      if (걸림.length) 문.push('지금 담아 두신 약(' + 내 + ')과 견줘 보면, ' + 걸림.map(function (g) { return ingrName(g.x) + '은 「' + g.hs.slice(0, 2).map(function (h) { return h.r.t; }).join('」·「') + '」'; }).join(', ') + ' — 이 성분이 든 감기약·진통제는 피하시는 게 좋아요.' + (걸림[0].h.r.do ? ' ' + 앞문(걸림[0].h.r.do) + '.' : ''));
+      if (괜찮음.length) { var 덧말 = 괜찮음.map(function (x) { var c = 내조건(x); return c.length ? ingrName(x) + ' — ' + 앞문(c[0]) : ''; }).filter(Boolean);
+        문.push(괜찮음.map(ingrName).join(' · ') + '은 담아 두신 약과 겹치는 규칙은 없어요.' + (덧말.length ? ' 다만 설명서에 이런 말이 있어요: ' + 덧말.join(' / ') + '.' : '') + ' 약국에서 ‘지금 먹는 약’을 보여 주고 고르세요.'); }
     }
     /* ③ 깜빡했어요 */
     if (f.깜빡) { var 시 = me.filter(function (it) { return schedOf(it.id, it).length; }); 문.push((시.length ? '알림을 정해 두신 약(' + 시.slice(0, 3).map(function (it) { return String(it.name).split(' (')[0]; }).join(' · ') + ')은 ' : '대부분의 약은 ') + medMiss(시[0] || me[0] || {}) ); }
@@ -4440,7 +4445,7 @@ window.언어칸 = function () {
       if (f.류.indexOf('항생제') >= 0 && !후보.length) { 문.push('항생제는 종류에 따라 술을 반드시 피해야 하는 것도 있어요(예: 메트로니다졸 계열은 같이 마시면 심하게 토하고 얼굴이 붉어질 수 있어요). 드시는 항생제 이름을 약봉투에서 확인하고, 약사에게 술을 마셔도 되는지 물어보세요. 감염이 낫는 동안에는 쉬는 쪽이 회복에 좋아요.'); if (근.indexOf('fda_metronidazole_label') < 0) 근.push('fda_metronidazole_label'); if (술줄.length) 문.push('지금 담아 두신 다른 약 가운데 술 문구가 있는 것: ' + 술줄.slice(0, 2).join(' / ') + '.'); }
       else 문.push(술줄.length ? '술과 관련해 약 설명서에 적힌 것은 이래요: ' + 술줄.slice(0, 3).join(' / ') + '.' : '드시는 약 설명서에 술 문구가 따로 없더라도, 약을 드시는 동안 술은 약효·부작용을 바꿀 수 있어요. 처방한 곳·약사에게 약 이름으로 확인하세요.'); }
     /* ⑤ 임신·수유 */
-    if ((f.임신 || f.수유) && f.ids.length) f.ids.map(drug).filter(Boolean).forEach(function (x) { var 글 = f.임신 ? x.pregnancy : (x.lact || x.pregnancy); if (글) { 문.push(ingrName(x) + (f.임신 ? (f.몇주 ? ' — 임신 ' + f.몇주 + '주에는' : ' — 임신 중에는') : ' — 수유 중에는') + ' 설명서·지침이 이렇게 말해요: ' + 앞문(글) + '.'); 근거(x); } });
+    if ((f.임신 || f.수유) && f.ids.length) f.ids.map(drug).filter(Boolean).sort(function (p, q) { return (/1차/.test(q.pregnancy || '') ? 1 : 0) - (/1차/.test(p.pregnancy || '') ? 1 : 0); }).forEach(function (x) { var 글 = f.임신 ? x.pregnancy : (x.lact || x.pregnancy); if (글) { 문.push(ingrName(x) + (f.임신 ? (f.몇주 ? ' — 임신 ' + f.몇주 + '주에는' : ' — 임신 중에는') : ' — 수유 중에는') + ' 설명서·지침이 이렇게 말해요: ' + 앞문(글) + '.'); 근거(x); } });
     /* ⑥ 아이 몸무게 */
     var 아이kg = f.kg || (ME.child && +ME.child.weight) || null;
     if (f.아이 && d && d.dose && d.dose.child && 아이kg) { var mm = String(d.dose.child).match(/1\s*kg당\s*(\d+)\s*~\s*(\d+)\s*mg/);
@@ -4449,12 +4454,13 @@ window.언어칸 = function () {
         if (f.쪼개) 문.push('어른 알약을 쪼개면 양이 들쭉날쭉하고, 서방정(이알·ER)은 쪼개면 약이 한꺼번에 나와서 안 돼요. 아이용 시럽이나 아이 함량 약으로 드리세요.'); 근거(d); } }
     /* ⑦ 약 먹고 생긴 증상 — 바로 병원 / 다음 진료 때 */
     if (f.증상 && !f.또) { var 대상 = (f.류.length ? 내약류(f.류[0]) : []).map(function (it) { return it.d; }).filter(Boolean); if (!대상.length && d) 대상 = [d];
-      if (!대상.length && f.류.length) { var G1 = 길잡이(f.류[0]); if (G1 && (G1.er || []).length) { 문.push((G1.title || '').replace(/ 드시는 분께$/, '') + ' 드시면서 이런 게 보이면 바로 응급실·119예요: ' + G1.er.map(function (e) { return 별뺌(e.t); }).join(' / ') + '.'); 문.push('이 신호가 없더라도 피·증상이 멈추지 않거나 자꾸 되풀이되면 오늘 처방한 곳에 연락하세요. 약을 스스로 끊지는 마세요.'); G1.er.forEach(function (e) { (e.src || []).slice(0, 1).forEach(function (q) { if (근.indexOf(q) < 0) 근.push(q); }); }); } }
+      if (f.류[0] === '항응고' && /피|출혈|멍/.test(t)) { 문.push('와파린 같은 피 묽게 하는 약을 드시는 중에 잇몸 피나 멍이 잦아지면 약이 세게 듣고 있다는 신호일 수 있어요. 오늘 처방한 곳에 연락해 피검사(피가 굳는 정도 — INR)를 당겨 받으세요. 약은 스스로 끊거나 줄이지 마세요.'); if (근.indexOf('mfds_rx_warfarin') < 0) 근.push('mfds_rx_warfarin'); }
+      if (!대상.length && f.류.length) { var G1 = 길잡이(f.류[0]); if (G1 && (G1.er || []).length) { 문.push((G1.title || '').replace(/ 드시는 분께$/, '') + ' 드시면서 이런 게 보이면 바로 응급실·119예요: ' + G1.er.map(function (e) { return 별뺌(e.t); }).join(' / ') + '.'); var 조심 = (G1.otc || []).slice(0, 4).map(function (o) { return o.n; }).filter(Boolean); if (조심.length) 문.push('최근에 새로 드시기 시작한 약·영양제가 있는지도 확인해 보세요. 이 약과 같이 조심할 것: ' + 조심.join(' · ') + '.'); else 문.push('이 신호가 없더라도 증상이 멈추지 않거나 자꾸 되풀이되면 오늘 처방한 곳에 연락하세요. 약을 스스로 끊지는 마세요.'); G1.er.forEach(function (e) { (e.src || []).slice(0, 1).forEach(function (q) { if (근.indexOf(q) < 0) 근.push(q); }); }); } }
       대상.slice(0, 1).forEach(function (x) { var st = (x.stop || []).slice(0, 3).map(앞문), se = (x.sideEffects || []).slice(0, 3).map(앞문);
         if (st.length) 문.push(ingrName(x) + '을 드시면서 이런 게 보이면 약을 멈추고 바로 진료나 119예요: ' + st.join(' / ') + '.');
         if (se.length) 문.push('이런 정도는 흔한 불편이라 계속되면 다음 진료 때 말씀하세요: ' + se.join(' / ') + '.'); 근거(x); }); }
     if (!문.length) return null;
-    var 쪽 = f.임신 || f.수유 ? '' : 쪽지말(d); if (쪽) 문.push(쪽);
+    var 쪽 = f.임신 || f.수유 ? '' : 쪽지말(d, t); if (쪽) 문.push(쪽);
     return { 문: 문.slice(0, 6), 근: 근 };
   };
   function 답짓기(t) {
