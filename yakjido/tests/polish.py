@@ -17,7 +17,7 @@ MOM = {'age': 'senior', 'taking': ['cls:chol.statin'], 'sched': {'cls:chol.stati
 SEED = ("localStorage.setItem('yakjido.hello.v1','1');localStorage.setItem('yakjido.consent.v1',JSON.stringify({v:'2026-10-20',at:'2026-10-14',terms:1,privacy:1}));"
         f"localStorage.setItem('yakjido.me.v1',{json.dumps(json.dumps(ME))});localStorage.setItem('yakjido.me.v1@mom',{json.dumps(json.dumps(MOM))});"
         "localStorage.setItem('yakjido.profiles.v1',JSON.stringify({active:'me',list:[{id:'me',name:'나'},{id:'mom',name:'어머니'}]}));")
-SCREENS = sys.argv[1:] or ['/home', '/map', '/me?t=meds', '/people', '/drug/ibuprofen?full=1', '/drug/ibuprofen', '/visit?s=fever', '/news', '/support']
+SCREENS = sys.argv[1:] or ['/talk?q=타이레놀 먹었는데 또 먹어도 돼요', '/home', '/map', '/me?t=meds', '/people', '/drug/ibuprofen?full=1', '/drug/ibuprofen', '/visit?s=fever', '/news', '/support']
 JS = r"""()=>{const out={aa:[],big:[],list:[],scare:[],junk:0,sw:document.documentElement.scrollWidth};
 const L=c=>{const m=c.match(/[\d.]+/g);if(!m)return null;const [r,g,b,a]=m.map(Number);return {r,g,b,a:a===undefined?1:a}};
 const lum=({r,g,b})=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};

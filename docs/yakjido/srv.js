@@ -4398,7 +4398,7 @@ window.언어칸 = function () {
   function 별뺌(t) { return String(t || '').replace(/\*\*/g, ''); }
   try { setTimeout(function () { try { rxLoad(); } catch (e) {} }, 0); } catch (e) {}
   function 내약류(류) { var R = (류말.find(function (x) { return x[0] === 류; }) || [])[1]; return R ? takingItems().filter(function (it) { return R.test(it.id + ' ' + it.name); }) : []; }
-  function 앞문(t) { return String(t || '').replace(/\*\*/g, '').split(/\s*[(（]/)[0]; }
+  function 앞문(t) { return String(t || '').replace(/\*\*/g, '').split(/\s*[(（]/)[0].replace(/[.。\s]+$/, ''); }
   function 내조건(d) { var fl = activeFlags(), H = []; (d.avoid || []).concat(d.caution || []).forEach(function (a) { if (a && typeof a === 'object' && (a.flags || []).some(function (x) { return fl.indexOf(x) >= 0; })) H.push(a.text); }); return H; }
   function 시각더하기(h) { var n = new Date(Date.now() + h * 3600000); return (n.getHours() < 12 ? '오전 ' : '오후 ') + ((n.getHours() % 12) || 12) + '시' + (n.getMinutes() ? ' ' + n.getMinutes() + '분' : ''); }
   function 첫수(t) { var m = String(t || '').match(/(\d+(?:\.\d+)?)/); return m ? +m[1] : null; }
@@ -4490,7 +4490,7 @@ window.언어칸 = function () {
     if (!r.결) return '<article class="ask-ans"><p class="ask-c">아직 이 질문은 찾지 못했어요. 이렇게 물어보시면 찾을 수 있어요.</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div></article>';
     /* 11-17 주요 단추 하나 + 나머지는 글 링크 */
     var 단 = (r.단 || []).map(function (b, i) { var k = 'a' + 묻기.log.length + '_' + i + '_' + Date.now() % 100000; 묻기.할일[k] = b.할; return i === 0 ? '<button type="button" class="btn" ' + DI('solid') + ' onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + I.chev + '</button>' : '<button type="button" class="ask-link" onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + ' ›</button>'; }).join('');
-    var 상글 = r.상담 ? '<div class="ask-me"><p class="ask-me-h">' + I.user + '<span>내 약·내 기록으로 본 답</span></p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-me-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
+    var 상글 = r.상담 ? '<div class="ask-mine"><p class="ask-mine-h">' + I.user + '<span>내 약·내 기록으로 본 답</span></p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-mine-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
     return '<article class="ask-ans' + (r.위 ? ' warn' : '') + '">' + (r.받 ? '<p class="ask-got">' + esc(r.받) + '</p>' : '') + 상글 + (r.결 ? '<p class="ask-c">' + 짧게(r.결) + '</p>' : '') + ((r.할 || []).length ? '<ol class="ask-do">' + r.할.map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ol>' : '') +
       (단 ? '<div class="ask-act">' + 단 + '</div>' : '') + ((r.칩 || []).length ? '<div class="ask-chips">' + r.칩.map(칩).join('') + '</div>' : '') +
       (r.더 ? '<details class="ask-more"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + '</article>';
@@ -4735,7 +4735,9 @@ window.언어칸 = function () {
   window.잉크결론 = function (s) { var t = s && ((s.triage && s.triage.pharmacy) || s.lead); if (!t) return ''; return '<p class="ink-conc">' + fmt(첫문장(String(t))) + '</p>'; };
   window.vTalkS = function () {
     var q = (location.hash.match(/[?&]q=([^&]+)/) || [])[1];
-    setTimeout(function () { 그림(); if (q && !묻기.log.some(function (x) { return x.q === decodeURIComponent(q); })) 묻기보냄(decodeURIComponent(q)); }, 0);
+    /* 12-01 약상담 — 처방약 길잡이(rxguide)가 답 재료라, 받기 전이면 잠깐(최대 3초) 기다렸다 답한다 */
+    var 기다려 = function (go, n) { var R = null; try { R = rxLoad(); } catch (e) {} if (!R || !R.wait || n > 30) go(); else setTimeout(function () { 기다려(go, (n || 0) + 1); }, 100); };
+    setTimeout(function () { 그림(); if (q && !묻기.log.some(function (x) { return x.q === decodeURIComponent(q); })) 기다려(function () { 묻기보냄(decodeURIComponent(q)); }); }, 0);
     window.약지도대화 = { 위험: 위험, 처리: 처리, 약찾기: 약찾기, 답짓기: 답짓기 };
     return topBar({ back: '홈' }) + '<h1>물어보기</h1><p class="small muted" style="margin:4px 0 12px">앱 안의 안내예요 · 이 폰 안에서만 읽어요</p>' +
       '<form class="ask-in" onsubmit="event.preventDefault();var i=this.querySelector(\'input\');묻기보냄(i.value);i.value=\'\';i.blur()"><input type="text" enterkeyhint="send" placeholder="예) 목이 아파요" aria-label="어디가 아프세요? 어떤 약이 궁금하세요?"><button type="submit" class="btn">묻기</button></form>' +

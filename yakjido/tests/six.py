@@ -121,7 +121,7 @@ with sync_playwright() as pw:
               ('약 먹는 걸 깜빡했어요', ['두 번 한꺼번에'])]
         for q, keys in QA:
             p.goto(URL + '#/talk?q=' + q); p.wait_for_timeout(2500)
-            t = p.evaluate("(()=>{const a=[...document.querySelectorAll('.ask-ans')].pop();const m=a&&a.querySelector('.ask-me');return m?m.innerText:''})()")
+            t = p.evaluate("(()=>{const a=[...document.querySelectorAll('.ask-ans')].pop();const m=a&&a.querySelector('.ask-mine');return m?m.innerText:''})()")
             miss = [k for k in keys if k not in t]
             if miss: print('   ', p.evaluate("(()=>{const a=[...document.querySelectorAll('.ask-ans')].pop();return a?a.innerText.slice(0,400):''})()").replace(chr(10),' / '))
             ok(t and not miss, f'Q 「{q[:18]}」: 내 약 답 · 빠진 말 {miss}')
