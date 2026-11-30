@@ -4369,8 +4369,97 @@ window.언어칸 = function () {
   var 약뒤증상 = /(먹는\s*약|받은\s*약|처방\s*받은|새로\s*(먹|받)|먹기\s*시작|먹은\s*지|먹고|먹은\s*(뒤|후|다음)|먹었는데|먹인\s*(뒤|후)|먹이고|드시고|드신\s*(뒤|후)|바르고|바른\s*(뒤|후)|붙이고|붙인\s*(뒤|후)|맞고|맞은\s*(뒤|후)|시작하고|시작한\s*(뒤|후)|바꾸고|바꾼\s*(뒤|후)|복용\s*(중|후))\S*\s*.*(났어|나요|났는데|생겼|생겨|아파|아프|부었|붓|부어|가려|어지|휘청|떨려|떨리|토해|토했|토하|설사|열이|두근|숨이|쓰러|저려|저림|빠져|이상해|못\s*(자|먹|보|걷)|노래|까매|검어|피가|멍이|흐려|안\s*보|안\s*들려|깜빡|혼란|헷갈려|잠만|거려|거리고|거리는|거립|대요|댄다|메스꺼|울렁|발진|두드러기|기운이?\s*없|힘이?\s*없|쑤셔|쑤시|숨이?\s*차|가슴이?\s*(답답|두근))/;
   var 집에서목록 = /변비약|두통약.*(차이|다른|뭐가)|숙취|멀미|무좀|유통\s*기한|사용\s*기한|버리|폐의약품|깜빡하고\s*(못|안)\s*먹|한\s*번\s*(빼먹|놓쳤|깜빡)|보관|졸려요|졸음이|입이\s*말라|입마름|속이\s*(조금|약간)\s*(쓰려|불편)/;
   var 지식말 = /(뭐예요|뭔가요|뭔지|무슨\s*뜻|이란|란\s*뭐|차이가|다른가요|읽는\s*법|어떻게\s*읽|라벨|설명서에|성분표|작년|예전에|몇\s*년\s*전|옛날)/;
+
+  /* ───────── 약상담 (12-01 현욱님 「앱 사용자에 맞게 끌어 답하라」 · docs/shared/상담엔진_원칙.md) ─────────
+     답짓기가 «무슨 약·증상인지»를 알아듣고 나면, 이 층이 «이 사람 기록»(내 약통·오늘 먹은 시각·나이·콩팥·임신·수유·알레르기·가족 아이 몸무게)을 읽어
+     물은 순서대로 문단을 잇는다. 숫자·문장은 앱 안 근거(약 자료 = 식약처 허가 문구 바탕 · 겹침 규칙 · 처방약 길잡이 · 응급실 의사 쪽지)에서만 — 새로 지어내지 않는다.
+     공용 엔진(_도구/상담_부품.js)이 나오면 이 꼴(사실 뽑기 → 토막 고르기 → 문단)을 그대로 옮긴다. */
+  var 류말 = [['혈압', /^cls:bp|혈압/], ['당뇨', /^cls:dm|당뇨/], ['콜레스테롤', /^cls:chol|콜레스테롤|스타틴/], ['항응고', /warfarin|와파린|cls:anticoag|항응고|피를 묽게/], ['갑상선', /cls:thy|갑상선|레보티록신/], ['항생제', /항생제|cls:abx/]];
+  function 상담사실(t) {
+    var f = { 글: t, ids: [], 시간전: null, 몇주: null, kg: null, 살: null };
+    try { f.ids = 약찾기(t).filter(function (id) { return drug(id); }); } catch (e) {}
+    if (!/눈|안약|점안|연고|크림|바르|겔/.test(t)) f.ids = f.ids.filter(function (id) { var x = drug(id); return !/안약|점안|연고|크림|겔$|외용/.test(x.name + ' ' + (x.form || '')); });
+    var m = t.match(/(\d+(?:\.\d+)?)\s*시간\s*(?:전|뒤|후|지났|지나|됐|되었)/); if (m) f.시간전 = +m[1];
+    m = t.match(/(\d+)\s*분\s*(?:전|뒤|후|지났|지나|됐)/); if (m && f.시간전 == null) f.시간전 = +m[1] / 60;
+    m = t.match(/임신\s*(\d+)\s*주|(\d+)\s*주\s*(?:째|임산부|임신)/); if (m) f.몇주 = +(m[1] || m[2]);
+    m = t.match(/(\d+(?:\.\d+)?)\s*(?:kg|키로|킬로)/i); if (m) f.kg = +m[1];
+    m = t.match(/(\d+)\s*살/); if (m) f.살 = +m[1];
+    f.또 = /또\s*먹|더\s*먹|추가로|다시\s*먹|한\s*번\s*더|또\s*드/.test(t) || (f.시간전 != null && /먹|드/.test(t));
+    f.같이 = /(먹는데|먹고\s*있는데|복용\s*중|드시는데|먹는\s*중|먹고\s*있어).*(먹어도|같이|괜찮|돼요|되나)/.test(t) || /같이\s*먹|함께\s*먹|같이\s*드/.test(t);
+    f.깜빡 = /깜빡|빼먹|잊어|잊고|못\s*먹었|안\s*먹었/.test(t); f.두번 = /두\s*번|2\s*번|두\s*알\s*더|중복|또\s*먹어\s*버/.test(t) && /실수|모르고|착각|먹었/.test(t);
+    f.술 = /술|음주|회식|맥주|소주|와인|막걸리/.test(t); f.임신 = /임신|임산부/.test(t); f.수유 = /수유|모유|젖/.test(t);
+    f.아이 = /아이|애기|아기|우리\s*애|\d+\s*살|개월/.test(t) && !/어른만/.test(t); f.쪼개 = /쪼개|잘라|반\s*알|어른\s*약/.test(t);
+    f.증상 = /피가|출혈|멍|식은땀|떨려|떨리|어지러|근육|다리가\s*아|두드러기|발진|가려|붓|졸려|졸리|운전|속쓰|변이\s*검/.test(t);
+    f.류 = 류말.filter(function (x) { return x[1].test(t); }).map(function (x) { return x[0]; });
+    return f;
+  }
+  var 류길잡이 = { 혈압: 'bp', 당뇨: 'dm', 콜레스테롤: 'chol', 항응고: 'blood', 갑상선: 'thy', 항생제: 'abx' };
+  function 길잡이(류) { try { var R = rxLoad(); return R && R.guides ? R.guides[류길잡이[류]] : null; } catch (e) { return null; } }
+  function 별뺌(t) { return String(t || '').replace(/\*\*/g, ''); }
+  try { setTimeout(function () { try { rxLoad(); } catch (e) {} }, 0); } catch (e) {}
+  function 내약류(류) { var R = (류말.find(function (x) { return x[0] === 류; }) || [])[1]; return R ? takingItems().filter(function (it) { return R.test(it.id + ' ' + it.name); }) : []; }
+  function 앞문(t) { return String(t || '').replace(/\*\*/g, '').split(/\s*[(（]/)[0]; }
+  function 내조건(d) { var fl = activeFlags(), H = []; (d.avoid || []).concat(d.caution || []).forEach(function (a) { if (a && typeof a === 'object' && (a.flags || []).some(function (x) { return fl.indexOf(x) >= 0; })) H.push(a.text); }); return H; }
+  function 시각더하기(h) { var n = new Date(Date.now() + h * 3600000); return (n.getHours() < 12 ? '오전 ' : '오후 ') + ((n.getHours() % 12) || 12) + '시' + (n.getMinutes() ? ' ' + n.getMinutes() + '분' : ''); }
+  function 첫수(t) { var m = String(t || '').match(/(\d+(?:\.\d+)?)/); return m ? +m[1] : null; }
+  function 쪽지말(d) { var E = d && Array.isArray(d.erNote) ? d.erNote : []; return E.length ? '응급실 의사가 덧붙이면 — ' + E.slice(0, 2).map(function (x) { return 앞문(x.h || x.s); }).join(' · ') + '.' : ''; }
+  window.__상담사실 = function (t) { return 상담사실(t); };
+  window.약상담 = function (t) {
+    var f = 상담사실(t), 문 = [], 근 = [], me = takingItems(), d = f.ids.length ? drug(f.ids[0]) : null, 이름 = d ? ingrName(d) : '';
+    var 근거 = function (x) { (x && x.sources || []).filter(function (s) { return /^(mfds|label)/.test(s); }).slice(0, 2).forEach(function (s) { if (근.indexOf(s) < 0) 근.push(s); }); };
+    /* ① 다시 먹어도 되나 — 간격·오늘 먹은 횟수·하루 최대 */
+    if (d && f.또 && d.dose) {
+      var 간 = 첫수(d.dose.interval), 오늘 = (ME.prnLog && ME.prnLog[todayKey()] || []).filter(function (x) { return x.id === d.id; }), 지난 = f.시간전;
+      if (지난 == null && 오늘.length) { var lt = 오늘[오늘.length - 1].t.split(':'), now = new Date(); 지난 = Math.max(0, (now.getHours() * 60 + now.getMinutes() - (+lt[0] * 60 + +lt[1])) / 60); }
+      var 첫 = 이름 + '은 ' + (d.dose.interval ? d.dose.interval + ' 간격으로 드시는 약이에요. ' : '');
+      if (간 != null && 지난 != null) 첫 += 지난 >= 간 ? '마지막으로 드신 지 ' + Math.round(지난 * 10) / 10 + '시간이 지났으니 지금 드셔도 되는 간격이에요.' : '마지막으로 드신 지 ' + Math.round(지난 * 10) / 10 + '시간이라 ' + Math.round((간 - 지난) * 10) / 10 + '시간 더 기다려 ' + 시각더하기(간 - 지난) + ' 이후에 드세요.';
+      else 첫 += '마지막으로 드신 시각을 알면 다음 시각을 계산해 드릴 수 있어요 — 「필요할 때 먹은 기록」에 적어 두시면 다음부터 제가 읽어요.';
+      문.push(첫);
+      var 둘 = d.dose.max ? '하루에 넘기지 말 양은 ' + 앞문(d.dose.max) + '이에요.' : '';
+      if (오늘.length) 둘 += ' 오늘 기록으로는 ' + 오늘.length + '번 드셨어요(' + 오늘.map(function (x) { return x.t; }).join(', ') + ').';
+      var 조 = 내조건(d); if (조.length) 둘 += ' 적어 두신 내 정보로 보면 — ' + 앞문(조[0]) + '.';
+      if (둘) 문.push(둘.trim());
+      근거(d);
+    }
+    /* ② 지금 먹는 약과 같이 먹어도 되나 — 겹침 규칙(같이 먹어도 되나요와 같은 판정) */
+    var 후보 = f.ids.map(drug).filter(function (x) { return x && !me.some(function (it) { return it.id === x.id || (it.d && it.d.id === x.id); }); });
+    if (f.같이 && !후보.length && /감기약|종합감기|코감기|기침약/.test(t)) 후보 = ['pseudoephedrine', 'ibuprofen', 'chlorpheniramine', 'acetaminophen'].map(drug).filter(Boolean);
+    if ((f.같이 || f.류.length) && 후보.length && me.length) {
+      var 걸림 = [], 괜찮음 = [];
+      후보.forEach(function (x) { var R = ixRun([x]), H = R.hits.filter(function (h) { return h.r.lv !== 'info' && h.items.some(function (i) { return i.from === '지금 보는 약'; }); });
+        if (H.length) 걸림.push({ x: x, h: H[0] }); else 괜찮음.push(x); 근거(x); });
+      var 내 = me.slice(0, 4).map(function (it) { return String(it.name).split(' (')[0]; }).join(' · ');
+      if (걸림.length) 문.push('지금 담아 두신 약(' + 내 + ')과 견줘 보면, ' + 걸림.map(function (g) { return ingrName(g.x) + '은 「' + g.h.r.t + '」'; }).join(', ') + ' — 이 성분이 든 감기약·진통제는 피하시는 게 좋아요.' + (걸림[0].h.r.do ? ' ' + 앞문(걸림[0].h.r.do) + '.' : ''));
+      if (괜찮음.length) 문.push(괜찮음.map(ingrName).join(' · ') + '은 담아 두신 약과 따로 걸리는 규칙이 없어요. 그래도 약국에서 ‘지금 먹는 약’을 보여 주고 고르세요.');
+    }
+    /* ③ 깜빡했어요 */
+    if (f.깜빡) { var 시 = me.filter(function (it) { return schedOf(it.id, it).length; }); 문.push((시.length ? '알림을 정해 두신 약(' + 시.slice(0, 3).map(function (it) { return String(it.name).split(' (')[0]; }).join(' · ') + ')은 ' : '대부분의 약은 ') + medMiss(시[0] || me[0] || {}) ); }
+    /* ④ 술 */
+    if (f.술) { var 술줄 = (후보.length ? 후보 : me.map(function (it) { return it.d; }).filter(Boolean)).map(function (x) { var c = (x.caution || []).concat(x.avoid || []).find(function (a) { return a && ((a.flags || []).indexOf('alcohol') >= 0 || /술|음주|알코올/.test(a.text || a)); }); return c ? ingrName(x) + ' — ' + 앞문(c.text || c) : ''; }).filter(Boolean);
+      if (!술줄.length && f.류.length) { var G0 = 길잡이(f.류[0]); if (G0) { JSON.stringify([G0.do, G0.otc, G0.kinds, G0.myths, G0.miss]).split(/"(?:t|n|a|q|do)":"/).forEach(function (x) { var y = 별뺌(x.split('","')[0].split('"}')[0]); if (/술|음주|알코올/.test(y) && y.length < 200 && 술줄.indexOf(y) < 0) 술줄.push(y); }); (G0.src || []).slice(0, 2).forEach(function (q) { if (근.indexOf(q) < 0) 근.push(q); }); } }
+      if (f.류.indexOf('항생제') >= 0 && !후보.length) { 문.push('항생제는 종류에 따라 술을 반드시 피해야 하는 것도 있어요(예: 메트로니다졸 계열은 같이 마시면 심하게 토하고 얼굴이 붉어질 수 있어요). 드시는 항생제 이름을 약봉투에서 확인하고, 약사에게 술을 마셔도 되는지 물어보세요. 감염이 낫는 동안에는 쉬는 쪽이 회복에 좋아요.'); if (근.indexOf('fda_metronidazole_label') < 0) 근.push('fda_metronidazole_label'); if (술줄.length) 문.push('지금 담아 두신 다른 약 가운데 술 문구가 있는 것: ' + 술줄.slice(0, 2).join(' / ') + '.'); }
+      else 문.push(술줄.length ? '술과 관련해 약 설명서에 적힌 것은 이래요: ' + 술줄.slice(0, 3).join(' / ') + '.' : '드시는 약 설명서에 술 문구가 따로 없더라도, 약을 드시는 동안 술은 약효·부작용을 바꿀 수 있어요. 처방한 곳·약사에게 약 이름으로 확인하세요.'); }
+    /* ⑤ 임신·수유 */
+    if ((f.임신 || f.수유) && f.ids.length) f.ids.map(drug).filter(Boolean).forEach(function (x) { var 글 = f.임신 ? x.pregnancy : (x.lact || x.pregnancy); if (글) { 문.push(ingrName(x) + (f.임신 ? (f.몇주 ? ' — 임신 ' + f.몇주 + '주에는' : ' — 임신 중에는') : ' — 수유 중에는') + ' 설명서·지침이 이렇게 말해요: ' + 앞문(글) + '.'); 근거(x); } });
+    /* ⑥ 아이 몸무게 */
+    var 아이kg = f.kg || (ME.child && +ME.child.weight) || null;
+    if (f.아이 && d && d.dose && d.dose.child && 아이kg) { var mm = String(d.dose.child).match(/1\s*kg당\s*(\d+)\s*~\s*(\d+)\s*mg/);
+      if (mm) { var lo = Math.round(아이kg * +mm[1]), hi = Math.round(아이kg * +mm[2]), sy = String(d.dose.child).match(/(\d+)\s*mg\s*\/\s*(\d+)\s*mL/);
+        문.push('몸무게 ' + 아이kg + ' kg이면 ' + 이름 + ' 한 번에 ' + lo + '~' + hi + ' mg이에요' + (sy ? '(어린이 시럽 ' + sy[1] + ' mg/' + sy[2] + ' mL 기준 ' + Math.round(lo / +sy[1] * +sy[2] * 10) / 10 + '~' + Math.round(hi / +sy[1] * +sy[2] * 10) / 10 + ' mL)' : '') + '. 간격과 하루 횟수는 「' + 앞문(d.dose.child).split(',').slice(1).join(',').trim() + '」예요.');
+        if (f.쪼개) 문.push('어른 알약을 쪼개면 양이 들쭉날쭉하고, 서방정(이알·ER)은 쪼개면 약이 한꺼번에 나와서 안 돼요. 아이용 시럽이나 아이 함량 약으로 드리세요.'); 근거(d); } }
+    /* ⑦ 약 먹고 생긴 증상 — 바로 병원 / 다음 진료 때 */
+    if (f.증상 && !f.또) { var 대상 = (f.류.length ? 내약류(f.류[0]) : []).map(function (it) { return it.d; }).filter(Boolean); if (!대상.length && d) 대상 = [d];
+      if (!대상.length && f.류.length) { var G1 = 길잡이(f.류[0]); if (G1 && (G1.er || []).length) { 문.push((G1.title || '').replace(/ 드시는 분께$/, '') + ' 드시면서 이런 게 보이면 바로 응급실·119예요: ' + G1.er.map(function (e) { return 별뺌(e.t); }).join(' / ') + '.'); 문.push('이 신호가 없더라도 피·증상이 멈추지 않거나 자꾸 되풀이되면 오늘 처방한 곳에 연락하세요. 약을 스스로 끊지는 마세요.'); G1.er.forEach(function (e) { (e.src || []).slice(0, 1).forEach(function (q) { if (근.indexOf(q) < 0) 근.push(q); }); }); } }
+      대상.slice(0, 1).forEach(function (x) { var st = (x.stop || []).slice(0, 3).map(앞문), se = (x.sideEffects || []).slice(0, 3).map(앞문);
+        if (st.length) 문.push(ingrName(x) + '을 드시면서 이런 게 보이면 약을 멈추고 바로 진료나 119예요: ' + st.join(' / ') + '.');
+        if (se.length) 문.push('이런 정도는 흔한 불편이라 계속되면 다음 진료 때 말씀하세요: ' + se.join(' / ') + '.'); 근거(x); }); }
+    if (!문.length) return null;
+    var 쪽 = f.임신 || f.수유 ? '' : 쪽지말(d); if (쪽) 문.push(쪽);
+    return { 문: 문.slice(0, 6), 근: 근 };
+  };
   function 답짓기(t) {
     var r = 답짓기0(t);
+    var 상 = null; try { 상 = window.약상담(t); } catch (e) {}
     if (!(r && r.위험) && 약뒤증상.test(t) && !집에서목록.test(t) && !지식말.test(t) && !(r && r.위)) {
       var 줄 = '약을 먹은 뒤 새로 생긴 증상이면 오늘 진료를 보거나 처방한 곳에 연락하세요 — 약 이름과 먹은 시각을 챙겨 가세요.';
       if (!r) r = { 결: 줄, 할: ['스스로 약을 끊기 전에 처방한 곳이나 약사에게 먼저 물어보세요.', '숨이 차거나 입술·혀가 붓거나 쓰러질 것 같으면 바로 119예요.'], 단: [단추('내 약 한 장', '/me?t=meds', 1)] };
@@ -4382,6 +4471,7 @@ window.언어칸 = function () {
       else if (어) { var H1 = r.할 || [], 나 = '나이가 들면 같은 약도 콩팥·위에 부담이 커요 — 약사에게 나이와 드시는 약을 말하고 고르세요.'; r.할 = (H1.length ? [H1[0], 나].concat(H1.slice(1)) : [나]).slice(0, 4); }
     }
     if (r && !r.위험) { r.받 = r.받 || 받음(t, r); var 되 = 되묻기(t, r); if (되.length) r.칩 = (r.칩 || []).concat(되).filter(function (x, k, A) { return A.indexOf(x) === k; }).slice(0, 6); }
+    if (상) { if (!r) r = { 결: '', 할: [] }; if (!r.위험) r.상담 = 상; }
     return r;
   }
   /* 앞 질문 이어 받기 — 「그럼 아이는?」·되묻기 단추는 앞 질문에 붙여 다시 답한다 */
@@ -4400,7 +4490,8 @@ window.언어칸 = function () {
     if (!r.결) return '<article class="ask-ans"><p class="ask-c">아직 이 질문은 찾지 못했어요. 이렇게 물어보시면 찾을 수 있어요.</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div></article>';
     /* 11-17 주요 단추 하나 + 나머지는 글 링크 */
     var 단 = (r.단 || []).map(function (b, i) { var k = 'a' + 묻기.log.length + '_' + i + '_' + Date.now() % 100000; 묻기.할일[k] = b.할; return i === 0 ? '<button type="button" class="btn" ' + DI('solid') + ' onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + I.chev + '</button>' : '<button type="button" class="ask-link" onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + ' ›</button>'; }).join('');
-    return '<article class="ask-ans' + (r.위 ? ' warn' : '') + '">' + (r.받 ? '<p class="ask-got">' + esc(r.받) + '</p>' : '') + '<p class="ask-c">' + 짧게(r.결) + '</p>' + ((r.할 || []).length ? '<ol class="ask-do">' + r.할.map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ol>' : '') +
+    var 상글 = r.상담 ? '<div class="ask-me"><p class="ask-me-h">' + I.user + '<span>내 약·내 기록으로 본 답</span></p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-me-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
+    return '<article class="ask-ans' + (r.위 ? ' warn' : '') + '">' + (r.받 ? '<p class="ask-got">' + esc(r.받) + '</p>' : '') + 상글 + (r.결 ? '<p class="ask-c">' + 짧게(r.결) + '</p>' : '') + ((r.할 || []).length ? '<ol class="ask-do">' + r.할.map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ol>' : '') +
       (단 ? '<div class="ask-act">' + 단 + '</div>' : '') + ((r.칩 || []).length ? '<div class="ask-chips">' + r.칩.map(칩).join('') + '</div>' : '') +
       (r.더 ? '<details class="ask-more"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + '</article>';
   }

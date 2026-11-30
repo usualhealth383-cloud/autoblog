@@ -1972,6 +1972,12 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 .ht-fam{margin-top:10px;border-top:1px solid var(--line)}.ht-fam summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:3rem;cursor:pointer;font-weight:700;font-size:.941rem;color:var(--primary-deep)}.ht-fam summary::-webkit-details-marker{display:none}.ht-fam summary span{flex:1}.ht-fam summary svg{width:1.125rem;height:1.125rem;flex:none}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ht-start{background:#1F3540;color:#CFE8F1} :root:not([data-theme="light"]) .ht-miss{background:#2E2619;color:#F3E2B8} :root:not([data-theme="light"]) .ht-news{background:#3A2420;color:#F6C9BF} }
 :root[data-theme="dark"] .ht-start{background:#1F3540;color:#CFE8F1} :root[data-theme="dark"] .ht-miss{background:#2E2619;color:#F3E2B8} :root[data-theme="dark"] .ht-news{background:#3A2420;color:#F6C9BF}
+
+.ask-me{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:#EEF6F9;color:var(--text)}.ask-me p{margin:0 0 8px;font-size:1rem;line-height:1.65;word-break:keep-all}.ask-me p:last-of-type{margin-bottom:0}
+.ask-me-h{display:flex;align-items:center;gap:6px;font-size:.875rem!important;font-weight:800;color:#0B5770}.ask-me-h svg{width:1rem;height:1rem}
+.ask-me-src{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.ask-me-src>span{font-size:.875rem;color:var(--muted);font-weight:700}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ask-me{background:#1B2B31} :root:not([data-theme="light"]) .ask-me-h{color:#8CCDE3} }
+:root[data-theme="dark"] .ask-me{background:#1B2B31} :root[data-theme="dark"] .ask-me-h{color:#8CCDE3}
 </style>
 
 <div class="app">
@@ -1996,7 +2002,7 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 <script>
 window.__YAKJIDO_OK__ = true;
 const D = JSON.parse(document.getElementById('data').textContent || '{}');
-const BUILD = '2026-12-01 00:47';
+const BUILD = '2026-12-01 02:07';
 const DATAV = '6c932260c9'.indexOf('__') === 0 ? BUILD : '6c932260c9';
 const BRANDMARK = (typeof window !== 'undefined' && window.__BRANDMARK__) || 'icon-192.png';
 let CORE = 0, CORE_P = null;
@@ -3363,8 +3369,8 @@ return `<section class="sec ht" aria-label="오늘 약"><button class="ht-top" o
 ${S.due ? `<button class="btn ht-done ht-tick" onclick="tickFromNote('${S.rows.map(r => r.d.id + '@' + r.t).join(',')}');toast('잘하셨어요 — 체크했어요');route()">먹었어요</button>` : `<button class="btn line ht-done" onclick="go('/now')">약 하나씩 보기</button>`}${lowL}</section>`;
 }
 function homeAsk(){
-return `<section class="sec ha" aria-label="어디가 불편하세요"><h1 class="ha-h">어디가 불편하세요?</h1><p class="ha-s">증상으로 맞는 약을 찾아 드려요</p>
-<label class="ha-in">${I.search}<input id="haq" type="search" enterkeyhint="search" placeholder="예) 머리가 아프고 열이 나요" aria-label="어디가 불편한지 적기"></label>
+return `<section class="sec ha" aria-label="어디가 불편하세요"><h1 class="ha-h">${takingItems().length ? '무엇이든 물어보세요' : '어디가 불편하세요?'}</h1><p class="ha-s">${takingItems().length ? '담아 두신 약과 오늘 먹은 기록으로 답해 드려요' : '증상으로 맞는 약을 찾아 드려요'}</p>
+<label class="ha-in">${I.search}<input id="haq" type="search" enterkeyhint="search" placeholder="${takingItems().length ? '예) 감기약 같이 먹어도 돼요?' : '예) 머리가 아프고 열이 나요'}" aria-label="어디가 불편한지 적기"></label>
 ${svOn() ? '' : `<div class="ha-chips">${[['headache', '두통'], ['cold', '감기·몸살'], ['dyspepsia', '소화불량'], ['constipation', '변비'], ['msk', '근육통'], ['heartburn', '속쓰림']].filter(x => byId(D.symptoms, x[0])).map(x => `<button type="button" onclick="go('/symptom/${x[0]}')">${x[1]}</button>`).join('')}</div>`}</section>
 ${svOn() ? `<div class="sv-tiles one">${SV_HOME.map(id => byId(D.symptoms, id)).filter(Boolean).map(x => `<button class="sv-tile ${gcls(x.group)}" onclick="go('/symptom/${x.id}')"><span class="ic">${sicon(x)}</span><b>${esc(x.name.split(' (')[0])}</b></button>`).join('')}</div>` : ''}`;
 }

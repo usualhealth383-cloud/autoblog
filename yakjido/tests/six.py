@@ -111,5 +111,21 @@ with sync_playwright() as pw:
         r = home(me, prof)
         ok(r['miss'] and r['news'] and r['fam'] and r['sw'] <= 390 and not r['err'], f'H 오늘: 놓친 약 {r["miss"]} · 내 약 소식 {r["news"]} · 가족 접힘 {r["fam"]} · 넘침 {r["sw"]}')
         c.close()
+
+    if not ONLY or 'Q' in ONLY:
+        import datetime as _d2; now = _d2.datetime.utcnow() + _d2.timedelta(hours=9); TK = now.date().isoformat(); HM = (now - _d2.timedelta(hours=2)).strftime('%H:%M')
+        meq = {'age': 'senior', 'kidney': True, 'taking': ['cls:bp.arb', 'acetaminophen', 'cls:blood.warf'], 'sched': {'cls:bp.arb': ['08:00']}, 'prnLog': {TK: [{'id': 'acetaminophen', 't': HM}]}, 'child': {'name': '윤서', 'weight': 20}}
+        c = b.new_context(locale='ko-KR', timezone_id='Asia/Seoul', viewport={'width': 390, 'height': 844}); c.add_init_script(seed(meq)); p = c.new_page(); err = []; p.on('pageerror', lambda e: err.append(str(e)))
+        QA = [('혈압약 먹는데 감기약 먹어도 돼요? 콧물 기침이 있어요', ['슈도에페드린', '이부프로펜']), ('타이레놀 먹고 1시간 뒤인데 또 먹어도 돼요?', ['3시간 더', '4,000 mg', '오늘 기록']),
+              ('5살 20kg 아이 열나는데 어른 타이레놀 쪼개 먹여도 돼요?', ['200~300 mg', '서방정']), ('임신 8주인데 두통에 타이레놀 먹어도 되나요? 이부프로펜은요?', ['임신 8주', '1차 선택']),
+              ('약 먹는 걸 깜빡했어요', ['두 번 한꺼번에'])]
+        for q, keys in QA:
+            p.goto(URL + '#/talk?q=' + q); p.wait_for_timeout(2500)
+            t = p.evaluate("(()=>{const a=[...document.querySelectorAll('.ask-ans')].pop();const m=a&&a.querySelector('.ask-me');return m?m.innerText:''})()")
+            miss = [k for k in keys if k not in t]
+            if miss: print('   ', p.evaluate("(()=>{const a=[...document.querySelectorAll('.ask-ans')].pop();return a?a.innerText.slice(0,400):''})()").replace(chr(10),' / '))
+            ok(t and not miss, f'Q 「{q[:18]}」: 내 약 답 · 빠진 말 {miss}')
+        ok(not err and p.evaluate("document.documentElement.scrollWidth") <= 390, f'Q: 오류·넘침 0 {err[:1]}')
+        p.screenshot(path=str(HERE / 'rxread' / 'six-Q.png'), full_page=False); c.close()
     b.close()
 print('실패', fails); sys.exit(1 if fails else 0)
