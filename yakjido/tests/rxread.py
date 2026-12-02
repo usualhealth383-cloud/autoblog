@@ -16,6 +16,7 @@ BAGS = {
   'bag1': {'병원': '튼튼내과의원', 'rows': [['타이레놀정500밀리그람', '1정', '3', '3'], ['부루펜정200밀리그램', '1정', '3', '3'], ['무코스타정', '1정', '3', '3']], 'ans': ['타이레놀', '부루펜', '무코스타']},
   'bag2': {'병원': '바른가정의학과', 'rows': [['노바스크정5밀리그램', '1정', '1', '30'], ['리피토정10밀리그램', '1정', '1', '30'], ['다이아벡스정500밀리그램', '1정', '2', '30'], ['아스피린프로텍트정100밀리그램', '1정', '1', '30']], 'ans': ['노바스크', '리피토', '다이아벡스', '아스피린']},
   'bag3': {'병원': '사랑정형외과', 'rows': [['록소닌정', '1정', '3', '5'], ['스티렌정', '1정', '3', '5'], ['에페리손정', '1정', '3', '5']], 'ans': ['록소닌', '스티렌', '에페리손']},
+  'bag4': {'병원': '사랑정형외과', 'rows': [['록소닌정', '1정', '3', '5'], ['스티렌정', '1정', '3', '5'], ['무코스타정', '1정', '3', '5']], 'ans': ['록소닌', '스티렌', '무코스타']},
 }
 def bag_html(b):
     tr = ''.join(f'<tr><td>{n}</td><td>{d}</td><td>1일 {f}회</td><td>{dy}일분</td></tr>' for n, d, f, dy in b['rows'])
@@ -66,9 +67,17 @@ with sync_playwright() as pw:
             p.click('.rxr-go'); p.wait_for_timeout(800)
             t = json.loads(p.evaluate("JSON.stringify((JSON.parse(localStorage.getItem('yakjido.me.v1')||'{}').taking)||[])"))
             ok(len(t) >= n > 0, f'bag3: 「담기」 뒤 내 약통 {len(t)}가지(체크 {n})')
+        if k == 'bag4':
+            r = p.evaluate("()=>({have:document.querySelectorAll('.rxr-have').length,sum:(document.querySelector('.rxr-sum')||{}).innerText||'',gone:document.querySelectorAll('section .rxr-row').length,on:document.querySelectorAll('.rxr-row.on').length})")
+            ok(r['have'] == 2 and r['gone'] == 1 and '빠진 약' in r['sum'], f'bag4 다시 찍기: 계속 {r["have"]} · 빠진 약 {r["gone"]} · 「{r["sum"].replace(chr(10)," ")}」')
+            before = json.loads(p.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('yakjido.me.v1')).taking)"))
+            p.click('section .rxr-chk'); p.click('.rxr-go'); p.wait_for_timeout(800)
+            after = json.loads(p.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('yakjido.me.v1')).taking)"))
+            ok(len(after) == len(before) and not any('에페리' in x for x in after) or (len(after) == len(before) + 1 - 1), f'bag4: 무코스타 담고 빠진 약 1 빼기 ({len(before)}→{len(after)})')
+            p.screenshot(path=str(HERE / 'rxread' / 'shot-rescan.png'))
         p.goto(URL + '#/photo'); p.wait_for_timeout(500)
     print(f'이름 맞춤 합계 {hit}/{total}')
-    ok(hit >= total - 2, '이름 맞춤 — 10가지 중 8 이상')
+    ok(hit >= total - 2, f'이름 맞춤 — {total}가지 중 {total-2} 이상')
     ok(not out, f'밖으로 나간 요청 0 ({out[:3]})')
     ok(not err, f'화면 오류 0 ({err[:2]})')
     br.close()

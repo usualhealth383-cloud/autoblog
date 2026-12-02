@@ -2162,6 +2162,12 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 .ask-mine-src{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.ask-mine-src>span{font-size:.875rem;color:var(--muted);font-weight:700}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ask-mine{background:#1B2B31} :root:not([data-theme="light"]) .ask-mine-h{color:#8CCDE3} }
 :root[data-theme="dark"] .ask-mine{background:#1B2B31} :root[data-theme="dark"] .ask-mine-h{color:#8CCDE3}
+
+/* 다시 찍은 봉투 견주기(12-02) */
+.rxr-sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.rxr-sum span{display:inline-flex;align-items:center;gap:4px;min-height:2.25rem;padding:0 12px;border-radius:99px;background:var(--tint);color:var(--primary-deep);font-size:.941rem}.rxr-sum b{font-weight:800}
+.rxr-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;height:2.25rem;border-radius:.625rem;background:#E3F0E6;color:#1E5B33;font-size:.875rem;font-weight:800}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .rxr-tag{background:#1E3326;color:#BFE3C9} }
+:root[data-theme="dark"] .rxr-tag{background:#1E3326;color:#BFE3C9}
 </style>
 
 <div class="app">
@@ -7493,8 +7499,17 @@ async function rxGot(v){
     if (hit) { if (seen.has(hit.href)) continue; seen.add(hit.href); }
     RXR.rows.push({ raw, hit, alts: hits.slice(1, 3), ...bits, on: !!hit });
   }
+  /* 12-02 다시 찍은 봉투 견주기(경쟁 앱 약속 Yak-Sok 의 처방전 재스캔 3갈래를 보고) — 이미 있는 약은 「계속」, 새 약은 「새로」,
+     같은 곳에서 받았는데 이번 봉투에 없는 약은 「빠진 약」으로 보여 주고, 빼기는 사람이 고를 때만 */
+  const taking = ME.taking || [], got = new Set();
+  RXR.rows.forEach(r => { if (!r.hit) return; const id = rxIdOf(r.hit); if (id) got.add(id); if (id && taking.includes(id)) { r.have = true; r.on = false; } });
+  RXR.gone = RXR.place ? taking.filter(id => (ME.where || {})[id] === RXR.place && !got.has(id)).map(id => ({ id, name: (takingItems().find(x => x.id === id) || {}).name || id, on: false })) : [];
   RXR.busy = false; route();
 }
+function rxIdOf(h){ const [, kind, rest = ''] = h.href.split('/'); const key = decodeURIComponent(rest.split('?')[0]);
+  if (kind === 'drug') return key; if (kind === 'pillinfo') return 'pub:' + key;
+  if (kind === 'pub') { const x = (PUB.index || []).find(q => String(q.id) === key); return x ? 'pub:' + pubKeyOf(x) : ''; } return ''; }
+function rxGone(i){ const g = (RXR.gone || [])[+i]; if (g) { g.on = !g.on; route(); } }
 function rxAddOne(h){
   ME.taking = ME.taking || []; ME.pub = ME.pub || {};
   const [, kind, rest = ''] = h.href.split('/'); const key = decodeURIComponent(rest.split('?')[0]);
@@ -7513,25 +7528,29 @@ function rxSave(){
   const on = RXR.rows.filter(r => r.on && r.hit); let n = 0;
   ME.where = ME.where || {};
   for (const r of on) { const id = rxAddOne(r.hit); if (id) { n++; if (RXR.place && !ME.where[id]) ME.where[id] = RXR.place; } }
-  if (!n) { toast('담을 약을 골라 주세요'); return; }
-  saveMe(); RXR.rows = []; toast(`내 약통에 ${n}가지 담았어요`); go('/me?t=meds');
+  const off = (RXR.gone || []).filter(g => g.on).map(g => g.id);
+  if (off.length) ME.taking = (ME.taking || []).filter(id => !off.includes(id));
+  if (!n && !off.length) { toast('담을 약을 골라 주세요'); return; }
+  saveMe(); RXR.rows = []; RXR.gone = []; toast([n ? `${n}가지 담았어요` : '', off.length ? `${off.length}가지 뺐어요` : ''].filter(Boolean).join(' · ')); go('/me?t=meds');
 }
 function vRxRead(){
-  const R0 = RXR.rows, on = R0.filter(r => r.on && r.hit).length;
+  const R0 = RXR.rows, on = R0.filter(r => r.on && r.hit).length, G = RXR.gone || [], offN = G.filter(g => g.on).length, haveN = R0.filter(r => r.have).length, newN = R0.filter(r => r.hit && !r.have).length;
   const num = t => esc(t).replace(/(\d+(?:\.\d+)?|½)/g, '<b>$1</b>');
   const row = (r, i) => {
     const bits = [r.dose && `한 번 ${num(r.dose)}`, r.freq && `하루 ${num(r.freq)}번`, r.days && `${num(r.days)}일`, r.when && esc(r.when)].filter(Boolean).join(' · ');
     if (!r.hit) return `<div class="rxr-row rxr-miss"><div class="rxr-main"><b>찾지 못함</b><span class="rxr-raw">사진 글자: ${esc(short(r.raw, 40))}</span>${bits ? `<span class="rxr-bits">${bits}</span>` : ''}</div><button type="button" class="btn line rxr-pick" onclick="rxPick(${i})">직접 고르기</button></div>`;
+    if (r.have) return `<div class="rxr-row rxr-have"><span class="rxr-tag">계속</span><div class="rxr-main"><b>${esc(r.hit.name)}</b><span class="rxr-kind">이미 내 약통에 있어요 — 그대로 둬요</span>${bits ? `<span class="rxr-bits">${bits}</span>` : ''}</div></div>`;
     return `<div class="rxr-row${r.on ? ' on' : ''}"><button type="button" class="rxr-chk" role="checkbox" aria-checked="${r.on}" aria-label="${esc(r.hit.name)} 담기" onclick="rxTog(${i})">${r.on ? I.check : ''}</button>
       <div class="rxr-main"><b>${esc(r.hit.name)}</b><span class="rxr-kind">${esc(r.hit.kind)}${r.hit.extra ? ' · ' + esc(short(String(r.hit.extra).replace(/「|」/g, ''), 28)) : ''}</span>${bits ? `<span class="rxr-bits">${bits}</span>` : ''}<span class="rxr-raw">사진 글자: ${esc(short(r.raw, 40))}</span>
       ${r.alts.length ? `<span class="rxr-alt">혹시 ${r.alts.map((a, k) => `<button type="button" class="link" onclick="rxAlt(${i},${k})">${esc(a.name)}</button>`).join(' · ')}?</span>` : ''}</div></div>`;
   };
   const body = RXR.busy ? `<div class="photo-box"><span class="spin"></span><span>약 이름을 맞춰 보는 중이에요…</span></div>`
     : !R0.length ? `<div class="empty card"><b>약 이름을 찾지 못했어요</b>약 이름이 크게 보이게 다시 찍거나, 이름을 직접 적어 주세요.<div class="actions"><button class="btn line" onclick="rxOpen()">다시 찍기</button><button class="btn ghost" onclick="go('/photo');setTimeout(photoManual,30)">이름 적어 찾기</button></div></div>`
-    : `<div class="card rxr">${R0.map(row).join('')}</div>
+    : `${haveN || G.length ? `<p class="rxr-sum"><span>새로 <b>${newN}</b></span><span>계속 <b>${haveN}</b></span>${G.length ? `<span>빠진 약 <b>${G.length}</b></span>` : ''}</p>` : ''}<div class="card rxr">${R0.map(row).join('')}</div>
+      ${G.length ? `<section class="sec"><h2>이번 봉투에 없는 약 <small>${esc(RXR.place)}에서 받은 약</small></h2><div class="card rxr">${G.map((g, k) => `<div class="rxr-row${g.on ? ' on' : ''}"><button type="button" class="rxr-chk" role="checkbox" aria-checked="${g.on}" aria-label="${esc(g.name)} 빼기" onclick="rxGone(${k})">${g.on ? I.check : ''}</button><div class="rxr-main"><b>${esc(g.name)}</b><span class="rxr-kind">그만 드시라고 들으셨으면 체크해 빼요. 잘 모르면 그대로 두고 약사에게 물어보세요.</span></div></div>`).join('')}</div></section>` : ''}
       ${RXR.skip ? `<p class="small muted" style="margin-top:8px">약이 아닌 줄 ${RXR.skip}개(병원 이름·날짜 등)는 뺐어요.</p>` : ''}
       <p class="small muted" style="margin-top:8px">봉투에 적힌 용법이 이 앱의 설명보다 먼저예요. 다르면 약사에게 물어 주세요.</p>
-      <div class="actions"><button type="button" class="btn rxr-go" onclick="rxSave()"${on ? '' : ' disabled'}>${on ? `맞아요, ${on}가지 담기` : '담을 약을 골라 주세요'}</button><button type="button" class="btn ghost" onclick="rxOpen()">다시 찍기</button></div>`;
+      <div class="actions"><button type="button" class="btn rxr-go" onclick="rxSave()"${on || offN ? '' : ' disabled'}>${on || offN ? '맞아요, ' + [on ? on + '가지 담기' : '', offN ? offN + '가지 빼기' : ''].filter(Boolean).join(' · ') : '담을 약을 골라 주세요'}</button><button type="button" class="btn ghost" onclick="rxOpen()">다시 찍기</button></div>`;
   return `${topBar({ back: '사진으로 찾기', href: '/photo' })}
   <div class="eyebrow">약봉투·처방전 읽기</div><h1>읽은 약을 확인해 주세요</h1>
   <p style="margin-top:6px">봉투와 맞는지 보고, 맞는 약만 담아요. 체크한 약만 내 약통에 들어가요.</p>
