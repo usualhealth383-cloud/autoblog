@@ -2041,6 +2041,7 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 #view .quad8 button{display:flex;align-items:center;gap:11px;background:var(--tint2);border-radius:16px;padding:10px 11px;min-height:64px;text-align:left;border:0;color:var(--text);cursor:pointer;min-width:0}
 #view .quad8 .ic8{width:40px;height:40px;border-radius:13px;background:var(--card)}
 #view .quad8 b{font-size:0.9412rem;font-weight:800;line-height:1.3;word-break:keep-all}
+#view .c8 .lab8b{margin-top:16px}
 #view .tri8{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
 #view .tri8 a{background:var(--card);border-radius:22px;box-shadow:0 2px 10px rgba(30,38,41,.07);padding:14px 12px 15px;display:flex;flex-direction:column;justify-content:center;min-height:120px;text-decoration:none;color:var(--text);min-width:0}
 #view .tri8 b{font-size:0.9412rem;font-weight:800;margin-top:11px;line-height:1.3;word-break:keep-all}
@@ -2099,6 +2100,11 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 #view .ask-go8{min-height:48px;padding:0 18px;border-radius:16px;background:var(--primary-deep);color:#fff;font-weight:800;border:0;flex:none;cursor:pointer}
 #view .ask-chips .chip{background:var(--card);border:0;box-shadow:0 2px 8px rgba(30,38,41,.06);color:var(--primary-deep);font-weight:700}
 #view .ask-me span{border-radius:18px 18px 6px 18px}
+
+#view .go8,#view .ask-go8,#view .pill8.on,#view .a8 .go8.ask-call:not(.red){background:#08526B!important;color:#fff!important}
+#view .go8.line{background:var(--tint)!important;color:var(--primary-deep)!important}
+#view .go8.red{background:#A8402F!important}
+#view .pill8,#view .chips8 a{min-height:48px}
 </style>
 
 <div class="app">
@@ -2123,7 +2129,7 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 <script>
 window.__YAKJIDO_OK__ = true;
 const D = JSON.parse(document.getElementById('data').textContent || '{}');
-const BUILD = '2026-12-08 02:47';
+const BUILD = '2026-12-08 03:04';
 const DATAV = '9f3f6220d3'.indexOf('__') === 0 ? BUILD : '9f3f6220d3';
 const BRANDMARK = (typeof window !== 'undefined' && window.__BRANDMARK__) || 'icon-192.png';
 let CORE = 0, CORE_P = null;
@@ -3472,8 +3478,9 @@ return `<div class="hq-chips" aria-label="바로 쓰기"><button type="button" c
 }
 const ER_LINE = () => `<a class="er-line" href="tel:119">${I.alert}<span>가슴이 조이듯 아프거나, 숨이 많이 차거나, 말이 어눌하고 한쪽에 힘이 빠지면 <b>바로 119</b></span></a>`;
 function homeStart(){ return `<section class="sec ht-start c8" aria-label="오늘 약"><p class="lab8">오늘</p><h1 class="ttl8">약봉투를 찍으면 오늘 드실 약을 정리해 드려요</h1><button type="button" class="go8" onclick="rxOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg>약봉투 찍기</button><p class="chips8"><a href="#/me?t=meds">약 이름으로 담기</a><a href="#/pill">알약 모양으로 찾기</a></p></section>`; }   /* 12-08 한 벌 — 흰 카드 하나: 굵은 한 줄 + 큰 단추 하나 + 알약 단추 둘(약 넣는 길 셋은 그대로) */
-function homeSym(){ const L = [['headache', '머리가 아파요'], ['fever', '열이 나요'], ['heartburn', '속이 쓰려요'], ['cough', '기침·가래']].map(x => [byId(D.symptoms, x[0]), x[1]]).filter(x => x[0]);
-return L.length ? `<section class="c8" aria-label="증상으로 찾기"><p class="lab8">어디가 불편하세요</p><h2 class="ttl8">증상으로 맞는 약을 찾아 드려요</h2><div class="quad8">${L.map(x => `<button type="button" onclick="go('/symptom/${x[0].id}')"><span class="ic8">${sicon(x[0])}</span><b>${esc(x[1])}</b></button>`).join('')}</div></section>` : ''; }
+function homeSym(){ const L = (svOn() ? SV_HOME.map(id => [id, '']) : [['headache', '머리가 아파요'], ['fever', '열이 나요'], ['heartburn', '속이 쓰려요'], ['cough', '기침·가래']]).map(x => [byId(D.symptoms, x[0]), x[1]]).filter(x => x[0]).map(x => [x[0], x[1] || x[0].name.split(' (')[0]]);   /* 간단히 보기는 큰 증상 칸 여덟 */
+const T = x => `<button type="button" class="${svOn() ? 'sv-tile' : ''}" onclick="go('/symptom/${x[0].id}')"><span class="ic8">${sicon(x[0])}</span><b>${esc(x[1])}</b></button>`;
+return L.length ? `<section class="c8" aria-label="증상으로 찾기"><p class="lab8">어디가 불편하세요</p><h2 class="ttl8">증상으로 맞는 약을 찾아 드려요</h2><div class="quad8">${L.slice(0, 4).map(T).join('')}</div>${L.length > 4 ? `<p class="lab8 lab8b">그 밖에</p><div class="quad8">${L.slice(4).map(T).join('')}</div>` : ''}</section>` : ''; }
 function homeTri(){ return `<nav class="tri8" aria-label="약 찾기"><a href="#/pill"><span class="ic8">${I.pill}</span><b>알약 모양</b><em>모양으로</em></a><a href="#/guide/1"><span class="ic8">${I.heart || I.search}</span><b>증상으로</b><em>맞는 약</em></a><a href="#/drugs"><span class="ic8">${I.list || I.search}</span><b>약 이름</b><em>이름으로</em></a></nav>`; }
 function bars8(Dy, S){ const per = m => m < 11 * 60 ? 0 : m < 15 * 60 ? 1 : m < 20 * 60 ? 2 : 3, P = [[], [], [], []];
 Dy.slots.forEach(sl => P[per(sl.min)].push(sl)); const cur = S ? per(S.min != null ? S.min : (+S.t.split(':')[0] * 60 + +S.t.split(':')[1])) : -1;
@@ -3542,7 +3549,7 @@ const INK = document.documentElement.classList.contains('ink');
 const odL = `<button type="button" class="od-line" onclick="go('/od')">${I.alert}<span>많이 먹었을 때 · 두 번 먹었을 때</span>${I.chev}</button>`;
 if (INK && window.잉크홈) return `${topBar({ nosearch:true })}${ext('가족대화줄')}${window.구독?.체험끝줄HTML ? 구독.체험끝줄HTML() : ''}${ext('잉크홈')}`;
 return `${topBar()}${ext('가족대화줄')}
-${homeToday()}${n ? '' : homeSym()}${window.구독?.체험끝줄HTML ? 구독.체험끝줄HTML() : ''}
+${homeToday()}${n && !svOn() ? '' : homeSym()}${window.구독?.체험끝줄HTML ? 구독.체험끝줄HTML() : ''}
 ${INK || !ALLV() ? '' : ext('대화줄')}
 ${svOn() ? '' : kidHome() + ext('오늘한장')}${n ? ext('약담기권함') : ''}
 ${ext('필요약줄')}
