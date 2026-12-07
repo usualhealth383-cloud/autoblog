@@ -280,7 +280,7 @@ CLASSFLAG_PAIRS = [['nsaid', 'anticoag'], ['nsaid', 'asthma'], ['nsaid', 'ulcer'
                    ['antacid', 'kidney'], ['ginkgo', 'anticoag'], ['h2', 'kidney'],
                    ['macrolide', 'heart'], ['quinolone', 'child']]
 
-TAP_JS = """()=>[...document.querySelectorAll('#view button,#view a')].filter(e=>!((e.matches('a.link')||e.matches('a.call-in'))&&e.closest('p,span,li,div'))).map(e=>{const b=e.getBoundingClientRect();return b.height>0&&b.height<44?((e.innerText||e.className)+'').slice(0,20)+':'+Math.round(b.height):null}).filter(Boolean)"""
+TAP_JS = """()=>[...document.querySelectorAll('#view button,#view a')].filter(e=>!((e.matches('a.link')||e.matches('a.call-in'))&&e.closest('p,span,li,div'))).map(e=>{const b=e.getBoundingClientRect();return b.height>0&&b.height<44?((e.innerText||e.className)+'').slice(0,20)+(e.innerText?'':'<'+(e.parentElement&&e.parentElement.className||'')+'|'+location.hash+'>')+':'+Math.round(b.height):null}).filter(Boolean)"""
 
 # Z6(2026-10-13 의사-피드백 §101) — 메디세이프처럼 알림을 잘, 어르신 약도. 단 「너무 자주 하면 안 된다 · 광고 알림 금지」(현욱님).
 #   같은 시각 약은 한 장으로 묶기 · 30분 뒤 한 번만 · 하루 «시각 수 + 1»장 · 건너뛰기(놓침과 따로) · 10분 뒤 다시(앱·웹) ·
