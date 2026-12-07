@@ -2149,12 +2149,12 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 :root[data-theme="dark"] .ha{background:#1F3540;color:#CFE8F1} :root[data-theme="dark"] .ha .ha-h{color:#E3F2F8!important} :root[data-theme="dark"] .ha .ha-s{color:#CFE8F1!important} :root[data-theme="dark"] .ha .ha-chips button{background:#16262E!important;border-color:#33505C!important;color:#CFE8F1!important}
 
 /* 첫 화면 오늘(11-30) */
-.ht-start{display:flex;flex-direction:column;justify-content:center;gap:6px;background:#DCEDF3;color:#0B4F66;border-radius:22px;padding:20px 18px}.ht-start small{font-size:.875rem;font-weight:700}.ht-start b{font-size:1.25rem;line-height:1.4;word-break:keep-all}.ht-go1{margin-top:8px;min-height:3.25rem}
+.ht-start{display:flex;flex-direction:column;justify-content:center;gap:6px;background:#DCEDF3;color:#0B4F66;border-radius:22px;padding:20px 18px}.ht-start small{font-size:.875rem;font-weight:700}.ht-or{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0 0;font-size:.9375rem;line-height:1.4;word-break:keep-all}.ht-or span{width:100%}.ht-or a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#F3F9FB;color:#0B4F66;font-weight:800;text-decoration:none}.ht-start b{font-size:1.25rem;line-height:1.4;word-break:keep-all}.ht-go1{margin-top:8px;min-height:3.25rem}.ht-start .ht-go1.btn{background:#FFFFFF;color:#0B4F66;border:2px solid #0B6E8E;box-shadow:none;font-weight:800}
 .ht-miss,.ht-news{display:flex;align-items:center;gap:10px;width:100%;min-height:3rem;margin-top:10px;padding:10px 12px;border:0;border-radius:14px;font:inherit;font-size:.941rem;text-align:left;cursor:pointer;word-break:keep-all}
 .ht-miss{background:#FFF4DC;color:#5A3D00}.ht-news{background:#FDECEA;color:#5E140A}.ht-miss span,.ht-news span{flex:1;min-width:0}.ht-miss svg,.ht-news svg{flex:none;width:1.125rem;height:1.125rem}
 .ht-fam{margin-top:10px;border-top:1px solid var(--line)}.ht-fam summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:3rem;cursor:pointer;font-weight:700;font-size:.941rem;color:var(--primary-deep)}.ht-fam summary::-webkit-details-marker{display:none}.ht-fam summary span{flex:1}.ht-fam summary svg{width:1.125rem;height:1.125rem;flex:none}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ht-start{background:#1F3540;color:#CFE8F1} :root:not([data-theme="light"]) .ht-miss{background:#2E2619;color:#F3E2B8} :root:not([data-theme="light"]) .ht-news{background:#3A2420;color:#F6C9BF} }
-:root[data-theme="dark"] .ht-start{background:#1F3540;color:#CFE8F1} :root[data-theme="dark"] .ht-miss{background:#2E2619;color:#F3E2B8} :root[data-theme="dark"] .ht-news{background:#3A2420;color:#F6C9BF}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ht-start{background:#1F3540;color:#CFE8F1}:root:not([data-theme="light"]) .ht-start .ht-go1.btn{background:#0F2A33;color:#CFE8F1;border-color:#5FB3CC}:root:not([data-theme="light"]) .ht-start .ht-or a{background:#2A4552;color:#CFE8F1} :root:not([data-theme="light"]) .ht-miss{background:#2E2619;color:#F3E2B8} :root:not([data-theme="light"]) .ht-news{background:#3A2420;color:#F6C9BF} }
+:root[data-theme="dark"] .ht-start{background:#1F3540;color:#CFE8F1}:root[data-theme="dark"] .ht-start .ht-go1.btn{background:#0F2A33;color:#CFE8F1;border-color:#5FB3CC}:root[data-theme="dark"] .ht-start .ht-or a{background:#2A4552;color:#CFE8F1} :root[data-theme="dark"] .ht-miss{background:#2E2619;color:#F3E2B8} :root[data-theme="dark"] .ht-news{background:#3A2420;color:#F6C9BF}
 
 /* 약상담 — 내 약으로 본 답(12-01) */
 .ask-mine{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:#EEF6F9;color:var(--text)}.ask-mine p{margin:0 0 8px;font-size:1rem;line-height:1.65;word-break:keep-all}.ask-mine p:last-of-type{margin-bottom:0}
@@ -3874,7 +3874,7 @@ function homeQuick(n){
 const ER_LINE = () => `<a class="er-line" href="tel:119">${I.alert}<span>가슴이 조이듯 아프거나, 숨이 많이 차거나, 말이 어눌하고 한쪽에 힘이 빠지면 <b>바로 119</b></span></a>`;
 /* 11-26 현욱님 홈 「가」 — 오늘 약 한 장 → 파란 질문 칸(증상 단추 안에) → 내 약 · 약 더하기 */
 /* 11-30 현욱님 「첫 화면을 내 약 기준 오늘로」 — 약이 없으면 단추 하나, 시간이 없으면 시간 정하기, 있으면 지금 약 + 놓친 약 + 곧 떨어짐 + 내 약 소식 한 줄 + 가족(접힘) */
-function homeStart(){ return `<section class="sec ht ht-start" aria-label="오늘 약"><small>오늘</small><b>약봉투를 찍으면 오늘 드실 약을 정리해 드려요</b><button type="button" class="btn ht-go1" onclick="rxOpen()">${I.eye} 약봉투 사진으로 시작</button></section>`; }
+function homeStart(){ return `<section class="sec ht ht-start" aria-label="오늘 약"><small>오늘</small><b>약봉투를 찍으면 오늘 드실 약을 정리해 드려요</b><button type="button" class="btn ht-go1" onclick="rxOpen()">${I.eye} 약봉투 사진으로 시작</button><p class="ht-or"><span>사진이 없으면</span><a href="#/me?t=meds">약 이름으로 담기 ›</a><a href="#/pill">알약 모양으로 찾기 ›</a></p></section>`; }   /* 12-07 패널(Main) — 약 넣는 길 셋(사진·이름·모양)이 첫 화면에서 한 번에 보이게 */
 function homeNews(){ let rc = 0, ix = 0;
   try { rc = takingItems().filter(x => x.pub && recallNote(x.pub.seq, true, x.pub.full || x.name)).length; } catch (e) {}
   try { if (takingItems().length > 1) { const r = ixRun([]); ix = r.hits.filter(h => h.r.lv === 'stop').length + r.dupeGroups.length; } } catch (e) {}
@@ -3915,7 +3915,7 @@ function easyToday(S, done, total, stk){
 </section>`; }
 function homeAsk(){
   return `<section class="sec ha" aria-label="어디가 불편하세요"><h1 class="ha-h">${takingItems().length ? '무엇이든 물어보세요' : '어디가 불편하세요?'}</h1><p class="ha-s">${takingItems().length ? '담아 두신 약과 오늘 먹은 기록으로 답해 드려요' : '증상으로 맞는 약을 찾아 드려요'}</p>
-    <label class="ha-in">${I.search}<input id="haq" type="search" enterkeyhint="search" placeholder="${takingItems().length ? '예) 감기약 같이 먹어도 돼요?' : '예) 머리가 아프고 열이 나요'}" aria-label="어디가 불편한지 적기"></label>
+    <label class="ha-in">${I.search}<input id="haq" type="search" enterkeyhint="search" placeholder="${takingItems().length ? '예) 감기약 같이 먹어도 돼요?' : '예) 머리 아프고 열나요'}" aria-label="어디가 불편한지 적기"></label>
     ${svOn() ? '' : `<div class="ha-chips">${[['headache', '두통'], ['cold', '감기·몸살'], ['dyspepsia', '소화불량'], ['constipation', '변비'], ['msk', '근육통'], ['heartburn', '속쓰림']].filter(x => byId(D.symptoms, x[0])).map(x => `<button type="button" onclick="go('/symptom/${x[0]}')">${x[1]}</button>`).join('')}</div>`}</section>
   ${svOn() ? `<div class="sv-tiles one">${SV_HOME.map(id => byId(D.symptoms, id)).filter(Boolean).map(x => `<button class="sv-tile ${gcls(x.group)}" onclick="go('/symptom/${x.id}')"><span class="ic">${sicon(x)}</span><b>${esc(x.name.split(' (')[0])}</b></button>`).join('')}</div>` : ''}`;
 }
