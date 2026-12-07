@@ -4800,20 +4800,51 @@ window.언어칸 = function () {
     var 단 = r.위험 && r.위험.전화 && /^[\d+][\d\s-]*$/.test(String(r.위험.전화)) ? '<a class="btn ask-call" href="tel:' + esc(String(r.위험.전화).replace(/[^\d+]/g, '')) + '">' + I.alert + ' ' + esc(r.위험.전화) + ' 전화</a>' : '';
     return '<article class="ask-ans' + (r.위험 ? ' sos-split" role="alert"' : r.위 ? ' warn"' : '"') + '><div class="ask-kb" style="padding:12px 16px"><p class="tk-lh">앞에서 드린 답과 같아요 — 지금 할 일만 다시</p>' + (할.length ? '<ul class="tk-list">' + 할.slice(0, 4).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + 단 + '</div></article>';
   }
+  /* 12-08 한 벌 — 답 카드(백세 합격 시안 「하나」·급한 답 「셋째」 뼈대). 글은 답 자료 그대로, 순서와 꼴만 */
+  function 맨글(t) { return String(t || '').replace(/\*\*/g, ''); }
+  function 머리꼬리(t) { t = 맨글(t).trim(); var m = t.match(/^(.{6,60}?)\s+—\s+(.+)$/); if (m) return [m[1], m[2]];
+    m = t.match(/^(.{6,90}?[요다]\.)\s+(.+)$/); return m ? [m[1], m[2]] : [t, '']; }
+  function 담기줄() { return !(ME.taking || []).length ? '<p class="keep8"><a href="#/me?t=meds">약을 담아 두면 다음 질문부터 내 약으로 답해 드려요 ›</a></p>' : ''; }
+  function 급카드(w, 근) {
+    var 번 = String(w.전화 || ''), 숫 = /^[\d+][\d\s-]*$/.test(번), 위기 = /109|1577/.test(번), 문 = 맨글(w.말), 줄들 = (문.match(/[^.]+\.(?=\s|$)|[^.]+$/g) || [문]).map(function (x) { return x.trim(); }).filter(Boolean), 고 = 위기 ? 0 : 줄들.findIndex(function (x) { return /119|109|1577|응급실|전화|연락/.test(x); }), 머 = (줄들[고 < 0 ? 0 : 고] || 문).trim(), 꼬 = 줄들.filter(function (x, i) { return i !== (고 < 0 ? 0 : 고); }).join(' ').trim();   /* 할 일(전화·응급실) 문장을 굵은 머리로 */
+    var 꼬리표 = 위기 ? 번 + ' · 24시간 들어 줘요' : 숫 ? '지금 ' + 번 : '지금 응급실';
+    return '<article class="ask-ans sos a8" role="alert"><div class="c8a"><span class="tag8' + (위기 ? '' : ' red') + '"><i></i>' + esc(꼬리표) + '</span><p class="ah8 ask-c">' + esc(머) + '</p>' + (꼬 ? '<p class="ap8">' + esc(꼬) + '</p>' : '') +
+      (숫 ? '<a class="go8' + (위기 ? '' : ' red') + ' ask-call" href="tel:' + esc(번.replace(/[^\d+]/g, '')) + '">' + esc(번) + ' 전화</a>' : '') +
+      (위기 ? '<p class="sub8c"><a href="tel:1577-0199">1577-0199 정신건강 상담</a> · <a href="tel:119">급하면 119</a></p>' : '<p class="sub8c"><a href="#/map">가까운 응급실 찾기 ›</a></p>') + '</div>' +
+      (위기 ? '' : '<div class="c8a"><p class="lab8">' + (숫 ? '기다리는 동안 할 것' : '가는 동안 할 것') + '</p><ol class="do8">' + [['약 봉투·남은 약 챙기기', '무엇을 언제 얼마나 먹었는지 보여 주면 치료가 빨라요.'], ['혼자 운전하지 않기', '다른 사람과 함께 가거나 구급차를 기다려요.'], ['곁에 사람 두기', '깨워서 대답하는지, 숨을 평소처럼 쉬는지 봐요.']].map(function (x, i) { return '<li><span class="num8">' + (i + 1) + '</span><span class="tx8"><b>' + x[0] + '</b><em>' + x[1] + '</em></span></li>'; }).join('') + '</ol></div>') +
+      (근 && !위기 && window.상담부품 ? '<details class="ask-more c8a ask-kb"><summary>왜 그런가요 · 병원에서는' + I.chev + '</summary>' + 급그림(근) + '</details>' : '') +
+      (위기 ? '' : 응급약줄().replace('class="ask-kb"', 'class="keep8"')) + '</article>';
+  }
+  function 답카드(r, 단, 상글, 지금먼저) {
+    var hc = 머리꼬리(r.결), 할 = (r.할 || []).map(맨글), 갈 = function (x) { return /→|바로\s*(119|응급)|119|응급실|오늘\s*진료|진료를\s*받/.test(x); };
+    var 일 = 할.filter(function (x) { return !갈(x); }).slice(0, 3), 병 = 할.filter(갈);
+    var 꼬 = r.위 ? '<span class="tag8 amb"><i></i>오늘 살펴보세요</span>' : '<span class="tag8"><i></i>급하지 않아요</span>';
+    var 줄 = function (x, i) { var m = x.match(/^(.{4,40}?)\s+—\s+(.+)$/) || x.match(/^(.{4,60}?[요다]\.)\s+(.+)$/); return '<li><span class="num8">' + (i + 1) + '</span><span class="tx8"><b>' + esc(m ? m[1] : x) + '</b>' + (m ? '<em>' + esc(m[2]) + '</em>' : '') + '</span></li>'; };
+    var 때 = function (x) { var m = x.split(/\s*→\s*/), 뒤 = m.length > 1 ? m.slice(1).join(' ') : '', 앞 = m[0], 급 = /119|바로|응급실|지금/.test(뒤 || x) ? 'red' : /오늘/.test(뒤 || x) ? 'amb' : 'blu';
+      var 표 = 뒤 ? 뒤.replace(/[.。]$/, '') : (급 === 'red' ? '바로' : 급 === 'amb' ? '오늘' : '며칠 안'); return '<li><span class="tag8 ' + 급 + '">' + esc(표.length > 14 ? (급 === 'red' ? '바로' : '오늘') : 표) + '</span><span>' + esc(뒤 ? 앞 : x) + (뒤 && 표.length > 14 ? ' — ' + esc(뒤) : '') + '</span></li>'; };
+    return '<article class="ask-ans a8' + (r.위 ? ' warn' : '') + '">' + (지금먼저 ? '' : 상글) +
+      '<div class="c8a">' + (r.받 ? '<p class="lab8">' + esc(r.받) + '</p>' : '') + 꼬 + '<p class="ah8 ask-c">' + esc(hc[0]) + '</p>' + (hc[1] ? '<p class="ap8">' + esc(hc[1]) + '</p>' : '') + '</div>' +
+      (일.length ? '<div class="c8a"><p class="lab8">지금 해 볼 것</p><ol class="do8 ask-do">' + 일.map(줄).join('') + '</ol></div>' : '') +
+      (병.length ? '<div class="c8a"><p class="lab8">이럴 땐 병원·약국에</p><ul class="when8">' + 병.map(때).join('') + '</ul></div>' : '') +
+      (단 || (r.칩 || []).length || r.더 ? '<div class="more8">' + (단 || '') + ((r.칩 || []).map(칩).join('')) + '</div>' : '') +
+      (r.더 ? '<details class="ask-more c8a"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + (지금먼저 ? 상글 : '') +
+      '<p class="src8">진단이 아니라 안내예요 · <a href="#/about">근거 보기</a></p>' + 담기줄() + '</article>';
+  }
   function 답그리기(r) {
-    if (r.위험 && r.근) return '<article class="ask-ans sos-split" role="alert"><div class="sos-band"><p class="ask-c">' + esc(r.위험.말) + '</p>' + (r.위험.전화 && /^[\d+][\d\s-]*$/.test(String(r.위험.전화)) ? '<a class="btn ask-call" href="tel:' + esc(String(r.위험.전화).replace(/[^\d+]/g, '')) + '">' + I.alert + ' ' + esc(r.위험.전화) + ' 전화</a>' : '') + '</div><div class="ask-kb">' + 급그림(r.근) + '</div>' + 응급약줄() + '</article>';
-    if (r.위험) return '<article class="ask-ans sos" role="alert"><p class="ask-c">' + esc(r.위험.말) + '</p>' + (r.위험.전화 && /^[\d+][\d\s-]*$/.test(String(r.위험.전화)) ? '<a class="btn ask-call" href="tel:' + esc(String(r.위험.전화).replace(/[^\d+]/g, '')) + '">' + I.alert + ' ' + esc(r.위험.전화) + ' 전화</a>' : '') + (/109|1577/.test(String(r.위험.전화 || '')) ? '' : 응급약줄().replace('class="ask-kb"', 'class="ask-kb" style="margin-top:8px"')) + '</article>';
+    if (r.위험) return 급카드(r.위험, r.근);   /* 12-08 — 급한 답은 한 뼈대(엔진 글은 «왜 그런가요» 접힘으로만) */
+    if (r.위험) return 급카드(r.위험);
     if (r.외) { var G = 외글[window.LANG] || 외글.en, N0 = (window.I18N && window.I18N.emg) || {}; return '<article class="ask-ans"><p class="ask-c">' + esc(G[0]) + '</p><div class="ask-chips">' + r.찾.map(function (x) { var 제 = x.t; try { if (window.I18N && I18N.t) 제 = I18N.t(x.t); } catch (e) {} return /[가-힣]/.test(제) ? '' : '<a class="chip" href="#' + esc(x.h) + '">' + esc(제) + '</a>'; }).join('') + '<a class="chip" href="#/drugs">' + esc(G[1]) + ' · ' + esc((window.I18N && I18N.t ? I18N.t('약 사전') : '') || 'Medicines') + '</a></div>' + (N0.e ? '<p class="ask-keep">' + esc(G[2]) + esc(N0.e) + '</p>' : '') + '<p class="ask-keep"><a href="#/me?t=meds">' + esc(G[3]) + ' ›</a></p></article>'; }
     if (!r.결 && !r.근) return '<article class="ask-ans"><p class="ask-c">아직 이 질문은 찾지 못했어요. 이렇게 물어보시면 찾을 수 있어요.</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div></article>';
     /* 11-17 주요 단추 하나 + 나머지는 글 링크 */
-    var 단 = (r.단 || []).map(function (b, i) { var k = 'a' + 묻기.log.length + '_' + i + '_' + Date.now() % 100000; 묻기.할일[k] = b.할; return i === 0 ? '<button type="button" class="btn" ' + DI('solid') + ' onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + I.chev + '</button>' : '<button type="button" class="ask-link" onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + ' ›</button>'; }).join('');
-    var 상글 = r.상담 ? '<div class="ask-mine"><p class="ask-mine-h">' + I.user + '<span>내 약·내 기록으로 본 답</span></p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-mine-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
+    var 단 = (r.단 || []).map(function (b, i) { var k = 'a' + 묻기.log.length + '_' + i + '_' + Date.now() % 100000; 묻기.할일[k] = b.할; return '<button type="button" class="pill8' + (i === 0 ? ' on' : '') + '" onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + '</button>'; }).join('');
+    var 상글 = r.상담 ? '<div class="ask-mine c8a"><p class="lab8">내 약·내 기록으로 본 답</p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-mine-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
     var 지금먼저 = r.위 && /지금|바로|곧바로/.test(r.결 || '') && !r.근;   /* 12-07 F — 지금 할 일(저혈당 15-15 등)이 내 약 글 밑에 묻히지 않게: 내 약 글은 맨 뒤로 */
-    return '<article class="ask-ans' + (r.위 ? ' warn' : '') + '">' + (r.받 ? '<p class="ask-got">' + esc(r.받) + '</p>' : '') + (지금먼저 ? '' : 상글) + (r.근 && window.상담부품 ? '<div class="ask-kb">' + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것과 담아 두신 약에 맞춘 안내예요. 직접 진료한 의사·약사의 판단이 먼저예요.' }) + '</div>' : (r.결 ? '<p class="ask-c">' + 짧게(r.결) + '</p>' : '') + ((r.할 || []).length ? '<ol class="ask-do">' + r.할.map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ol>' : '')) +
-      (단 ? '<div class="ask-act">' + 단 + '</div>' : '') + ((r.칩 || []).length ? '<div class="ask-chips">' + r.칩.map(칩).join('') + '</div>' : '') +
-      (r.더 ? '<details class="ask-more"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + (지금먼저 ? 상글 : '') + (!(ME.taking || []).length ? '<p class="ask-keep"><a href="#/me?t=meds">드시는 약을 담아 두면 먹을 시간에 알려 드리고, 다음 질문부터 내 약으로 답해 드려요 ›</a></p>' : '') + '</article>';
+    if (!r.근) return 답카드(r, 단, 상글, 지금먼저);   /* 12-08 한 벌 — 합격한 백세 답 화면 뼈대 */
+    return '<article class="ask-ans a8' + (r.위 ? ' warn' : '') + '">' + (지금먼저 ? '' : 상글) + '<div class="c8a ask-kb">' + (r.받 ? '<p class="lab8">' + esc(r.받) + '</p>' : '') + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것과 담아 두신 약에 맞춘 안내예요. 직접 진료한 의사·약사의 판단이 먼저예요.' }) + '</div>' +
+      (단 ? '<div class="more8">' + 단 + '</div>' : '') + ((r.칩 || []).length ? '<div class="more8">' + r.칩.map(칩).join('') + '</div>' : '') +
+      (r.더 ? '<details class="ask-more c8a"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + (지금먼저 ? 상글 : '') + 담기줄() + '</article>';
   }
-  function 칩(c) { return '<button type="button" class="chip" onclick="묻기보냄(this.textContent)">' + esc(c) + '</button>'; }
+  function 칩(c) { return '<button type="button" class="chip pill8" onclick="묻기보냄(this.textContent)">' + esc(c) + '</button>'; }
   묻기.할일 = {};
   window.묻기단추 = function (k) { var f = 묻기.할일[k]; if (typeof f === 'function') f(); else if (f) go(f); };
   window.묻기보냄 = function (글) {
@@ -4829,7 +4860,7 @@ window.언어칸 = function () {
   };
   function 그림() {
     var 곳 = document.getElementById('asklog'); if (!곳) return;
-    곳.innerHTML = 묻기.log.map(function (x) { return '<div class="ask-me"><span>' + esc(x.q) + '</span></div><div class="ask-row">' + 잉크얼굴() + '<img class="ask-face" src="' + esc(BRANDMARK) + '" alt="약지도" width="32" height="32">' + x.html + '</div>'; }).join('');
+    곳.innerHTML = 묻기.log.map(function (x) { return '<div class="ask-me"><span>' + esc(x.q) + '</span></div><div class="ask-row">' + 잉크얼굴() + x.html + '</div>'; }).join('');
     var 끝 = 곳.lastElementChild; if (끝) try { (끝.previousElementSibling || 끝).scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
     var 처음 = document.getElementById('askfirst'); if (처음) 처음.hidden = 묻기.log.length > 0;
   }
@@ -5061,8 +5092,8 @@ window.언어칸 = function () {
     var 기다려 = function (go, n) { var R = null; try { R = rxLoad(); } catch (e) {} if (!R || !R.wait || n > 30) go(); else setTimeout(function () { 기다려(go, (n || 0) + 1); }, 100); };
     setTimeout(function () { 그림(); var dq = q ? decodeURIComponent(q) : ''; 묻기.대기 = 묻기.대기 || {}; if (dq && !묻기.대기[dq] && !묻기.log.some(function (x) { return x.q === dq; })) { 묻기.대기[dq] = 1; 기다려(function () { 묻기보냄(dq); }); } }, 0);   /* 12-07 패널 — 엔진을 기다리는 사이 화면이 두 번 그려지면 같은 질문이 두 번 들어가던 것 */
     window.약지도대화 = { 위험: 위험, 공용위험: 공용위험, 처리: 처리, 약찾기: 약찾기, 답짓기: 답짓기 };
-    return topBar({ back: '홈' }) + '<h1>물어보기</h1><p class="small muted" style="margin:4px 0 12px">앱 안의 안내예요 · 이 폰 안에서만 읽어요</p>' +
-      '<form class="ask-in" onsubmit="event.preventDefault();var i=this.querySelector(\'input\');묻기보냄(i.value);i.value=\'\';i.blur()"><input type="text" enterkeyhint="send" placeholder="예) 목이 아파요" aria-label="어디가 아프세요? 어떤 약이 궁금하세요?"><button type="submit" class="btn">묻기</button></form>' +
+    return topBar({ back: '홈', nosearch: true }) + '<h1 class="h8">물어보기</h1>' +
+      '<form class="ask-in f8" onsubmit="event.preventDefault();var i=this.querySelector(\'input\');묻기보냄(i.value);i.value=\'\';i.blur()">' + I.search + '<input type="text" enterkeyhint="send" placeholder="예) 목이 아파요" aria-label="어디가 아프세요? 어떤 약이 궁금하세요?">' + (typeof micOK === 'function' && micOK() ? '<button type="button" class="mic8" onclick="micGo(this)" aria-label="말로 묻기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>' : '') + '<button type="submit" class="ask-go8">묻기</button></form>' +
       '<div id="askfirst"><p class="small muted" style="margin:12px 0 6px">이렇게 물어보세요</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div><details class="ask-morechips"><summary>더 보기' + I.chev + '</summary><div class="ask-chips">' + 예시.slice(4).map(칩).join('') + '</div></details></div>' +
       '<div id="asklog" class="ask-log" aria-live="polite"></div><details class="ask-disc"><summary>참고용 안내예요 — 진단이 아니에요' + I.chev + '</summary>' + disclaimer() + '</details>';
   };
@@ -5510,7 +5541,7 @@ window.처음계정 = () => D.meta?.account !== true || srvLoggedIn() ? '' : `<d
   <div class="actions two"><button class="btn line" onclick="helloFinish();go('/login')">${I.user} 로그인 · 계정 만들기</button><button class="btn line" onclick="helloFinish()">둘러보기</button></div></div>`;
 /* 넓은 화면 왼쪽 메뉴의 앱 표시(아티팩트는 BRANDMARK 가 다르다) · 계정이 꺼져 있으면 메뉴의 계정 칸을 뺀다 */
 try { const nv = document.querySelector('nav.tabbar');
-  if (nv && !nv.querySelector('.nav-mark')) nv.insertAdjacentHTML('afterbegin', `<a class="nav-mark pc" href="#/home"><img src="${esc(BRANDMARK)}" alt="" width="36" height="36"><span><b>약지도</b><small>집에서 할 일 · 약국 약 · 진료 신호를 차례로</small></span></a>`);
+  if (nv && !nv.querySelector('.nav-mark')) nv.insertAdjacentHTML('afterbegin', `<a class="nav-mark pc" href="#/home"><span><b>약지도</b><small>집에서 할 일 · 약국 약 · 진료 신호를 차례로</small></span></a>`);
   if (nv && D.meta?.account === true && !nv.querySelector('.nav-acct')) nv.insertAdjacentHTML('beforeend', `<button data-tab="login" class="pc nav-acct" aria-label="계정 · 로그인" onclick="go('/login')"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4"/></svg>계정 · 로그인</button>`);
   if (/^#\/login/.test(location.hash)) nv.querySelector('.nav-acct')?.classList.add('on'); } catch (e) {}
 
@@ -5521,7 +5552,6 @@ window.문_login = (_, q) => {
   const 켜짐 = D.meta?.account === true, 나 = srvLoggedIn();
   return `<div class="door lg">
   <button type="button" class="back door-back" onclick="문나가기()">${I.prev}뒤로</button>
-  <img class="door-mark" src="${esc(BRANDMARK)}" alt="" width="64" height="64">
   <h1>${나 ? '메디나눔 계정' : '로그인하면 폰을 바꿔도<br>그대로 이어 봐요'}</h1>
   ${나 ? '' : `<ul class="lg-list">
     <li>${I.check}<span>새 휴대폰에서 같은 이메일로 로그인하면 약통·복용 기록이 그대로 와요</span></li>

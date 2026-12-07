@@ -1037,7 +1037,7 @@ def consent_checks(br, url, fails):
     pg.check('#srvAgree')
     if pg.is_disabled('#srvDoorGo'): fails.append('로그인 문: 서버 저장에 동의했는데 「메일로 계속하기」가 막혀 있습니다')
     pg.goto(url + '#/home'); pg.wait_for_timeout(500)
-    if not pg.query_selector('.top .acct-btn'): fails.append('홈: 머리 오른쪽에 계정 단추가 없습니다(현욱님 10-29)')
+    if not pg.query_selector('.top .hd-add'): fails.append('홈: 머리 오른쪽에 「약 담기」 단추가 없습니다(12-08 한 벌 — 계정은 「내 정보」 탭)')
     pg.goto(url + '#/me?t=set&all=1'); pg.wait_for_timeout(600)
     _first = pg.evaluate("()=>{const c=document.querySelector('#view .sec.card');return c?c.className:''}")
     if 'acct-card' not in _first: fails.append(f'설정: 맨 위 첫 칸이 계정 카드가 아닙니다 — {_first!r}')
