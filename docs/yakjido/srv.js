@@ -4207,7 +4207,7 @@ window.언어칸 = function () {
   function 증상카드(s) {
     var tri = s.triage && s.triage.pharmacy, 할 = (s.how || []).slice(0, 2), er = s.care && s.care.er && s.care.er[0];
     if (er) 할.push('응급 신호 — ' + er + ' 등은 약 말고 119');
-    return { 결: 첫문장(tri || s.lead || s.short || s.name), 할: 할.slice(0, 3),
+    return { 한줄: s.line, 결: 첫문장(tri || s.lead || s.short || s.name), 할: 할.slice(0, 3),   /* 12-08 — 굵은 결론 한 줄(22자 안쪽, 그 증상 글을 줄인 것) */
       단: [단추('이렇게 하세요 — ' + s.name, '/symptom/' + s.id, 1)],
       더: [(s.pharmacy || []).length ? '<p class="small muted">약국에서</p><ul class="plain">' + s.pharmacy.slice(0, 3).map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ul>' : '',
            (s.selfcare || []).length ? '<p class="small muted">집에서</p><ul class="plain">' + s.selfcare.slice(0, 3).map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ul>' : ''].join('') };
@@ -4806,7 +4806,8 @@ window.언어칸 = function () {
     m = t.match(/^(.{6,90}?[요다]\.)\s+(.+)$/); return m ? [m[1], m[2]] : [t, '']; }
   function 담기줄() { return !(ME.taking || []).length ? '<p class="keep8"><a href="#/me?t=meds">약을 담아 두면 다음 질문부터 내 약으로 답해 드려요 ›</a></p>' : ''; }
   function 급카드(w, 근) {
-    var 번 = String(w.전화 || ''), 숫 = /^[\d+][\d\s-]*$/.test(번), 위기 = /109|1577/.test(번), 문 = 맨글(w.말), 줄들 = (문.match(/[^.]+\.(?=\s|$)|[^.]+$/g) || [문]).map(function (x) { return x.trim(); }).filter(Boolean), 고 = 위기 ? 0 : 줄들.findIndex(function (x) { return /119|109|1577|응급실|전화|연락/.test(x); }), 머 = (줄들[고 < 0 ? 0 : 고] || 문).trim(), 꼬 = 줄들.filter(function (x, i) { return i !== (고 < 0 ? 0 : 고); }).join(' ').trim();   /* 할 일(전화·응급실) 문장을 굵은 머리로 */
+    var 번 = String(w.전화 || ''), 숫 = /^[\d+][\d\s-]*$/.test(번), 위기 = /109|1577/.test(번), 문 = 맨글(w.말), 줄들 = (문.match(/[^.]+\.(?=\s|$)|[^.]+$/g) || [문]).map(function (x) { return x.trim(); }).filter(Boolean), 고 = 위기 ? 0 : 줄들.findIndex(function (x) { return /119|109|1577|응급실|전화|연락/.test(x); }), 머 = (줄들[고 < 0 ? 0 : 고] || 문).trim(), 꼬 = 줄들.filter(function (x, i) { return i !== (고 < 0 ? 0 : 고); }).join(' ').trim(), 조 = 위기 ? null : 머.match(/^(.{8,}?(?:하면|이면|있으면|없으면|때는?))\s*,?\s*((?:지금|바로|곧바로)\s.+)$/);
+    if (조) { 머 = 조[2]; 꼬 = (조[1].replace(/하면$/, '할 때예요.').replace(/있으면$/, '있을 때예요.').replace(/없으면$/, '없을 때예요.').replace(/이면$/, '일 때예요.').replace(/(때는?)$/, '$1예요.') + ' ' + 꼬).trim(); }   /* 12-08 Main — 결론은 할 일 한 줄, 조건은 그 아래 옅은 문장 */   /* 할 일(전화·응급실) 문장을 굵은 머리로 */
     var 꼬리표 = 위기 ? 번 + ' · 24시간 들어 줘요' : 숫 ? '지금 ' + 번 : '지금 응급실';
     return '<article class="ask-ans sos a8" role="alert"><div class="c8a"><span class="tag8' + (위기 ? '' : ' red') + '"><i></i>' + esc(꼬리표) + '</span><p class="ah8 ask-c">' + esc(머) + '</p>' + (꼬 ? '<p class="ap8">' + esc(꼬) + '</p>' : '') +
       (숫 ? '<a class="go8' + (위기 ? '' : ' red') + ' ask-call" href="tel:' + esc(번.replace(/[^\d+]/g, '')) + '">' + esc(번) + ' 전화</a>' : '') +
@@ -4816,10 +4817,13 @@ window.언어칸 = function () {
       (위기 ? '' : 응급약줄().replace('class="ask-kb"', 'class="keep8"')) + '</article>';
   }
   function 답카드(r, 단, 상글, 지금먼저) {
-    var hc = 머리꼬리(r.결), 할 = (r.할 || []).map(맨글), 갈 = function (x) { return /→|바로\s*(119|응급)|119|응급실|오늘\s*진료|진료를\s*받/.test(x); };
+    var hc = r.한줄 ? [r.한줄, 맨글(r.결)] : 머리꼬리(r.결), 할 = (r.할 || []).map(맨글), 갈 = function (x) { return /→|바로\s*(119|응급)|119|응급실|오늘\s*진료|진료를\s*받/.test(x); };
     var 일 = 할.filter(function (x) { return !갈(x); }).slice(0, 3), 병 = 할.filter(갈);
     var 꼬 = r.위 ? '<span class="tag8 amb"><i></i>오늘 살펴보세요</span>' : '<span class="tag8"><i></i>급하지 않아요</span>';
-    var 줄 = function (x, i) { var m = x.match(/^(.{4,40}?)\s+—\s+(.+)$/) || x.match(/^(.{4,60}?[요다]\.)\s+(.+)$/); return '<li><span class="num8">' + (i + 1) + '</span><span class="tx8"><b>' + esc(m ? m[1] : x) + '</b>' + (m ? '<em>' + esc(m[2]) + '</em>' : '') + '</span></li>'; };
+    var 줄 = function (x, i) { var 문 = (x.match(/[^.]+\.(?=\s|$)|[^.]+$/g) || [x]).map(function (y) { return y.trim(); }).filter(Boolean), 굵 = 문[0], 대 = 굵.match(/^(.{4,30}?)\s+—\s+(.+)$/), 둘 = [];
+      if (대) { 굵 = 대[1]; 둘.push(대[2]); } 둘 = 둘.concat(문.slice(1)); var 굵2 = 굵.replace(/\s*\([^)]*\)/g, ''), 괄 = 굵 !== 굵2 ? 굵.match(/\([^)]*\)/g).join(' ') : '';
+      if (괄) 둘.unshift(괄.replace(/[()]/g, ''));   /* 괄호 속 상표·용량은 옅은 줄로 */
+      return '<li><span class="num8">' + (i + 1) + '</span><span class="tx8"><b>' + esc(굵2) + '</b>' + (둘[0] ? '<em>' + esc(둘[0]) + '</em>' : '') + (둘.length > 1 ? '<details class="row8"><summary>자세히' + I.chev + '</summary><p>' + esc(둘.slice(1).join(' ')) + '</p></details>' : '') + '</span></li>'; };
     var 때 = function (x) { var m = x.split(/\s*→\s*/), 뒤 = m.length > 1 ? m.slice(1).join(' ') : '', 앞 = m[0], 급 = /119|바로|응급실|지금/.test(뒤 || x) ? 'red' : /오늘/.test(뒤 || x) ? 'amb' : 'blu';
       var 표 = 뒤 ? 뒤.replace(/[.。]$/, '') : (급 === 'red' ? '바로' : 급 === 'amb' ? '오늘' : '며칠 안'); return '<li><span class="tag8 ' + 급 + '">' + esc(표.length > 14 ? (급 === 'red' ? '바로' : '오늘') : 표) + '</span><span>' + esc(뒤 ? 앞 : x) + (뒤 && 표.length > 14 ? ' — ' + esc(뒤) : '') + '</span></li>'; };
     return '<article class="ask-ans a8' + (r.위 ? ' warn' : '') + '">' + (지금먼저 ? '' : 상글) +

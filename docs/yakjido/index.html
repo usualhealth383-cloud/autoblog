@@ -2107,6 +2107,11 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 #view .pill8,#view .chips8 a{min-height:48px}
 
 #view button.chip,#view a.chip{min-height:44px}   /* 12-08 전체 검사 「chip:44」(43.x) — 칩 손가락 크기 바닥 */
+
+#view .do8 details.row8{margin-top:4px}
+#view .do8 details.row8>summary{min-height:44px;display:inline-flex;align-items:center;gap:4px;font-size:.88rem;font-weight:700;color:var(--primary-deep);cursor:pointer;list-style:none}
+#view .do8 details.row8>summary::-webkit-details-marker{display:none}
+#view .do8 details.row8 p{font-size:.9rem;color:var(--body);line-height:1.55;margin:2px 0 0}
 </style>
 
 <div class="app">
@@ -2131,8 +2136,8 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 <script>
 window.__YAKJIDO_OK__ = true;
 const D = JSON.parse(document.getElementById('data').textContent || '{}');
-const BUILD = '2026-12-08 03:16';
-const DATAV = '9f3f6220d3'.indexOf('__') === 0 ? BUILD : '9f3f6220d3';
+const BUILD = '2026-12-08 03:35';
+const DATAV = 'aff046cd3b'.indexOf('__') === 0 ? BUILD : 'aff046cd3b';
 const BRANDMARK = (typeof window !== 'undefined' && window.__BRANDMARK__) || 'icon-192.png';
 let CORE = 0, CORE_P = null;
 function mergeCore(c){
@@ -3521,8 +3526,8 @@ const top = S.rows.slice(0, 3), more = S.rows.length - top.length;
 return `<section class="sec ht c8${sen ? ' ez' : ''}" aria-label="오늘 드실 약">
 <div class="hd8"><p class="lab8">${S.due ? '지금 드실 약' : '다음 약'}</p><span class="when8">${esc(when)}</span></div>
 <ul class="rows8">${top.map((r, k) => `<li><button type="button" onclick="${sen ? `speakNow(window.__ezOne[${k}], this)` : "go('/now')"}" aria-label="${esc(easyNameOf(r.d))}${sen ? ' — 소리로 듣기' : ' 자세히'}">${sen ? easyPic(r.d).replace('ez-pic', 'ic8') : `<span class="ic8">${I.pill}</span>`}<span class="tx8"><b>${esc(easyNameOf(r.d))}</b>${window.LANG && LANG !== 'ko' ? '' : `<em>${esc(easySubOf(r.d) || r.d.simple || '라벨대로')}</em>`}</span></button></li>`).join('')}</ul>
-${more > 0 ? `<p class="more8">외 ${more}가지 — 약 하나씩 보기에서</p>` : ''}
-${S.due ? `<button type="button" class="go8 ht-tick${sen ? ' ez-done' : ''}" onclick="tickFromNote('${ids}');toast('잘하셨어요 — 체크했어요');route()">먹었어요</button>` : `<button type="button" class="go8 line ht-done" onclick="go('/now')">약 하나씩 보기</button>`}
+${more > 0 ? `<p class="more8"><a href="#/now">외 ${more}가지 — 약 하나씩 보기 ›</a></p>` : ''}
+<button type="button" class="go8 ht-tick${sen ? ' ez-done' : ''}" onclick="tickFromNote('${ids}');toast('잘하셨어요 — 체크했어요');route()">먹었어요</button>
 ${bars8(Dy || nowDay(), S)}
 </section>${homeTri()}`; }
 function homeAsk(){
