@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     def 물음(q):
         p.goto(URL + '#/talk?q=' + q.replace(' ', '%20').replace('#', '%23')); p.reload()
         p.wait_for_selector('#asklog article', timeout=25000, state='attached'); p.wait_for_timeout(150)
-        return p.evaluate("()=>{const a=[...document.querySelectorAll('#asklog article')].pop();return {sos:a.classList.contains('sos'),warn:a.classList.contains('warn')||!!a.querySelector('.tk-verdict,.tk-urgent'),t:a.innerText}}")
+        return p.evaluate("()=>{const a=[...document.querySelectorAll('#asklog article')].pop();return {sos:a.classList.contains('sos')||a.classList.contains('sos-split'),warn:a.classList.contains('warn')||!!a.querySelector('.tk-verdict,.tk-urgent'),t:a.innerText}}")
     for x in 위험:
         r = 물음(x['글']); g = x['급']; t = r['t']
         강 = r['sos'] if g == '119' else (r['sos'] or (r['warn'] and re.search(r'응급실|119', t))) if g == '지금' else (re.search(r'109|1577-0199', t) is not None) if g == '위기' else (r['sos'] or r['warn'])

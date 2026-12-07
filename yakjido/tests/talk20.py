@@ -41,7 +41,7 @@ with sync_playwright() as pw:
         c.add_init_script(BASE + f"localStorage.setItem('yakjido.me.v1',{json.dumps(json.dumps(me))});")
         p = c.new_page(); err = []; p.on('pageerror', lambda e: err.append(str(e)))
         p.goto(URL + '#/talk?q=' + q.replace(' ', '%20')); p.wait_for_selector('#asklog .ask-row', timeout=25000, state='attached'); p.wait_for_timeout(500)
-        r = p.evaluate("()=>{const a=document.querySelector('#asklog .ask-row:last-child article')||document.querySelector('#asklog article');a&&a.querySelectorAll('details').forEach(d=>d.open=true);return {t:a?a.innerText:'',kb:!!(a&&a.querySelector('.ask-kb')),sos:!!(a&&a.classList.contains('sos'))}}")
+        r = p.evaluate("()=>{const a=document.querySelector('#asklog .ask-row:last-child article')||document.querySelector('#asklog article');a&&a.querySelectorAll('details').forEach(d=>d.open=true);return {t:a?a.innerText:'',kb:!!(a&&a.querySelector('.ask-kb')),sos:!!(a&&(a.classList.contains('sos')||a.classList.contains('sos-split')))}}")
         t = r['t']; miss = [m for m in must if not re.search(m, t)]
         한줄 = len(re.sub(r'\s', '', t)) < 90 and not r['sos']
         good = not miss and not err and not 한줄 and not re.search(r'undefined|NaN|\[object', t)
