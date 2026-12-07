@@ -3855,6 +3855,8 @@ window.언어칸 = function () {
     [['타이레놀', 'acetaminophen'], ['부루펜', 'ibuprofen'], ['애드빌', 'ibuprofen'], ['이지엔', 'ibuprofen'], ['탁센', 'naproxen'], ['아스피린', 'aspirin'], ['맥시부펜', 'dexibuprofen'], ['챔프', 'acetaminophen'], ['판콜', 'pancol-a'], ['판피린', 'panpyrin-t'], ['테라플루', 'theraflu'], ['콜대원', 'coldaewon'], ['게보린', 'geworin'], ['펜잘', 'penzal'], ['그날엔', 'gnalen'], ['타이레놀콜드', 'tylenol-cold']].forEach(function (x) { 넣기(x[0], x[1]); });
     /* 성분 화면 이름은 괄호를 뗀 통째로만(괄호 안은 「마른기침」「두드러기」 같은 쓰임새라 약 이름이 아니다). 제품 하나짜리 화면(「판콜에이 내복액」)은 앞 낱말도. 제품 이름은 그다음 — 복합제 화면 이름이 성분 화면의 제품 목록보다 먼저 */
     (D.drugs || []).forEach(function (d) { 넣기(String(d.name).replace(/\s*\(.*?\)/g, ''), d.id); if ((d.products || []).some(function (p) { return p.name === d.name; })) 넣기(짧은이름(d.name), d.id); if (d.en) 넣기(String(d.en).toLowerCase(), d.id); });
+    /* 12-07 — 「오메프라졸·에스오메프라졸」처럼 가운뎃점으로 묶은 화면 이름은 조각마다(세 글자 이상)도 — 「오메프라졸 오래 먹어도」를 못 찾던 것 */
+    (D.drugs || []).forEach(function (d) { String(d.name).replace(/\s*\(.*?\)/g, '').split('·').forEach(function (x) { if (x.trim().length >= 3) 넣기(x.trim(), d.id); }); });
     (D.drugs || []).forEach(function (d) { (d.products || []).forEach(function (p) { 넣기(짧은이름(p.name), d.id); }); });
     return 이름표;
   }
@@ -3992,7 +3994,7 @@ window.언어칸 = function () {
   };
   var 위험말 = {
     ko: { hr: ['(24시간)', '(상담 시간은 지역마다 달라요)'], s: function (e) { return '스스로 해치려고 약을 먹었거나, 깨우기 어렵거나, 숨쉬기 어렵거나, 경련하면 지금 ' + e + '에 전화하세요. 혼자 있지 말고 직접 운전하지 마세요. 약 상자와 남은 약을 챙기세요.'; }, p: function (P, e) { return '실수로 많이 먹었고 깨어 있고 숨을 평소처럼 쉬면, 증상이 없어도 지금 ' + P + '에 연락하세요. 스스로 해치려고 먹었거나 숨쉬기 어렵거나 경련·쓰러짐·깨우기 어려움이 있으면 ' + e + '. 억지로 토하게 하지 마시고, 약 상자와 남은 약을 챙기세요. 아세트아미노펜은 처음엔 멀쩡해도 몇 시간~며칠 뒤 간이 상할 수 있어요.'; }, o: function (e) { return '약을 너무 많이 먹었거나 아이가 약을 주워 먹었다면 증상이 없어도 지금 ' + e + '에 연락하세요. 억지로 토하게 하지 마시고, 약 상자와 남은 약을 챙기세요. 직접 운전해서 가지 마세요. 아세트아미노펜은 처음엔 멀쩡해도 몇 시간~며칠 뒤 간이 상할 수 있어요.'; }, n: function (e) { return '지금 위험하면 ' + (/^\d/.test(e) ? '응급 번호 ' + e : e) + '에 전화하세요. 곁에 있는 사람에게도 지금 알려 주세요.'; }, m: function (p, e) { return '많이 힘드시군요. 혼자 견디지 마세요 — 지금 ' + p + '에 전화하면 바로 이야기를 들어 줘요(24시간). 위험이 급하면 ' + e + '.'; }, b: function (e) { return '3개월이 안 된 아기가 38℃ 이상이면 해열제보다 진료가 먼저예요. 지금 응급실로 가거나 ' + e + '에 전화하세요.'; }, i: function (e) { return '생후 3~5개월 아기가 39℃ 이상이면 해열제보다 진료가 먼저예요(우리 집 소아과와 같은 기준). 지금 응급실로 가거나 ' + e + '에 전화하세요.'; }, h: function (e) { return '41℃ 이상이면 지금 응급실로 가거나 ' + e + '에 전화하세요.'; }, c: function (e) { return '항암 치료 중 38℃ 이상은 바로 병원에 알려야 하는 열이에요. 치료받는 병원 응급 연락처나 ' + e + '로.'; }, r: function (e) { return '약보다 진료가 먼저예요. 지금 ' + e + '에 전화하거나 응급실로 가세요. 직접 운전하지 마세요.'; },
-      g: function (e) { return '인슐린을 많이 맞았거나 당뇨약을 먹고 식은땀·떨림이 나며 정신이 흐려지면 저혈당일 수 있어요. 지금 ' + e + '에 전화하세요. 깨어 있고 삼킬 수 있을 때만 사탕·주스·설탕물 같은 단 것을 바로 드세요 — 정신이 흐리거나 깨지 않으면 입으로 아무것도 주지 마세요. 혼자 있지 마세요.'; },
+      g: function (e) { return '인슐린을 많이 맞았거나 당뇨약을 먹고 식은땀·떨림이 나며 정신이 흐려지면 저혈당일 수 있어요. 지금 ' + e + '에 전화하세요. 깨어 있고 삼킬 수 있을 때만 사탕 3~4개나 주스·설탕물 반 컵(당 15 g)을 바로 드시고, 15분 뒤 다시 재서 아직 70보다 낮으면 한 번 더 드세요 — 정신이 흐리거나 깨지 않으면 입으로 아무것도 주지 마세요. 혼자 있지 마세요.'; },
       x: function (P, e) { return (P ? '세제·락스 같은 생활용품을 먹었거나 깨물었으면 증상이 없어도 지금 ' + P + '에 연락하세요. 숨쉬기 어렵거나 깨우기 어려우면 ' + e + '.' : '세제·락스 같은 생활용품을 먹었거나 깨물었으면 증상이 없어도 지금 ' + e + '에 연락하세요.') + ' 억지로 토하게 하지 마시고, 제품 통을 챙기세요.'; },
       v: function (e) { return '피가 멈추지 않고 어지러우면 지금 ' + e + '에 전화하세요. 기다리는 동안 앉아서 고개를 앞으로 숙이고, 코피면 콧방울 아래 부드러운 곳을 계속 꾹 누르세요. 피 묽게 하는 약을 드신다고 꼭 알리세요.'; },
       k: function (e) { return '약을 먹은 뒤 열이 나고 피부가 벗겨지거나 물집이 잡히고 입안·눈이 헐면 심한 약 피부 반응일 수 있어요. 그 약을 더 드시지 말고 지금 응급실로 가거나 ' + e + '에 전화하세요. 먹은 약 이름(약봉투)을 챙기세요.'; } },
@@ -4001,6 +4003,7 @@ window.언어칸 = function () {
     ja: { hr: ['（24時間）', '（受付時間は地域によって異なります）'], s: function (e) { return '自分を傷つける目的で薬を飲んだ場合や、起こしても起きにくい・呼吸が苦しい・けいれんしている場合は、今すぐ ' + e + ' に電話してください。ひとりにならず、ご自分で運転しないでください。薬の箱と残りの薬を手元に置いてください。'; }, p: function (P, e) { return '誤って飲みすぎ、意識がはっきりしていて呼吸も普段どおりなら、症状がなくても' + P + 'へすぐ相談してください。自分を傷つける目的で飲んだ場合や、意識・呼吸の異常、けいれんがある場合は ' + e + ' へ。無理に吐かせず、薬の箱と残りの薬を手元に置いてください。アセトアミノフェンは最初は何ともなくても、数時間〜数日後に肝臓が傷むことがあります。'; }, o: function (e) { return '飲みすぎた場合は、平気そうでも今すぐ ' + e + ' に電話して相談してください。無理に吐かせないでください。薬の箱と残りの薬を持って行き、ご自分で運転しないでください。アセトアミノフェンは最初は何ともなくても、数時間〜数日後に肝臓が傷むことがあります。'; }, n: function (e) { return '今危険なときは' + (/^\d/.test(e) ? '緊急番号 ' + e + ' ' : e) + 'に電話してください。そばにいる人にも今すぐ知らせてください。'; }, m: function (p, e) { return 'とてもつらい状態なのですね。ひとりで抱え込まないでください。今すぐ ' + p + ' に電話すれば話を聞いてもらえます（24時間）。命の危険が迫っているときは ' + e + ' へ。'; }, b: function (e) { return '生後3か月未満の赤ちゃんが38℃以上なら、解熱剤より先に受診が必要です。今すぐ救急外来へ行くか ' + e + ' に電話してください。'; }, i: function (e) { return '生後3～5か月の赤ちゃんが39℃以上なら、解熱剤より先に受診が必要です。今すぐ救急外来へ行くか ' + e + ' に電話してください。'; }, h: function (e) { return '41℃以上なら今すぐ救急外来へ行くか ' + e + ' に電話してください。'; }, c: function (e) { return 'がん治療中の38℃以上の熱はすぐに病院へ連絡が必要です。治療中の病院の緊急連絡先か ' + e + ' へ。'; }, r: function (e) { return '薬より先に受診が必要です。今すぐ ' + e + ' に電話するか救急外来へ行ってください。ご自分で運転しないでください。'; } },
     zh: { hr: ['（24小时）', '（服务时间因地区而异）'], s: function (e) { return '如果是为了伤害自己而服药，或者叫不醒、呼吸困难、抽搐，请立即拨打 ' + e + '。不要独处，不要自己开车。请带上药盒和剩下的药。'; }, p: function (P, e) { return '如果是误服过量，且人清醒、呼吸正常，即使没有症状也请现在联系' + P + '。如果是为了伤害自己而服药，或出现呼吸困难、抽搐、昏倒、叫不醒，请拨打 ' + e + '。不要催吐，请带上药盒和剩下的药。对乙酰氨基酚刚开始可能没有不适，但数小时到数天后可能出现肝损伤。'; }, o: function (e) { return '如果服用过量，即使感觉没事，也请现在拨打 ' + e + ' 咨询。不要催吐。请带上药盒和剩下的药，不要自己开车。对乙酰氨基酚刚开始可能没有不适，但数小时到数天后可能出现肝损伤。'; }, n: function (e) { return '如果现在有危险，请拨打' + (/^\d/.test(e) ? '急救电话 ' + e : e) + '。也请马上告诉身边的人。'; }, m: function (p, e) { return '听起来您现在非常难受。请不要一个人扛着——现在拨打 ' + p + '，会有人倾听您（24小时）。如果情况紧急，请拨打 ' + e + '。'; }, b: function (e) { return '不满3个月的婴儿体温达到38°C或以上，应先就医，而不是先用退烧药。请立即去急诊或拨打 ' + e + '。'; }, i: function (e) { return '3～5个月的婴儿体温达到39°C或以上，应先就医，而不是先用退烧药。请立即去急诊或拨打 ' + e + '。'; }, h: function (e) { return '体温达到41°C或以上，请立即去急诊或拨打 ' + e + '。'; }, c: function (e) { return '抗癌治疗期间体温达到38°C或以上，需要立即告知医院。请联系治疗医院的急诊电话或拨打 ' + e + '。'; }, r: function (e) { return '比起用药，您需要先就医。请立即拨打 ' + e + ' 或去急诊。请不要自己开车。'; } }
   };
+  function 한번더(t) { return /(두\s*번|두\s*배|한\s*번\s*더|중복(으로|해서)?|겹쳐서?|실수로|모르고\s*또|두\s*알)/.test(t) && !/(한\s*통|통째|움큼|[0-9]{2,}\s*(알|정|개)|열\s*알|여러\s*(알|개|정|봉|번)|세\s*번|네\s*번|아이|애기|아기|애가|애는|[0-9]+\s*살|(두|세|네|다섯)\s*살|타이레놀|아세트아미노펜|세토펜|타세놀|인슐린|수면제|졸피뎀|죽|패치|세제|과다\s*복용|많이|잔뜩|한꺼번에|몽땅|전부|다\s*먹|한\s*주먹)/.test(t); }
   function 위험(글, 값) {
     var t = String(글 || ''), N = (window.I18N && window.I18N.emg) || { e: '119', m: ['109', '1577-0199'] }, M = 위험말[window.LANG] || 위험말.ko;
     if (!N.e) N = { e: ({ ko: '현지 응급 번호(한국에서는 119)', en: 'the local emergency number', es: 'el número de emergencias del país', ja: '現地の緊急番号', zh: '当地急救电话' })[window.LANG] || 'the local emergency number', m: [] };   /* 11-04 번호 모르는 나라 — 글만, 전화 단추 없음 */
@@ -4028,6 +4031,7 @@ window.언어칸 = function () {
       var t2 = t.replace(new RegExp(과다.source, 'gi'), ' ');   /* 「많이 먹었다」 낱말 자체는 중증 신호로 세지 않는다 */
       var 중증 = 의도 || 응급.concat(응급다국).some(function (r) { return r.test(t2); }) || /의식|깨워도|안\s*깨|숨.*(못|안|힘들|차|답답|느려|느리)|경련|쓰러|unconscious|won'?t wake|not breathing|seizure|inconsciente|no despierta|convuls|意識|けいれん|息をしていない|昏迷|叫不醒|抽搐|没有呼吸/i.test(t2);
       if (중증) return { 말: M.s(N.e) + (의도 && L === 'ko' && N.m[0] && N.m[0] !== N.e ? ' 마음이 너무 힘든 이야기는 ' + N.m[0] + '에서 24시간 들어 줘요.' : ''), 전화: N.e };
+      if (L === 'ko' && 한번더(t)) return null;   /* 12-07 출시판 — 어른이 평소 약을 한 번 더: 답짓기0 「한 번 더 드셨을 때」 문단(지금 처방한 곳·약국 전화, 닫았으면 119 상담) */
       var P = 중독상담[window.CC];
       if (P) return { 말: M.p(P.이름[L] || P.이름.en, N.e), 전화: P.번호 };
       return { 말: M.o(N.e), 전화: N.e };
@@ -4260,10 +4264,51 @@ window.언어칸 = function () {
   window.__부정 = function (q) { var m = String(q || '').match(부정꼴); if (!m) return null; var ex = m[2], ids = 약찾기(ex), rest = (m[1] + ' ' + m[4]).replace(/\s+/g, ' ').trim();
     var 꼬리없이 = typeof qClean === 'function' ? qClean(rest) : rest; if (/^(다른|딴|다른\s*거|뭐|뭘|무슨|어떤)?\s*(약|거|것)?\s*(먹어요|먹을\s*약|있어요|있나요)?$/.test(꼬리없이)) rest = '';
     return { ex: ex, ids: ids, rest: rest }; };
+  /* 12-07 출시판 — 공용 위험 말 층(yozm-health _도구/시험_위험말_공용.json 「어른」 줄 · 소아 위험말표 꼴). 상담부품.부정지움 을 거친 글로 본다:
+     「숨은 하나도 안 차요」「입술 파랗지 않아요」는 지워지고, 「숨을 쉴 수가 없어요」「피가 안 멈춰요」는 남는다. 공용 위기판정이 «위기 아님»이면 옛 마음 낱말(「숙제 다 끝내고 싶어요」)로 109 를 내지 않는다 */
+  var 공용위험표 = [
+    ['119', '숨을 제대로 못 쉬어요', /숨을?\s*(안|못)\s*쉬|숨을?\s*쉴\s*수\s*가?\s*없|숨이\s*멎|숨이\s*막혀|숨이\s*넘어갈|숨을\s*쉬지\s*않|숨\s*쉬기가?\s*(너무\s*|많이\s*)?(힘들|어려|버거)|숨이\s*차서\s*(말|대답)[^.]{0,4}(못|할\s*수)/],
+    ['119', '깨워도 반응이 없어요', /의식이\s*없|의식을\s*잃|반응이\s*없|대답을?\s*안\s*해|대답이\s*없|깨워도\s*(안|못)\s*깨|눈을\s*(못|안)\s*떠|눈을\s*뜨지/],
+    ['119', '뇌졸중 신호(말 어눌함·한쪽 힘 빠짐)', /말이\s*어눌[^.]{0,20}(힘이\s*빠|마비|저려)|(한쪽|한\s*쪽)\s*(팔|다리|얼굴)[^.]{0,8}(힘이\s*빠|마비|안\s*움직)|입이\s*(한쪽으로\s*)?돌아갔/],
+    ['119', '입술·얼굴이 파래요', /입술이\s*(보라|새파|파래|파랗)|얼굴이\s*(새)?파래|(입술|얼굴)[^.]{0,6}보라/],
+    ['119', '멈추지 않는 경련', /경련[^.]{0,8}(계속|안\s*멈|멈추지|그치지|안\s*그쳐)|[5-9]\s*분\s*(넘게|이상)\s*경련|경련[^.]{0,12}(깨어나지|안\s*깨|못\s*깨)/],
+    ['119', '쓰러졌어요', /(쓰러졌|쓰러져|기절했)(?![^.]{0,12}(깨어났|금방\s*일어|돌아왔|괜찮아졌))/],
+    ['119', '목이 조이는 알레르기 반응', /(입술|혀)[^.]{0,8}(붓|부어)[^.]{0,10}(목이\s*조|숨)|(두드러기|발진)[^.]{0,14}(숨이\s*차|숨\s*쉬기|목이\s*조)|목소리가\s*쉬[^.]{0,6}숨/],
+    ['119', '평생 가장 심한 두통', /(살면서|태어나서|평생)\s*(가장|제일)\s*심한\s*두통|벼락\s*(치듯|두통)/],
+    ['119', '심장 신호(가슴 통증과 식은땀·숨참)', /가슴이?[^.]{0,10}(아프|쥐어|조이|짓눌|답답)[^.]{0,12}(식은땀|숨이\s*차|숨차)/],
+    ['지금', '숨을 헐떡여요', /헐떡|누우면\s*숨이\s*차|앉아서\s*자/],
+    ['지금', '자꾸 잠만 자거나 정신이 오락가락해요', /정신이\s*(오락가락|없어|흐려)|자꾸\s*잠만|깨워도\s*금방\s*다시\s*자/],
+    ['지금', '멈추지 않는 피', /피가\s*[^.]{0,8}(안\s*멈|멈추지|멎지|안\s*멎)|코피가[^.]{0,14}(안\s*멈|멈추지|멎지|안\s*멎)/],
+    ['지금', '피를 토하거나 검은 변·피 섞인 변', /피를\s*토|토에\s*피|토혈|검은\s*변|변이\s*(검|까맣)|혈변|변에\s*피/],
+    ['지금', '물을 한 모금도 못 마셔요', /(물|음료)[^.]{0,8}(한\s*모금도|전혀|하나도)[^.]{0,4}(못|안)\s*(마셔|먹|넘)|마시는\s*족족/],
+    ['지금', '열과 목 뻣뻣함', /목이\s*뻣뻣/],
+    ['지금', '참을 수 없는 배 아픔', /(배가|배를)[^.]{0,8}참을\s*수\s*가?\s*없|배가\s*딱딱|손도\s*못\s*대/],
+    ['지금', '참을 수 없는 가슴 통증', /가슴이?[^.]{0,8}참을\s*수\s*가?\s*없/],
+    ['지금', '머리를 다친 뒤 토하거나 졸려 해요', /부딪[^.]{0,14}(계속\s*토|여러\s*번\s*토|자꾸\s*토|계속\s*졸|자꾸\s*졸|잠만)/],
+    ['지금', '오한으로 떨려요', /오한[^.]{0,6}(떨|덜덜)|덜덜\s*떨[^.]{0,6}(오한|열)/],
+    ['지금', '한쪽 다리가 붓고 아파요(혈전 의심)', /(한쪽|한\s*쪽)\s*(다리|종아리)[^.]{0,8}(붓|부어|부었)[^.]{0,8}(아프|아파|통증)/]];
+  function 공용위험(t, 값) {
+    var P = window.상담부품, L = 위험말[window.LANG] ? window.LANG : 'ko', N = (window.I18N && window.I18N.emg) || { e: '119', m: ['109', '1577-0199'] };
+    var g = String(t || ''); try { if (P && P.부정지움) g = P.부정지움(g); } catch (e) {}
+    var 위기 = null; try { 위기 = P && P.위기판정 ? P.위기판정(String(t || '')) : null; } catch (e) {}
+    var w = 위험(g, 값);
+    if (w && L === 'ko' && P && P.위기판정 && !위기 && N.m[0] && w.전화 === N.m[0] && !/죽|자살|자해|목숨|해치|베|그어/.test(t)) w = null;   /* 공용 위기판정이 «아님»(숙제·일 끝내고 싶어요) */
+    if (w || L !== 'ko' || !N.e) return w;
+    if (위기) return { 말: 위험말.ko.m(N.m[0] || N.e, N.e), 전화: N.m[0] || N.e };
+    for (var i = 0; i < 공용위험표.length; i++) { var x = 공용위험표[i]; if (x[2].test(g)) return x[0] === '119'
+      ? { 말: x[1] + ' — 지금 ' + N.e + '에 전화하세요. 직접 운전하지 말고, 혼자 있지 마세요. 드시는 약 봉투를 챙기세요.', 전화: N.e }
+      : { 말: x[1] + ' — 기다리지 말고 지금 응급실로 가세요. 혼자 가기 어렵거나 가는 동안 더 나빠지면 ' + N.e + '에 전화하세요. 드시는 약 봉투를 챙기세요.', 전화: N.e }; }
+    var 산 = null; try { 산 = P && P.숫자읽기 ? P.숫자읽기(g).산소 : null; } catch (e) {}
+    if (산 == null) { var ms = g.match(/(산소\s*포화도|포화도|산소)\D{0,6}(\d{2})\s*%?/); if (ms) 산 = +ms[2]; }
+    if (산 != null && 산 >= 50 && 산 <= 92) return { 말: '산소포화도 ' + 산 + '% — 다시 재도 92 이하이면 지금 ' + N.e + '에 전화하세요. 숨이 차거나 입술이 파래지면 기다리지 마세요.', 전화: N.e };   /* 규칙 토막 규칙.산소포화도.어른문턱 */
+    return null;
+  }
   function 답짓기0(t) {
     t = String(t || '').replace(/(머리가?|두통이?)\s*(너무|많이|좀|자꾸|계속|엄청|심하게|정말|진짜|넘|되게|하도)\s*(아파|아프|아플|지끈|띵|욱신)/, '머리가 $3');
     var 앎 = { 글: t, 뜻: [], 값: window.대화 && 대화.만들기 ? (function () { try { return 대화.만들기({ 앱: 'yakjido', 약: [] }).이해(t).값 || {}; } catch (e) { return {}; } })() : {} };
-    var w = 위험(t, 앎.값); if (w) return { 위험: w };
+    var w = 공용위험(t, 앎.값); if (w) return { 위험: w };
+    var 산2 = (String(t).match(/(산소\s*포화도|포화도|산소)\D{0,6}(9[34])\s*%?/) || [])[2];   /* 규칙 토막 규칙.산소포화도.어른문턱 — 93~94 는 그날 진료·전화 상담 */
+    if (산2) return { 위: 1, 결: '산소포화도 ' + 산2 + '%는 오늘 진료를 받거나 다니는 곳에 전화로 상담하세요 — 어른은 95% 이상이 좋은 숫자예요.', 할: ['손을 따뜻하게 하고 손톱 매니큐어를 지운 뒤, 5분쯤 앉아 쉬고 다시 재 보세요.', '다시 재도 92% 이하이거나, 숨이 차거나 입술이 파래지면 바로 119예요.', '오래된 폐 질환(만성폐쇄성폐질환)이 있으면 의사가 정해 준 평소 숫자(대개 88~92%)와 견주세요.'] };
     var 부 = window.__부정(t), 빼기 = 부 ? 부.ids : [];
     if (부 && !부.rest) { var d0 = 부.ids.map(function (i) { return drug(i); }).filter(Boolean)[0], c0 = d0 && (D.classes || []).filter(function (c) { return c.id === d0.class; })[0];
       return { 결: 부.ex + ' 말고 다른 약이면 — ' + (c0 ? c0.name + ' 갈래에서 고르시되, ' : '') + '같은 성분이 든 제품은 빼고 보세요.', 할: ['다른 약을 드시고 있으면 약사에게 「' + 부.ex + '는 빼고」라고 말씀하세요.'], 단: c0 ? [단추(c0.name + ' 보기', '/drugs?cat=' + c0.id, 1)] : [] }; }
@@ -4274,6 +4319,17 @@ window.언어칸 = function () {
       return { 위: 1, 결: '눈 흰자나 피부가 노랗게 되면 간이나 쓸개즙 길에 탈이 났을 수 있어요 — 오늘 진료를 받으세요.', 할: ['새로 시작한 약·한약·건강기능식품이 있으면 모두 챙겨 가고, 처방한 곳에도 오늘 알리세요.', '해열진통제(아세트아미노펜)를 드셨다면 하루에 얼마나 드셨는지 적어 가세요.', '정신이 흐려지거나 졸음이 심하거나 피를 토하면 바로 119예요.'] };
     if (/저혈당/.test(t) && /(좋아졌|괜찮아졌|나아졌|올라왔|회복|먹고\s*나서|마시고\s*나서|먹었더니|마셨더니|그\s*다음|어떻게\s*해|뭘\s*해|이후)/.test(t) && !/(지금도|아직도|여전히|안\s*깨|정신이?\s*(없|흐))/.test(t))
       return { 위: 1, 결: '저혈당이 풀렸다면 곧 식사나 간식을 드시고, 오늘 안에 처방한 곳에 알리세요 — 약을 다시 맞춰야 할 수 있어요.', 할: ['단 것을 먹고 15분 뒤 다시 재서 아직 70보다 낮으면 한 번 더 드세요.', '인슐린이나 일부 당뇨약(설포닐우레아)은 몇 시간 뒤 다시 떨어질 수 있어요 — 오늘은 혼자 운전하지 말고 자주 재 보세요.', '깨워도 잘 안 깨거나 삼키지 못하면 입으로 주지 말고 바로 119예요.'] };
+    if (/(해외|여행|출장|비행기|시차|외국|기내)/.test(t) && /(약|인슐린|처방)/.test(t)) {   /* 12-07 출시판 — 미국 질병통제예방센터 「약을 가지고 해외여행」(cdc_travel_med) */
+      var 인 = /인슐린|당뇨/.test(t) || /cls:dm/.test((ME.taking || []).join(' ')), 피 = /와파린|항응고|피\s*묽/.test(t) || /cls:blood/.test((ME.taking || []).join(' '));
+      return { 결: '약은 여행 내내 드실 양에 며칠 여유분을 더해, 원래 약통·약봉투째 기내 가방에 넣으세요. 시차가 있으면 현지 시각이 아니라 «지난번 먹은 뒤 몇 시간»으로 맞추는 것이 기본이에요.',
+        할: ['처방전 사본이나 영문 약 이름(성분 이름)이 적힌 쪽지를 챙기세요 — 잃어버렸을 때 현지에서 같은 약을 찾기 쉬워요. 「내 약 한 장」을 저장해 가셔도 돼요.', '짐을 부치면 잃어버리거나 늦을 수 있어요 — 약은 꼭 들고 타는 가방에.', 인 || 피 ? (인 ? '인슐린·당뇨약' : '피 묽게 하는 약') + '은 시차에 맞춰 시간을 옮기는 법이 사람마다 달라요 — 떠나기 전에 처방한 곳에서 일정을 받아 가세요.' : '하루 한 번 먹는 약은 대개 몇 시간 당기거나 늦춰 맞춰도 되지만, 떠나기 전에 약사에게 일정을 한 번 확인하세요.', '나라마다 들고 갈 수 있는 약이 달라요(수면제·마약성 진통제·주사약 등) — 가는 나라 대사관 안내를 먼저 확인하세요.'],
+        출: ['cdc_travel_med'], 단: [단추('내 약 한 장', '/me?t=meds', 1)] }; }
+    if (지금일 && 한번더(t) && /(먹었|먹어\s*버렸|드셨|복용했|삼켰)/.test(t)) {   /* 12-07 — NHS 약 안내(암로디핀·로사르탄·라미프릴: 처방량보다 더 먹었으면 111 상담 · 어지럼·두근거림) */
+      var 혈 = /혈압/.test(t), 당 = /당뇨|혈당/.test(t);
+      return { 위: 1, 결: '평소 드시던 약을 실수로 한 번 더 드셨다면 지금 처방한 병원이나 약국에 전화해 무슨 약을 언제 몇 알 더 드셨는지 말하고 할 일을 물어보세요. 문을 닫았으면 119에 전화해 상담을 받을 수 있어요.',
+        할: (혈 ? ['혈압약을 더 드시면 혈압이 많이 떨어져 어지럽거나 기운이 빠질 수 있어요 — 오늘은 앉거나 누워 쉬고, 일어설 때는 천천히 일어나세요.', '집에 혈압계가 있으면 지금 재서 숫자와 시각을 적어 두세요.'] : 당 ? ['당뇨약을 더 드시면 혈당이 떨어질 수 있어요 — 식사를 거르지 말고, 식은땀·떨림이 오면 사탕이나 주스를 드세요.'] : ['약 상자나 약봉투를 옆에 두고 전화하세요 — 약 이름과 드신 시각을 말하면 빨라요.'])
+          .concat(['다음 번 약은 건너뛸지 그대로 드실지 전화로 들은 대로 하세요 — 스스로 한 번 빼거나 더 드시지 마세요.', '쓰러질 것 같거나 가슴이 아프거나 숨이 차거나 정신이 흐려지면 바로 119예요.', '오늘은 운전하지 말고 혼자 있지 마세요.']).slice(0, 5),
+        출: ['nhs_extra_dose'], 단: [단추('내 약 한 장', '/me?t=meds', 1)] }; }
     if (/저혈당/.test(t) && !지금일) return { 결: '저혈당은 혈당이 70보다 낮아진 상태예요 — 손 떨림·식은땀·가슴 두근거림·배고픔·멍함이 흔한 신호예요.', 할: ['깨어 있고 삼킬 수 있으면 사탕·주스 같은 단 것을 먹고 15분 뒤 다시 재요.', '나아지면 식사나 간식을 드세요. 정신이 흐리거나 깨지 않으면 바로 119예요.', '자주 생기면 약을 다시 맞춰야 하니 처방한 곳에 알리세요.'] };
     if (지금일 && /(스타틴|콜레스테롤\s*약|고지혈증?\s*약|기름약|리피토|크레스토|아토르바|로수바)/.test(t) && /(근육|허벅지|종아리|어깨|팔다리|온몸|몸살)\S*\s*.*(아파|아프|쑤|통증|저려|당겨)|힘이?\s*(없|빠)|일어나기\s*(가\s*)?힘|계단/.test(t))
       return { 위: 1, 결: '콜레스테롤약을 드시면서 근육이 아프거나 힘이 빠지면 오늘 처방한 곳에 연락해 진료를 받으세요 — 근육 수치 피검사가 필요할 수 있어요.', 할: ['소변이 콜라색·간장색으로 진해지거나 소변이 줄면 바로 119예요.', '의사와 상의하기 전까지 약을 스스로 늘리지 마세요. 끊을지 말지는 오늘 진료에서 정해요.', '최근 새로 더한 약(일부 항생제·무좀약·통풍약 등)이 있으면 함께 알려 주세요.'] };
@@ -4459,10 +4515,90 @@ window.언어칸 = function () {
       대상.slice(0, 1).forEach(function (x) { var st = (x.stop || []).slice(0, 3).map(앞문), se = (x.sideEffects || []).slice(0, 3).map(앞문);
         if (st.length) 문.push(ingrName(x) + '을 드시면서 이런 게 보이면 약을 멈추고 바로 진료나 119예요: ' + st.join(' / ') + '.');
         if (se.length) 문.push('이런 정도는 흔한 불편이라 계속되면 다음 진료 때 말씀하세요: ' + se.join(' / ') + '.'); 근거(x); }); }
+    /* 12-07 출시판 — 「오래 먹어도 돼요?」: 허가 부작용 가운데 «오래 쓰면» 줄 + 처방약 길잡이(진료에서 아직 필요한지) */
+    if (d && /(오래|계속|평생|장기간?|몇\s*년|매일)/.test(t) && /(먹어도|드셔도|복용해도|써도|괜찮|돼요|되나요)/.test(t) && !문.length) {
+      var 오 = (d.sideEffects || []).filter(function (x) { return /오래/.test(x); }), G2 = null; try { var R2 = rxLoad(); G2 = R2 && R2.guides ? R2.guides[String(d.class || '').split('-')[0]] : null; } catch (e) {}
+      if (오.length) 문.push(이름 + '을 오래 드실 때 알아 둘 것은 ' + 오.join(' · ') + '이에요. 그래서 대개 끊기보다 정기적으로 확인하며 드세요.');
+      if (G2) { [].concat(G2.clinic || []).slice(0, 1).forEach(function (c) { 문.push(별뺌(c.t || c)); }); (G2.myths || []).filter(function (m) { return /오래/.test(m.q); }).slice(0, 1).forEach(function (m) { 문.push(m.q.replace(/[?？]$/, '') + ' — ' + m.a); }); }
+      if (오.length || G2) { 문.push('스스로 끊지 말고, 1년에 한 번쯤 진료에서 「이 약이 아직 필요한가요?」라고 물어보세요. 필요 없으면 의사가 줄이거나 끊는 순서를 정해 줘요.'); 근거(d); }
+    }
     if (!문.length) return null;
     var 쪽 = f.임신 || f.수유 ? '' : 쪽지말(d, t); if (쪽) 문.push(쪽);
     return { 문: 문.slice(0, 6), 근: 근 };
   };
+  /* 12-07 출시판 — 공용 상담 엔진(sangdam.js = yozm-health _도구/상담_부품.js) + 지식 토막(data/tomak.json = 토막_묶기.py --앱 약지도).
+     의학 문장은 토막에서만 온다. 여기는 «이 사람»(담은 약·몸 상태·나이)을 엔진에 넘기는 어댑터뿐. 연결규약 다섯 칸 = tests/kb.py */
+  var 근 = { 토막: null, 엔진: null, 기다림: null };
+  function 근거준비() {
+    if (근.기다림) return 근.기다림;
+    근.기다림 = Promise.all([
+      new Promise(function (ok) { if (window.상담부품) return ok(); var s = document.createElement('script'); s.src = 'sangdam.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }),
+      loadJSON('tomak.json').then(function (j) { 근.토막 = j; }).catch(function () {})
+    ]).then(function () { try { 근거엔진(); } catch (e) {} });
+    return 근.기다림;
+  }
+  window.__근거준비 = 근거준비;
+  var 열쇠말 = {
+    당뇨: /당뇨|혈당|인슐린|메트포르민|다이아벡스|글리메피리드|아마릴/, 임신: /임신|임산부|입덧/, 항응고제: /와파린|쿠마딘|항응고|피\s*묽|아스피린|클로피도그렐|플라빅스|엘리퀴스|아픽사반|자렐토|리바록사반|릭시아나|에독사반|프라닥사|다비가트란/,
+    정신과약: /우울|항우울|정신과|조현|공황|불안약|에스시탈로프람|설트랄린|플루옥세틴|파록세틴|쿠에티아핀|아리피프라졸|리스페리돈/, 고령: /어르신|할머니|할아버지|노인|부모님|(6[5-9]|[7-9]\d|1[01]\d)\s*(세|살)/,
+    심부전: /심부전/, 콩팥: /콩팥|신장\s*(병|질환|기능)|투석|사구체/, 암치료중: /항암|암\s*치료|방사선\s*치료/, 암치료뒤: /암\s*수술|완치|암\s*치료\s*(끝|후|뒤)/, 암진단: /암\s*(진단|이래|이에요|환자)|[가-힣]암(이|을|으로|환자)/,
+    마약성진통제: /마약성|옥시코돈|모르핀|펜타닐|하이드로모르폰|타펜타돌/
+  };
+  function 가진열쇠(f) {
+    var fl = []; try { fl = 내플래그(); } catch (e) {}
+    var 글 = f.글 + ' ' + (f.내약 || ''), K = [];
+    Object.keys(열쇠말).forEach(function (k) { if (열쇠말[k].test(글)) K.push(k); });
+    [['diabetes', '당뇨'], ['pregnant', '임신'], ['anticoag', '항응고제'], ['senior', '고령'], ['hf', '심부전'], ['kidney', '콩팥']].forEach(function (p) { if (fl.indexOf(p[0]) >= 0 && K.indexOf(p[1]) < 0) K.push(p[1]); });
+    return K;
+  }
+  var 조건말 = [[/당뇨|인슐린|혈당/, /당뇨|혈당|인슐린|메트포르민/], [/임신/, /임신|임산부|입덧/], [/피를 묽게|항응고/, 열쇠말.항응고제], [/65세/, 열쇠말.고령], [/심부전/, /심부전/], [/항암|암 치료/, 열쇠말.암치료중],
+    [/레보티록신/, /레보티록신|씬지로이드|신지로이드|갑상선\s*약|갑상선약/], [/메트포르민/, /메트포르민|다이아벡스|당뇨약/], [/스타틴/, /스타틴|아토르바|리피토|로수바|크레스토|피타바|리바로|심바|콜레스테롤\s*약|고지혈/],
+    [/항우울제/, /항우울|우울증\s*약|에스시탈로프람|설트랄린|플루옥세틴|파록세틴|둘록세틴|벤라팍신/], [/항정신병/, /항정신병|조현|쿠에티아핀|아리피프라졸|리스페리돈|올란자핀/], [/새 항응고제/, /엘리퀴스|아픽사반|자렐토|리바록사반|릭시아나|에독사반|프라닥사|다비가트란|새\s*항응고/], [/마약성/, 열쇠말.마약성진통제], [/^여성$/, /여성|여자|엄마|어머니|할머니|아내|딸/]];
+  function 조건맞음(t, f, 조) {
+    var 글 = f.글 + ' ' + (f.내약 || ''), K = 가진열쇠(f);
+    return 조.every(function (c) { if (/당뇨/.test(c) && K.indexOf('당뇨') >= 0) return true; if (/임신/.test(c) && K.indexOf('임신') >= 0) return true; if (/피를 묽게|항응고/.test(c) && K.indexOf('항응고제') >= 0) return true; if (/65세/.test(c) && K.indexOf('고령') >= 0) return true;
+      var p = 조건말.filter(function (x) { return x[0].test(c); })[0]; return p ? p[1].test(글) : false; });
+  }
+  function 근더하기(f, tk) { var g = f.글 || '', id = tk.id || '';
+    if (id === '내과.약.알레르기약과졸음' && /졸(린|음|려|립)/.test(g) && /(운전|콧물|비염|감기|알레르기)/.test(g)) return 3;
+    if (id === '어른.다제약물' && /약(을|이)?\s*(열|[0-9]{1,2}|여러|많|한\s*움큼)\s*(가지|개|종류)?/.test(g)) return 3;
+    if (/^어른\./.test(id) && id !== '어른.다제약물' && !(ME.age === 'senior' || 열쇠말.고령.test(g) || (f.개월 || 0) >= 780)) return -50;   /* 어르신 토막은 어르신(65세↑·부모님 말)일 때만 */
+    if (id === '어른.약국약.어르신주의' && /(수면유도제|잠\s*(오는|자는)\s*약|수면제)/.test(g) && (ME.age === 'senior' || 열쇠말.고령.test(g))) return 2;
+    return 0; }
+  function 근거엔진() {
+    if (근.엔진 || !window.상담부품 || !근.토막) return 근.엔진;
+    근.엔진 = window.상담부품.엔진({
+      토막: 근.토막.토막 || [], 최대: 3, 가진열쇠: 가진열쇠, 조건맞음: 조건맞음,
+      읽기: function (t, f) {
+        var m = String(t).match(/(\d{1,3})\s*(세|살)/), me = [];
+        if (m && +m[1] > 0 && +m[1] < 111) f.개월 = +m[1] * 12; else if (ME.age === 'senior' || 열쇠말.고령.test(t)) f.개월 = 70 * 12; else if (ME.age === 'adult') f.개월 = 40 * 12;
+        if (/(아이|아기|애기|우리\s*애|초등|개월)/.test(t) && f.개월 == null) f.개월 = 72;
+        try { me = takingItems().map(function (x) { return x.id + ' ' + x.name; }); } catch (e) {}
+        f.내약 = me.join(' '); return f;
+      },
+      더하기: function (f, tk) { return 근더하기(f, tk); },
+      __옛더하기: function (f, tk) { var g = f.글 || '', id = tk.id || '';
+        if (id === '내과.약.알레르기약과졸음' && /졸(린|음|려|립)/.test(g) && /(운전|콧물|비염|감기|알레르기)/.test(g)) return 3;
+        if (id === '어른.다제약물' && /약(을|이)?\s*(열|[0-9]{1,2}|여러|많|한\s*움큼)\s*(가지|개|종류)?/.test(g)) return 3;
+        if (id === '어른.약국약.어르신주의' && /(수면유도제|잠\s*(오는|자는)\s*약|수면제)/.test(g) && (ME.age === 'senior' || 열쇠말.고령.test(g))) return 2;
+        return 0; },
+      할일: function (f) { return (f.__할 || []).map(function (x) { return fmt(String(x)); }); },
+      급판정: function (f) { return f.__위 && f.__결 ? { 급: '오늘', 글: fmt(f.__결) } : null; },
+      요약: function (f) { return !f.__위 && f.__결 ? fmt(f.__결) : ''; }
+    });
+    return 근.엔진;
+  }
+  /* 토막이 «물은 것»에 맞을 때만 — 낱말 두 개 이상 또는 주제 이름이 글에 나온 토막이 하나라도 있어야 쓴다(낱말 하나 스침은 옛 답) */
+  function 근거답(t, r, 급함) {
+    var E = 근거엔진(); if (!E || (r && r.위험)) return null;
+    var f = E.읽기(t, {}); f.__결 = r && r.결 || ''; f.__할 = r && r.할 || []; f.__위 = !!(r && r.위);
+    var 답 = E.답(f); if (!답 || 답.오류 || !(답.고른 || []).length) return null;
+    var 글 = String(t).toLowerCase(), 굵 = 답.고른.some(function (k) { var tk = (근.토막.토막 || []).filter(function (x) { return x.id === k || x === k; })[0] || k; if (!tk || !tk.낱말) return false;
+      var n = tk.낱말.filter(function (w) { return 글.indexOf(String(w).toLowerCase()) >= 0; }).length; return n >= 2 || 근더하기(f, tk) >= 3 || (tk.주제 && String(tk.주제).length >= 3 && 글.indexOf(String(tk.주제).toLowerCase()) >= 0); });
+    var 약한옛답 = !급함 && (!r || !r.결 || /물으셨군요|맞대 볼게요|찾지 못했/.test(r.결));
+    return (굵 || 약한옛답) ? 답 : null;
+  }
+  window.__근거답 = function (t) { var r = null; try { r = 답짓기0(t); } catch (e) {} return 근거답(t, r); };
   function 답짓기(t) {
     var r = 답짓기0(t);
     var 상 = null; try { 상 = window.약상담(t); } catch (e) {}
@@ -4478,6 +4614,11 @@ window.언어칸 = function () {
     }
     if (r && !r.위험) { r.받 = r.받 || 받음(t, r); var 되 = 되묻기(t, r); if (되.length) r.칩 = (r.칩 || []).concat(되).filter(function (x, k, A) { return A.indexOf(x) === k; }).slice(0, 6); }
     if (상) { if (!r) r = { 결: '', 할: [] }; if (!r.위험) r.상담 = 상; }
+    /* 12-07 — 「X 때문에/X을 물으셨군요」의 X 가 질문에 없으면(「실수로」 → 요실금, 「아까 … 산」 → 치질) 받음 줄을 빼고, 엔진 답이 있으면 엉뚱한 옛 답도 뺀다 */
+    var 엉뚱 = false; if (r && r.받) { var X = (String(r.받).match(/([가-힣·\s]+?)\s*(?:을|를|때문에)\s*물으셨군요/) || [])[1]; if (X) { X = X.replace(/^.*\s/, ''); if (X.length >= 2 && String(t).indexOf(X.slice(0, 2)) < 0) { 엉뚱 = true; r.받 = ''; } } }
+    if (r && r.위험 && !r.위험.위기) { try { var E0 = 근거엔진(); if (E0 && !/109|1577/.test(String(r.위험.전화 || ''))) { var 급답 = 근거답(t, null, true); if (급답) r.근 = 급답; } } catch (e) {} }   /* 12-07 답 화면 B+C+D — 급한 답도 카드(띠) 아래에 할 일·왜(접힘)를 토막에서 */
+    if (!(r && r.위험)) { var 근답 = null; try { 근답 = 근거답(t, 엉뚱 && !(r && (r.위 || r.상담)) ? null : r); } catch (e) {} if (근답) { if (!r) r = { 결: '', 할: [] }; r.근 = 근답; } }
+    if (엉뚱 && r && r.근 && !r.위 && !r.상담) { r.결 = ''; r.할 = []; r.단 = []; r.더 = ''; r.칩 = []; }
     return r;
   }
   /* 앞 질문 이어 받기 — 「그럼 아이는?」·되묻기 단추는 앞 질문에 붙여 다시 답한다 */
@@ -4492,12 +4633,12 @@ window.언어칸 = function () {
   }
   window.__이어 = function (앞, 글) { 묻기.앞 = 앞; var q = 이어(글); var r = 답짓기(q); return { q: q, r: r }; };
   function 답그리기(r) {
-    if (r.위험) return '<article class="ask-ans sos" role="alert"><p class="ask-c">' + esc(r.위험.말) + '</p>' + (r.위험.전화 && /^[\d+][\d\s-]*$/.test(String(r.위험.전화)) ? '<a class="btn ask-call" href="tel:' + esc(String(r.위험.전화).replace(/[^\d+]/g, '')) + '">' + I.alert + ' ' + esc(r.위험.전화) + ' 전화</a>' : '') + '</article>';
-    if (!r.결) return '<article class="ask-ans"><p class="ask-c">아직 이 질문은 찾지 못했어요. 이렇게 물어보시면 찾을 수 있어요.</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div></article>';
+    if (r.위험) return '<article class="ask-ans sos" role="alert"><p class="ask-c">' + esc(r.위험.말) + '</p>' + (r.위험.전화 && /^[\d+][\d\s-]*$/.test(String(r.위험.전화)) ? '<a class="btn ask-call" href="tel:' + esc(String(r.위험.전화).replace(/[^\d+]/g, '')) + '">' + I.alert + ' ' + esc(r.위험.전화) + ' 전화</a>' : '') + (r.근 && window.상담부품 ? '<div class="ask-kb ask-kb-sos"><p class="tk-lh">기다리는 동안 · 가면 하는 일</p>' + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것에 맞춘 안내예요. 직접 진료한 의사의 판단이 먼저예요.' }) + '</div>' : '') + '</article>';
+    if (!r.결 && !r.근) return '<article class="ask-ans"><p class="ask-c">아직 이 질문은 찾지 못했어요. 이렇게 물어보시면 찾을 수 있어요.</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div></article>';
     /* 11-17 주요 단추 하나 + 나머지는 글 링크 */
     var 단 = (r.단 || []).map(function (b, i) { var k = 'a' + 묻기.log.length + '_' + i + '_' + Date.now() % 100000; 묻기.할일[k] = b.할; return i === 0 ? '<button type="button" class="btn" ' + DI('solid') + ' onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + I.chev + '</button>' : '<button type="button" class="ask-link" onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + ' ›</button>'; }).join('');
     var 상글 = r.상담 ? '<div class="ask-mine"><p class="ask-mine-h">' + I.user + '<span>내 약·내 기록으로 본 답</span></p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-mine-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
-    return '<article class="ask-ans' + (r.위 ? ' warn' : '') + '">' + (r.받 ? '<p class="ask-got">' + esc(r.받) + '</p>' : '') + 상글 + (r.결 ? '<p class="ask-c">' + 짧게(r.결) + '</p>' : '') + ((r.할 || []).length ? '<ol class="ask-do">' + r.할.map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ol>' : '') +
+    return '<article class="ask-ans' + (r.위 ? ' warn' : '') + '">' + (r.받 ? '<p class="ask-got">' + esc(r.받) + '</p>' : '') + 상글 + (r.근 && window.상담부품 ? '<div class="ask-kb">' + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것과 담아 두신 약에 맞춘 안내예요. 직접 진료한 의사·약사의 판단이 먼저예요.' }) + '</div>' : (r.결 ? '<p class="ask-c">' + 짧게(r.결) + '</p>' : '') + ((r.할 || []).length ? '<ol class="ask-do">' + r.할.map(function (x) { return '<li>' + 짧게(x) + '</li>'; }).join('') + '</ol>' : '')) +
       (단 ? '<div class="ask-act">' + 단 + '</div>' : '') + ((r.칩 || []).length ? '<div class="ask-chips">' + r.칩.map(칩).join('') + '</div>' : '') +
       (r.더 ? '<details class="ask-more"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + '</article>';
   }
@@ -4509,7 +4650,7 @@ window.언어칸 = function () {
     if (글 === '다른 약도 먹고 있어요') { go('/together'); return; }
     var 물음 = 이어(글);
     var 보 = function () { var r = null; try { r = 답짓기(물음); } catch (e) { r = null; } if (r && !r.위험 && 물음 === 글) 묻기.앞 = 글; 묻기.log.push({ q: 글, html: 답그리기(r || {}) }); if (묻기.log.length > 30) 묻기.log.shift(); 그림(); };
-    (typeof ensureCore === 'function' && CORE !== 2 ? ensureCore() : Promise.resolve()).then(보, 보);
+    (typeof ensureCore === 'function' && CORE !== 2 ? ensureCore() : Promise.resolve()).then(function () { return Promise.race([근거준비(), new Promise(function (ok) { setTimeout(ok, 2500); })]); }).then(보, 보);
   };
   function 그림() {
     var 곳 = document.getElementById('asklog'); if (!곳) return;
@@ -4754,7 +4895,7 @@ window.언어칸 = function () {
   /* 11-16 Main — 홈에서는 예시 칩 셋만(누르면 물어보기 답 한 장), 나머지는 물어보기 화면에. 맨 위 찾기 칸에 치고 엔터를 눌러도 같은 화면 */
   window.대화줄 = function () { if (window.LANG && window.LANG !== 'ko') return ''; return '<div class="talk-door"><span class="b">무엇이든 물어보세요</span><div class="ask-chips">' + ['목이 아파요', '타이레놀이랑 판콜에이 같이 먹어도 돼요?', '졸음 껌 성분이 뭐예요?'].map(function (c) { return '<a class="chip" href="#/talk?q=' + encodeURIComponent(c) + '">' + esc(c) + '</a>'; }).join('') + '</div><a class="small link" href="#/talk">다른 질문 하기 ›</a></div>'; };
   var cs = document.createElement('style');
-  cs.textContent = '.ask-got{margin:0 0 4px;color:var(--muted);font-size:.9375rem;line-height:1.5;word-break:keep-all}.ask-link{min-height:44px;padding:0 4px;background:none;border:0;color:var(--primary);font-weight:600;font-size:.9375rem;cursor:pointer}html:not(.ink) .ask-row .ink-face{display:none}.ask-row{display:flex;gap:8px;align-items:flex-start}.ask-row .ask-ans{flex:1;min-width:0;max-width:none}.ask-face{flex:none;width:32px;height:32px;border-radius:10px;margin-top:2px}.ask-morechips summary,.ask-disc summary{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:600;cursor:pointer;list-style:none}.ask-morechips summary::-webkit-details-marker,.ask-disc summary::-webkit-details-marker{display:none}.ask-disc{margin-top:16px}.ask-disc summary{color:var(--muted);font-weight:500;font-size:.875rem}.talk-door .ask-chips{margin:6px 0 2px}.talk-door .chip{text-decoration:none;background:var(--card);border:1px solid var(--hairline);color:var(--ink);font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;display:inline-flex;align-items:center}.ask-in{display:flex;gap:8px}.ask-in input{flex:1;min-width:0;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--hairline);background:var(--card);font-size:max(16px,1rem)}.ask-in .btn{width:auto;min-height:52px;padding:0 18px}.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ask-chips .chip{min-height:44px;white-space:normal;text-align:left}.ask-log{display:flex;flex-direction:column;gap:10px;margin-top:14px}.ask-me{display:flex;justify-content:flex-end}.ask-me span{max-width:84%;padding:10px 14px;border-radius:18px 18px 6px 18px;background:var(--primary);color:var(--on-primary,#fff);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}.ask-ans{max-width:94%;padding:14px 16px;border-radius:18px 18px 18px 6px;background:var(--card);border:1px solid var(--hairline);word-break:keep-all;overflow-wrap:anywhere}.ask-ans.warn{border-color:var(--caution)}.ask-ans.sos{background:var(--alert-tint);border-color:var(--alert)}.ask-ans.sos .ask-c{color:var(--alert)}.ask-c{font-weight:700;font-size:1.0625rem;line-height:1.5}.ask-do{margin:8px 0 0;padding-left:1.2em}.ask-do li{margin:4px 0;line-height:1.55}.ask-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ask-act .btn{width:auto;min-height:46px;padding:0 14px;display:inline-flex;align-items:center;gap:4px}.ask-call{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;min-height:52px;background:var(--alert)!important;color:var(--on-alert,#fff)!important;text-decoration:none}.ask-more{margin-top:10px}.ask-more summary{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:600;cursor:pointer;list-style:none}.ask-more summary::-webkit-details-marker{display:none}.ask-ix{margin:8px 0}.ask-ix p{margin:4px 0}'+'.talk-door{display:flex;flex-direction:column;gap:4px;margin:12px 0 4px;padding:14px 16px;border-radius:18px 18px 18px 6px;background:var(--tint);color:var(--ink);text-decoration:none;min-height:48px}.talk-door .b{font-weight:700}.talk{min-height:50vh}';
+  cs.textContent = '.ask-kb{font-size:1rem;line-height:1.65;word-break:keep-all;color:var(--text)}.ask-kb p{margin:0 0 10px}.ask-kb .tk-sum{font-weight:700;font-size:1.0625rem;margin:0 0 12px}.ask-kb .tk-verdict{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--caution-tint);color:var(--text);font-weight:700}.ask-kb .tk-urgent{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--alert-tint);color:var(--text);font-weight:700}.ask-kb .tk-ask{margin:14px 0 4px;font-size:.875rem;font-weight:700;color:var(--muted)}.ask-kb .tk-lh{margin:16px 0 6px;font-size:.9375rem;font-weight:700}.ask-kb .tk-list{margin:0;padding:0;list-style:none}.ask-kb .tk-list li{display:block;padding:7px 0 7px 16px;text-indent:-16px;border-top:1px solid var(--hairline)}.ask-kb .tk-list li:first-child{border-top:0}.ask-kb .tk-list li::before{content:\'\';display:inline-block;width:6px;height:6px;margin:0 10px 0 0;vertical-align:.22em;border-radius:50%;background:var(--primary)}.ask-kb .tk-q{margin:4px 0;border-top:1px solid var(--hairline)}.ask-kb .tk-q summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.ask-kb .tk-here{color:var(--alert);white-space:nowrap}.ask-kb .tk-crisis{padding:12px 14px;border-radius:12px;background:var(--alert-tint)}.ask-kb .tk-src{margin:12px 0 4px;font-size:.8125rem;color:var(--muted)}.ask-kb .tk-note{margin:0;font-size:.8125rem;color:var(--muted)}.ask-got{margin:0 0 4px;color:var(--muted);font-size:.9375rem;line-height:1.5;word-break:keep-all}.ask-link{min-height:44px;padding:0 4px;background:none;border:0;color:var(--primary);font-weight:600;font-size:.9375rem;cursor:pointer}html:not(.ink) .ask-row .ink-face{display:none}.ask-row{display:flex;gap:8px;align-items:flex-start}.ask-row .ask-ans{flex:1;min-width:0;max-width:none}.ask-face{flex:none;width:32px;height:32px;border-radius:10px;margin-top:2px}.ask-morechips summary,.ask-disc summary{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:600;cursor:pointer;list-style:none}.ask-morechips summary::-webkit-details-marker,.ask-disc summary::-webkit-details-marker{display:none}.ask-disc{margin-top:16px}.ask-disc summary{color:var(--muted);font-weight:500;font-size:.875rem}.talk-door .ask-chips{margin:6px 0 2px}.talk-door .chip{text-decoration:none;background:var(--card);border:1px solid var(--hairline);color:var(--ink);font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;display:inline-flex;align-items:center}.ask-in{display:flex;gap:8px}.ask-in input{flex:1;min-width:0;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--hairline);background:var(--card);font-size:max(16px,1rem)}.ask-in .btn{width:auto;min-height:52px;padding:0 18px}.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ask-chips .chip{min-height:44px;white-space:normal;text-align:left}.ask-log{display:flex;flex-direction:column;gap:10px;margin-top:14px}.ask-me{display:flex;justify-content:flex-end}.ask-me span{max-width:84%;padding:10px 14px;border-radius:18px 18px 6px 18px;background:var(--primary);color:var(--on-primary,#fff);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}.ask-ans{max-width:94%;padding:14px 16px;border-radius:18px 18px 18px 6px;background:var(--card);border:1px solid var(--hairline);word-break:keep-all;overflow-wrap:anywhere}.ask-ans.warn{border-color:var(--caution)}.ask-ans.sos{background:var(--alert-tint);border-color:var(--alert)}.ask-ans.sos .ask-c{color:var(--alert)}.ask-c{font-weight:700;font-size:1.0625rem;line-height:1.5}.ask-do{margin:8px 0 0;padding-left:1.2em}.ask-do li{margin:4px 0;line-height:1.55}.ask-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ask-act .btn{width:auto;min-height:46px;padding:0 14px;display:inline-flex;align-items:center;gap:4px}.ask-call{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;min-height:52px;background:var(--alert)!important;color:var(--on-alert,#fff)!important;text-decoration:none}.ask-more{margin-top:10px}.ask-more summary{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:600;cursor:pointer;list-style:none}.ask-more summary::-webkit-details-marker{display:none}.ask-ix{margin:8px 0}.ask-ix p{margin:4px 0}'+'.talk-door{display:flex;flex-direction:column;gap:4px;margin:12px 0 4px;padding:14px 16px;border-radius:18px 18px 18px 6px;background:var(--tint);color:var(--ink);text-decoration:none;min-height:48px}.talk-door .b{font-weight:700}.talk{min-height:50vh}';
   document.head.appendChild(cs);
 })();
 

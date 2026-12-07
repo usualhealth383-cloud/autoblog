@@ -174,6 +174,7 @@ if isinstance(inline.get('meta'), dict):
     core['meta'] = inline['meta']; inline['meta'] = {k: v for k, v in inline['meta'].items() if k not in ('about', 'method', 'oss')}
 
 # 처방약 길잡이(혈압·당뇨·콜레스테롤·갑상선·잠과 마음, 10-22) — #/rx 를 열 때만 받는 따로 파일(첫 화면·본문 예산 밖)
+(ROOT.parent / 'docs' / 'yakjido' / 'data' / 'tomak.json').write_text(json.dumps(json.loads((ROOT / 'tomak.json').read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')   # 12-07 지식 토막(yozm-health 토막_묶기.py --앱 약지도 결과 · 손대지 않음)
 _rx = json.loads((ROOT / 'rxguide.json').read_text(encoding='utf-8')); _rx.pop('_about', None)
 (ROOT.parent / 'docs' / 'yakjido' / 'data' / 'rxguide.json').write_text(json.dumps(_rx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 # 11-17 Main — 겹침 규칙을 다른 앱(ClinicScore 등)과 나눠 쓰는 꼴: 규칙 + 그 규칙이 쓰는 성분→계열 표 + 규칙이 다는 출처만 한 파일로.
@@ -371,7 +372,7 @@ if sw.exists():
 import shutil as _sh
 for _d in ('fonts', 'vendor'):
     if (ROOT / _d).exists(): _sh.copytree(ROOT / _d, pages / _d, dirs_exist_ok=True)
-for name in ('_headers', 'manifest.webmanifest', 'privacy.html', 'terms.html', 'delete-account.html', 'srv.js', 'find.js', 'photoread.js', 'i18n.js', 'ink.css'):   # terms.html = 약지도 이용약관(첫 동의 화면·설정에서 앱 안으로 읽음, 10-14)   # find.js = 공용 찾기 부품 + 약지도 쪽(검색을 처음 쓸 때 받음, Z8)
+for name in ('_headers', 'manifest.webmanifest', 'privacy.html', 'terms.html', 'delete-account.html', 'srv.js', 'find.js', 'photoread.js', 'sangdam.js', 'i18n.js', 'ink.css'):   # terms.html = 약지도 이용약관(첫 동의 화면·설정에서 앱 안으로 읽음, 10-14)   # find.js = 공용 찾기 부품 + 약지도 쪽(검색을 처음 쓸 때 받음, Z8)
     # delete-account.html = 스토어 「계정 삭제 URL」(메디나눔 안내 2026-10-13)   # srv.js = 계정·기록 이어 두기(따로 받는 파일)   # privacy.html = 스토어에 적는 개인정보처리방침 주소
     src = ROOT / name
     if src.exists():

@@ -28,7 +28,7 @@ const view=document.getElementById('view')||document.body;
  if(r.width>=innerWidth*.6&&r.height>=72){const c=L(cs.backgroundColor);if(/gradient/.test(cs.backgroundImage))out.big.push('그라데이션 '+(e.className||e.tagName));else if(c&&c.a>.9&&lum(c)<.18&&!/btn|tabbar|nav/.test(e.className))out.big.push('진한 면 '+(e.className||e.tagName))}});
 [...view.querySelectorAll('*')].forEach(p=>{let run=1,best=1,prev='';[...p.children].forEach(k=>{const kc=getComputedStyle(k),card=(parseFloat(kc.borderTopLeftRadius)>=10)&&(kc.boxShadow!=='none'||(L(kc.backgroundColor)||{a:0}).a>.5);const s=k.tagName+'.'+k.className;if(s===prev&&card&&k.getBoundingClientRect().height>60){run++;best=Math.max(best,run)}else run=1;prev=s});if(best>=5)out.list.push((p.className||p.tagName)+' ×'+best)});
 const tx=view.innerText;out.junk=/undefined|NaN|\[object|null(?![가-힣])/.test(tx)?1:0;out.scare=(tx.match(/치명적|사망할|죽을 수|목숨/g)||[]);
-out.home=location.hash.startsWith('#/home')?(!!document.querySelector('.ht')):null;return out}"""
+out.home=location.hash.startsWith('#/home')?(!!document.querySelector('.ht,.ez')):null;return out}"""
 tot = 0
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--no-sandbox'])

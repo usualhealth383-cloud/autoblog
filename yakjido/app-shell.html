@@ -2168,6 +2168,19 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 .rxr-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;height:2.25rem;border-radius:.625rem;background:#E3F0E6;color:#1E5B33;font-size:.875rem;font-weight:800}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .rxr-tag{background:#1E3326;color:#BFE3C9} }
 :root[data-theme="dark"] .rxr-tag{background:#1E3326;color:#BFE3C9}
+.ez{padding:20px 18px 16px;border-radius:22px;background:#E4F0EA;color:#1F4A3D}
+.ez-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}.ez-k{margin:0;font-size:1.0625rem;font-weight:700}.ez-when{margin:0;font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+.ez-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+.ez-list li{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 14px;border-radius:16px;background:var(--card,#fff)}
+.ez-pic{position:relative;flex:none;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#F2F5F3;overflow:hidden}
+.ez-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.ez-t{display:flex;flex-direction:column;gap:3px;min-width:0;word-break:keep-all}.ez-t b{font-size:1.25rem;line-height:1.35;color:var(--text,#16241F)}.ez-t small{font-size:.9375rem;font-weight:600;color:#3E5A50}.ez-t em{font-style:normal;font-size:1.0625rem;line-height:1.45;color:#3E5A50}
+.ez-done{width:100%;min-height:60px;font-size:1.375rem;font-weight:800;border-radius:16px}
+.ez-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.ez-say{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid #9BC3B2;background:transparent;color:#1F4A3D;font-size:1.0625rem;font-weight:700;cursor:pointer}.ez-say svg{width:20px;height:20px}
+.ez-prog{font-size:1rem;font-weight:600;color:#3E5A50;text-align:right}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ez{background:#1E3A31;color:#DCEDE4}:root:not([data-theme="light"]) .ez-t em,:root:not([data-theme="light"]) .ez-prog{color:#B7D3C6}:root:not([data-theme="light"]) .ez-say{color:#DCEDE4;border-color:#4E7F6C}:root:not([data-theme="light"]) .ez-pic{background:#2A4A3F}}
+:root[data-theme="dark"] .ez{background:#1E3A31;color:#DCEDE4}:root[data-theme="dark"] .ez-t em,:root[data-theme="dark"] .ez-prog{color:#B7D3C6}:root[data-theme="dark"] .ez-say{color:#DCEDE4;border-color:#4E7F6C}:root[data-theme="dark"] .ez-pic{background:#2A4A3F}
 </style>
 
 <div class="app">
@@ -3879,9 +3892,27 @@ function homeToday(){
   const missL = miss.length ? `<button type="button" class="ht-miss" onclick="go('/now/day')">${I.clock}<span><b>놓친 약</b> — ${miss.map(sl => sl.t + ' ' + sl.rows.filter(r => !r.done && !r.skip).map(r => esc(nowName(r.d.name).split(' ')[0])).join('·')).join(' / ')}</span>${I.chev}</button>` : '';
   const lowL = missL + (low.length ? `<p class="ht-low">${I.alert}<span><b>곧 떨어져요</b> — ${low.map(x => esc(x.n) + ' ' + x.days + '일치').join(' · ')}</span></p>` : '') + fam + homeNews() + homeFam();
   if (!S.rows.length) return `<section class="sec ht ht-ok" aria-label="오늘 약"><button class="ht-top" onclick="go('/now/day')">${ring}<span><small>오늘 약</small><b>오늘 약은 다 챙기셨어요</b><em>${stk >= 2 ? `${stk}일째 빠짐없이 드셨어요` : '잘하셨어요'}</em></span></button>${lowL}</section>`;
+  if (noteSenior() && (!window.LANG || window.LANG === 'ko')) return easyToday(S, done, all.length, stk) + lowL;   /* 12-07 출시판 — 어르신 한 화면(현욱님 12-02 방향 · 리뷰 불만 3위 «어르신이 쓰기 어려움»): 사진 + 쉬운 이름 + 한 줄 먹는 법 + 큰 「먹었어요」 + 읽어 주기 */
   return `<section class="sec ht" aria-label="오늘 약"><button class="ht-top" onclick="go('/now')">${ring}<span><small>${esc(hourWord(S.t))}</small><b>${S.due ? '지금 드실 약' : '다음 약'} ${S.rows.length}가지</b><em>${esc(S.rows.map(r => nowName(r.d.name).split(' ')[0].replace(/정$|캡슐$/, '')).join(' · '))}</em></span></button>
     ${S.due ? `<button class="btn ht-done ht-tick" onclick="tickFromNote('${S.rows.map(r => r.d.id + '@' + r.t).join(',')}');toast('잘하셨어요 — 체크했어요');route()">먹었어요</button>` : `<button class="btn line ht-done" onclick="go('/now')">약 하나씩 보기</button>`}${lowL}</section>`;
 }
+/* 12-07 출시판 — 어르신 한 화면. 사진은 식약처 낱알식별(공공데이터) 사진만, 없으면 그린 알약. 글은 화면에 있는 쉬운 이름·먹는 법 그대로(새 의학 문장 없음) */
+function easyPic(it){ let im = ''; try { im = (it.pub && pubImg(it.pub.full || it.name)) || pimg(it.name) || ''; } catch (e) {}
+  return im ? `<span class="ez-pic"><img src="${esc(im)}" alt="" loading="lazy" onerror="this.remove()">${pillGlyph(it.d || { id: it.id, name: it.name }, 44)}</span>` : `<span class="ez-pic">${pillGlyph(it.d || { id: it.id, name: it.name }, 44)}</span>`; }
+function easyNameOf(it){ const n = String(it.name || ''), m = n.match(/\(([^)]+)\)/), b = n.split(' (')[0];
+  if (b.includes(' — ')) return nowName(b.split(' — ')[0]);   /* 「혈압·심장약 — …사르탄」 → 혈압·심장약(쉬운 갈래 이름) */
+  return nowName(b.includes('·') && m ? m[1] : b); }
+function easySubOf(it){ const b = String(it.name || '').split(' (')[0]; return b.includes(' — ') ? b.split(' — ')[1].replace(/^…/, '').trim() + ' 계열' : ''; }
+function easyToday(S, done, total, stk){
+  const ids = S.rows.map(r => r.d.id + '@' + r.t).join(','), when = hourWord(S.t);
+  const say = `${when}에 드실 약은 ${S.rows.length}가지예요. ` + S.rows.map(r => `${easyNameOf(r.d)}, ${String(r.d.simple || '').replace(/[()]/g, ' ')}`).join('. ') + '.';
+  window.__ezSay = say;
+  return `<section class="sec ez" aria-label="오늘 드실 약">
+  <div class="ez-head"><p class="ez-k">${S.due ? '지금 드실 약' : '다음 약'}</p><p class="ez-when">${esc(when)}</p></div>
+  <ul class="ez-list">${S.rows.map(r => `<li>${easyPic(r.d)}<span class="ez-t"><b>${esc(easyNameOf(r.d))}</b>${easySubOf(r.d) ? `<small>${esc(easySubOf(r.d))}</small>` : ''}<em>${esc(r.d.simple || '라벨대로')}</em></span></li>`).join('')}</ul>
+  ${S.due ? `<button type="button" class="btn ez-done" onclick="tickFromNote('${ids}');toast('잘하셨어요 — 체크했어요');route()">먹었어요</button>` : `<button type="button" class="btn line ez-done" onclick="go('/now')">미리 보기</button>`}
+  <div class="ez-foot"><button type="button" class="ez-say speak" onclick="speakNow(window.__ezSay, this)">${I.sound || I.bell || ''}<span>소리로 듣기</span></button><span class="ez-prog">오늘 ${done}/${total}번${stk >= 2 ? ` · ${stk}일째 빠짐없이` : ''}</span></div>
+</section>`; }
 function homeAsk(){
   return `<section class="sec ha" aria-label="어디가 불편하세요"><h1 class="ha-h">${takingItems().length ? '무엇이든 물어보세요' : '어디가 불편하세요?'}</h1><p class="ha-s">${takingItems().length ? '담아 두신 약과 오늘 먹은 기록으로 답해 드려요' : '증상으로 맞는 약을 찾아 드려요'}</p>
     <label class="ha-in">${I.search}<input id="haq" type="search" enterkeyhint="search" placeholder="${takingItems().length ? '예) 감기약 같이 먹어도 돼요?' : '예) 머리가 아프고 열이 나요'}" aria-label="어디가 불편한지 적기"></label>
