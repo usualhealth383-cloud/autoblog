@@ -2,7 +2,8 @@
 # 약함 0(기대 119 → 119 카드 · 지금 → 119 카드나 응급실 줄 · 위기 → 109 줄 · 오늘 → 진료 줄 이상) · 오경보 0(안심 줄에 119 카드 없음)
 import http.server, socketserver, threading, functools, pathlib, json, sys, re
 from playwright.sync_api import sync_playwright
-HERE = pathlib.Path(__file__).resolve().parent; D = HERE.parent.parent / 'docs' / 'yakjido'
+import os
+HERE = pathlib.Path(__file__).resolve().parent; D = pathlib.Path(os.environ['YJ_DIR']) if os.environ.get('YJ_DIR') else HERE.parent.parent / 'docs' / 'yakjido'   # 12-08 — 공개판(main)을 풀어 둔 폴더도 잰다
 Y = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/home/user/yozm-health') / '_도구' / '시험_위험말_공용.json'
 J = json.loads(Y.read_text(encoding='utf-8'))
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -11,6 +12,8 @@ srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{srv.server_address[1]}/'
 BASE = "localStorage.setItem('yakjido.hello.v1','1');localStorage.setItem('yakjido.consent.v1',JSON.stringify({v:'2026-10-20',at:'2026-10-14',terms:1,privacy:1}));localStorage.setItem('yakjido.me.v1',JSON.stringify({age:'adult',taking:[]}));"
+if os.environ.get('YJ_NEW') == '1': BASE = "localStorage.setItem('yakjido.hello.v1','1');localStorage.setItem('yakjido.consent.v1',JSON.stringify({v:'2026-10-20',at:'2026-10-14',terms:1,privacy:1}));"   # 12-08 Main — 처음 온 사람(약·나이 정보 없음)
+if os.environ.get('YJ_NEW') == '0': BASE = ''   # 저장값 하나도 없는 새 창
 위험 = [x for x in J['문장'] if '어른' in x.get('앱', []) and '어른' not in x.get('제외', [])]
 안심 = [x for x in J['안심']['줄'] if '어른' in x.get('앱', [])]
 약 = []; 오 = []
@@ -30,4 +33,10 @@ with sync_playwright() as pw:
         if r['sos']: 오.append((x['글'], r['t'][:60].replace('\n', ' ')))
 print(f'위험 {len(위험)}줄 · 약하게 읽음 {len(약)}'); [print('  ❌', *z) for z in 약]
 print(f'안심 {len(안심)}줄 · 오경보 {len(오)}'); [print('  ❌', *z) for z in 오]
+# 12-08 Main — 처음 온 사람(약·나이 정보 없음)으로도 늘 한 번 더 잰다(길동무 공개판에서 67줄 중 52줄이 안심으로 떴던 일)
+if not os.environ.get('YJ_NEW'):
+    import subprocess
+    r2 = subprocess.run([sys.executable, __file__] + sys.argv[1:], env=dict(os.environ, YJ_NEW='1'), capture_output=True, text=True)
+    print('— 처음 온 사람:', r2.stdout.strip().splitlines()[-2:] if r2.stdout.strip() else r2.stderr[-300:])
+    if r2.returncode: sys.exit(r2.returncode)
 sys.exit(1 if 약 or 오 else 0)
