@@ -8,6 +8,7 @@
   function 약지도나() { var M = window.ME || {}, it = ''; try { it = (window.takingItems ? takingItems() : []).map(function (x) { return x.id + ' ' + x.name; }).join(' '); } catch (e) {}
     return { 당뇨: !!M.diabetes || /cls:dm|당뇨/.test(it), 콩팥: !!M.kidney, 피: !!M.anticoag || /cls:blood|와파린|항응고/.test(it), 폐: false }; }
   function 약지도토막쓸까(t, q) { var id = t.id || '';
+    if (/^내과\.약\./.test(id) && (t.낱말 || []).length) return (t.낱말 || []).some(function (w) { w = String(w); return w.length >= 2 && q.indexOf(w) >= 0; });   /* 12-08 — 약 토막의 병원 줄은 그 약 말이 나올 때만(「설사·변비 번갈아」에 콜히친 줄이 붙던 것) */
     if (/^(어른|내과|정신|제도|암)\./.test(id)) return true;
     if (/^소아\./.test(id)) return /(아이|애기|아기|애가|우리\s*애|[0-9]+\s*(살|개월)|신생아|초등|어린이)/.test(q);
     if (/^산과\./.test(id)) return /(임신|임산부|[0-9]+\s*주(째|차)?|산모|출산)/.test(q);
@@ -85,6 +86,7 @@
         if (!/^(어른|내과|정신|제도|암)\./.test(tm.id) || /^정신\.위기\./.test(tm.id) || !조건토막맞나(tm, q)) return;
         if ((tm.제외낱말 || []).some(function (w) { return w && q.indexOf(w) >= 0; })) return;
         var 걸 = (tm.낱말 || []).some(function (w) { return q.indexOf(w) >= 0; });
+        if (/^내과\.약\./.test(tm.id) && (tm.낱말 || []).length && !걸) return;   /* 12-08 — 약 토막의 병원 줄은 그 약 말이 나올 때만 */
         ['119', '지금', '오늘', '며칠안'].forEach(function (k) {
           ((tm.병원 || {})[k] || []).forEach(function (줄) {
             if (결 && 순[결.급] >= 순[k]) return; if (/109|1577|112|임신|출산|아이|소아|항암|면역항암/.test(줄)) return;
