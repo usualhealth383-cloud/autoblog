@@ -4819,6 +4819,17 @@ window.언어칸 = function () {
   window.약지도이어묻기 = function (el) { try { var 토 = 토막찾기(el.getAttribute('data-id')), 푼 = 토막대화.답칸풀기(토, el.getAttribute('data-kan'), 토막찾기), 집 = el.closest('.ty8'), 자리 = 집 && 집.querySelector('.ty8-ans'); if (!자리) return;
     [].forEach.call(집.querySelectorAll('.pill8'), function (c) { c.classList.remove('on'); }); if (!푼) { 자리.innerHTML = ''; return; } el.classList.add('on');
     자리.innerHTML = '<p class="ah8" style="font-size:1.06rem;margin-top:14px">' + esc(푼.머리) + '</p>' + (푼.줄들 && 푼.줄들.length ? '<ol class="do8">' + 푼.줄들.map(function (x, i) { return '<li><span class="num8">' + (i + 1) + '</span><span class="tx8"><b style="font-weight:600">' + esc(x) + '</b></span></li>'; }).join('') + '</ol>' : ''); } catch (e) {} };
+  /* 12-08 현욱님 — 어르신은 성분 이름(폴리에틸렌글리콜 등)을 모르고, 약국에 한약사도 있어 성분명만으로는 안 통할 때가 있다.
+     답 글에서 성분 이름이 처음 나올 때 «상품 이름(성분)»으로 바꿔 약국에서 그대로 말할 수 있게(상표는 약지도 자료의 대표 제품) */
+  var 상품먼저 = [['폴리에틸렌글리콜', '폴락스·마이락스'], ['아세트아미노펜', '타이레놀'], ['덱시부프로펜', '이지엔6 프로'], ['이부프로펜', '부루펜'], ['나프록센', '탁센'], ['록소프로펜', '록소닌'], ['비사코딜', '둘코락스'], ['로페라마이드', '로프민'], ['스멕타이트', '스타빅'], ['파모티딘', '파미딘'], ['세티리진', '지르텍'], ['로라타딘', '클라리틴'], ['펙소페나딘', '알레그라']];
+  function 받침(w) { var c = String(w).replace(/[^가-힣]/g, '').slice(-1); if (!c) return false; return (c.charCodeAt(0) - 0xAC00) % 28 !== 0; }
+  function 조사맞춤(w, j) { if (!j) return ''; var 있 = 받침(w), 짝 = { '을': '를', '를': '를', '이': '가', '가': '가', '은': '는', '는': '는', '과': '와', '와': '와', '으로': '로', '로': '로' }, 받 = { '를': '을', '가': '이', '는': '은', '와': '과', '로': '으로' };
+    var 기 = 짝[j] || j; return 있 ? (받[기] || 기) : 기; }
+  function 쉬운약말(h) { if (!h || (window.LANG && window.LANG !== 'ko')) return h;
+    상품먼저.forEach(function (x) { var 성 = x[0], 상 = x[1], 첫 = true;
+      h = h.replace(new RegExp(성 + '\\(([^)<]{1,30})\\)(으로|을|를|이|가|은|는|과|와|로)?', 'g'), function (m, 안, j) { 첫 = false; return 안 + '(' + 성 + ')' + 조사맞춤(안, j); });   /* 「성분(상품)」 → 「상품(성분)」 */
+      h = h.replace(new RegExp('(^|[^(가-힣])' + 성 + '(으로|을|를|이|가|은|는|과|와|로)?(?![가-힣]*\\))', 'g'), function (m, 앞, j) { var 바꿈 = 첫 ? 상 + '(' + 성 + ')' : 상.split('·')[0]; 첫 = false; return 앞 + 바꿈 + 조사맞춤(바꿈.replace(/\(.*\)$/, ''), j); }); });
+    return h; }
   function 맨글(t) { return String(t || '').replace(/\*\*/g, ''); }
   function 머리꼬리(t) { t = 맨글(t).trim(); var m = t.match(/^(.{6,60}?)\s+—\s+(.+)$/); if (m) return [m[1], m[2]];
     m = t.match(/^(.{6,90}?[요다]\.)\s+(.+)$/); return m ? [m[1], m[2]] : [t, '']; }
@@ -4861,10 +4872,10 @@ window.언어칸 = function () {
     var 단 = (r.단 || []).map(function (b, i) { var k = 'a' + 묻기.log.length + '_' + i + '_' + Date.now() % 100000; 묻기.할일[k] = b.할; return '<button type="button" class="pill8' + (i === 0 ? ' on' : '') + '" onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + '</button>'; }).join('');
     var 상글 = r.상담 ? '<div class="ask-mine c8a"><p class="lab8">내 약·내 기록으로 본 답</p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-mine-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
     var 지금먼저 = r.위 && /지금|바로|곧바로/.test(r.결 || '') && !r.근;   /* 12-07 F — 지금 할 일(저혈당 15-15 등)이 내 약 글 밑에 묻히지 않게: 내 약 글은 맨 뒤로 */
-    if (!r.근) return 답카드(r, 단, 상글, 지금먼저);   /* 12-08 한 벌 — 합격한 백세 답 화면 뼈대 */
-    return '<article class="ask-ans a8' + (r.위 ? ' warn' : '') + '">' + (지금먼저 ? '' : 상글) + '<div class="c8a ask-kb">' + (r.받 ? '<p class="lab8">' + esc(r.받) + '</p>' : '') + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것과 담아 두신 약에 맞춘 안내예요. 직접 진료한 의사·약사의 판단이 먼저예요.' }) + '</div>' + 이어칸(답토막(r.근)) +
+    if (!r.근) return 쉬운약말(답카드(r, 단, 상글, 지금먼저));   /* 12-08 한 벌 — 합격한 백세 답 화면 뼈대 */
+    return 쉬운약말('<article class="ask-ans a8' + (r.위 ? ' warn' : '') + '">' + (지금먼저 ? '' : 상글) + '<div class="c8a ask-kb">' + (r.받 ? '<p class="lab8">' + esc(r.받) + '</p>' : '') + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것과 담아 두신 약에 맞춘 안내예요. 직접 진료한 의사·약사의 판단이 먼저예요.' }) + '</div>' + 이어칸(답토막(r.근)) +
       (단 ? '<div class="more8">' + 단 + '</div>' : '') + ((r.칩 || []).length ? '<div class="more8">' + r.칩.map(칩).join('') + '</div>' : '') +
-      (r.더 ? '<details class="ask-more c8a"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + (지금먼저 ? 상글 : '') + 담기줄() + '</article>';
+      (r.더 ? '<details class="ask-more c8a"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + (지금먼저 ? 상글 : '') + 담기줄() + '</article>');
   }
   function 칩(c) { return '<button type="button" class="chip pill8" onclick="묻기보냄(this.textContent)">' + esc(c) + '</button>'; }
   묻기.할일 = {};
