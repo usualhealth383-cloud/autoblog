@@ -16,6 +16,8 @@ for v in json.load(open(R / 'rxguide.json', encoding='utf-8'))['guides'].values(
     for k in v.get('kinds', []): names.update(re.split(r'[·,()…\s]+', k['n']))
 names.update(['아토피', '리피토', '발목', '손목', '토피라메이트', '나프토피딜', '장 경련', '근육 경련', '피부', '피로', '토요일', '토마토'])
 names = sorted(n for n in names if len(n) >= 2)
+# 12-08 — 약·제품 이름 + 「먹었어요」도 응급이 아니어야 한다(둘코락스의 «락스»를 표백제로 읽던 덫)
+names = names + sorted(n + ' 먹었어요' for n in names if re.search(r'[가-힣]', n) and not re.search(r'패치|담배|니코틴|두\s*배|\d|양만', n))   # 패치·니코틴을 «먹은» 것은 진짜 중독이라 뺌
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=str(D)))
