@@ -4662,6 +4662,7 @@ window.언어칸 = function () {
     근.기다림 = Promise.all([
       new Promise(function (ok) { if (window.상담부품) return ok(); var s = document.createElement('script'); s.src = 'sangdam.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }),
       new Promise(function (ok) { if (window.약지도말판정) return ok(); var s = document.createElement('script'); s.src = 'maltong.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }),
+      new Promise(function (ok) { if (window.토막대화) return ok(); var s = document.createElement('script'); s.src = 'tomakdaehwa.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }),   /* 12-08 공용 토막대화(yozm-health _도구/토막대화_공용.js 그대로) */
       loadJSON('tomak.json').then(function (j) { 근.토막 = j; }).catch(function () {})
     ]).then(function () { try { if (window.약지도말준비 && 근.토막) 약지도말준비(근.토막); 근거엔진(); } catch (e) {} });
     return 근.기다림;
@@ -4809,6 +4810,14 @@ window.언어칸 = function () {
     return '<article class="ask-ans' + (r.위험 ? ' sos-split" role="alert"' : r.위 ? ' warn"' : '"') + '><div class="ask-kb" style="padding:12px 16px"><p class="tk-lh">앞에서 드린 답과 같아요 — 지금 할 일만 다시</p>' + (할.length ? '<ul class="tk-list">' + 할.slice(0, 4).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + 단 + '</div></article>';
   }
   /* 12-08 한 벌 — 답 카드(백세 합격 시안 「하나」·급한 답 「셋째」 뼈대). 글은 답 자료 그대로, 순서와 꼴만 */
+  /* 12-08 Main — 토막 답 끝에서 대화 이어가기(토막의 이어묻기 · 공용 토막대화). 급한 답에는 붙이지 않는다. 풀리지 않는 칸은 그리지 않는다(지어내지 않음) */
+  function 토막찾기(id) { var L = (근.토막 && 근.토막.토막) || []; for (var i = 0; i < L.length; i++) if (L[i] && L[i].id === id) return L[i]; return null; }
+  function 답토막(근답) { try { var 뜻 = ((근답 && 근답.문단) || []).filter(function (x) { return x.칸 === '뜻'; })[0]; var id = (뜻 && 뜻.id) || ((근답 && 근답.고른) || [])[0]; return id ? 토막찾기(id) : null; } catch (e) { return null; } }
+  function 이어칸(토) { if (!토 || !window.토막대화) return ''; var 목 = []; try { 목 = 토막대화.이어묻기(토) || []; } catch (e) {} 목 = 목.filter(function (x) { return x && x.물음 && (!토막대화.아는칸 || 토막대화.아는칸(x.답칸)); }).slice(0, 3); if (!목.length) return '';
+    return '<div class="c8a ty8"><p class="lab8">이어서 물어보기</p><div class="more8">' + 목.map(function (x) { return '<button type="button" class="pill8" data-id="' + esc(토.id) + '" data-kan="' + esc(x.답칸) + '" data-l="' + esc(x.물음) + '" onclick="약지도이어묻기(this)">' + esc(x.물음) + '</button>'; }).join('') + '</div><div class="ty8-ans"></div></div>'; }
+  window.약지도이어묻기 = function (el) { try { var 토 = 토막찾기(el.getAttribute('data-id')), 푼 = 토막대화.답칸풀기(토, el.getAttribute('data-kan'), 토막찾기), 집 = el.closest('.ty8'), 자리 = 집 && 집.querySelector('.ty8-ans'); if (!자리) return;
+    [].forEach.call(집.querySelectorAll('.pill8'), function (c) { c.classList.remove('on'); }); if (!푼) { 자리.innerHTML = ''; return; } el.classList.add('on');
+    자리.innerHTML = '<p class="ah8" style="font-size:1.06rem;margin-top:14px">' + esc(푼.머리) + '</p>' + (푼.줄들 && 푼.줄들.length ? '<ol class="do8">' + 푼.줄들.map(function (x, i) { return '<li><span class="num8">' + (i + 1) + '</span><span class="tx8"><b style="font-weight:600">' + esc(x) + '</b></span></li>'; }).join('') + '</ol>' : ''); } catch (e) {} };
   function 맨글(t) { return String(t || '').replace(/\*\*/g, ''); }
   function 머리꼬리(t) { t = 맨글(t).trim(); var m = t.match(/^(.{6,60}?)\s+—\s+(.+)$/); if (m) return [m[1], m[2]];
     m = t.match(/^(.{6,90}?[요다]\.)\s+(.+)$/); return m ? [m[1], m[2]] : [t, '']; }
@@ -4852,7 +4861,7 @@ window.언어칸 = function () {
     var 상글 = r.상담 ? '<div class="ask-mine c8a"><p class="lab8">내 약·내 기록으로 본 답</p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-mine-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
     var 지금먼저 = r.위 && /지금|바로|곧바로/.test(r.결 || '') && !r.근;   /* 12-07 F — 지금 할 일(저혈당 15-15 등)이 내 약 글 밑에 묻히지 않게: 내 약 글은 맨 뒤로 */
     if (!r.근) return 답카드(r, 단, 상글, 지금먼저);   /* 12-08 한 벌 — 합격한 백세 답 화면 뼈대 */
-    return '<article class="ask-ans a8' + (r.위 ? ' warn' : '') + '">' + (지금먼저 ? '' : 상글) + '<div class="c8a ask-kb">' + (r.받 ? '<p class="lab8">' + esc(r.받) + '</p>' : '') + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것과 담아 두신 약에 맞춘 안내예요. 직접 진료한 의사·약사의 판단이 먼저예요.' }) + '</div>' +
+    return '<article class="ask-ans a8' + (r.위 ? ' warn' : '') + '">' + (지금먼저 ? '' : 상글) + '<div class="c8a ask-kb">' + (r.받 ? '<p class="lab8">' + esc(r.받) + '</p>' : '') + window.상담부품.그림(r.근, { 맺음: '진단이 아니라 말씀하신 것과 담아 두신 약에 맞춘 안내예요. 직접 진료한 의사·약사의 판단이 먼저예요.' }) + '</div>' + 이어칸(답토막(r.근)) +
       (단 ? '<div class="more8">' + 단 + '</div>' : '') + ((r.칩 || []).length ? '<div class="more8">' + r.칩.map(칩).join('') + '</div>' : '') +
       (r.더 ? '<details class="ask-more c8a"><summary>자세히' + I.chev + '</summary>' + r.더 + '</details>' : '') + (지금먼저 ? 상글 : '') + 담기줄() + '</article>';
   }
