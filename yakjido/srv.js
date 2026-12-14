@@ -7402,11 +7402,10 @@ window.vPaperS = function vPaper(){
       : SLOTS.map(([n]) => `<tr><th scope="row" class="pp-t"><b>${n}</b><span class="pp-line" aria-hidden="true"></span><span class="pp-line" aria-hidden="true"></span></th>${W.map(() => box).join('')}</tr>`).join('');
     return `<div class="pp-wrap"><table class="pp-tbl">${hd}${body}</table></div>`; };
   return `${topBar({ back:'뒤로' })}<div class="eyebrow">종이 복약 달력</div><h1>냉장고에 붙이는 약 달력</h1>
-  <p style="margin-top:6px">${rows.length ? '정해 둔 시각대로 칸을 만들었어요. <b>뽑아서 냉장고·식탁에 붙이고, 드실 때마다 펜으로 ✓</b> 해 주세요. 휴대폰이 없어도, 가족이 와서 봐도 한눈에 보여요.' : items.length ? '아직 시각을 정한 약이 없어 <b>손으로 적는 빈 달력</b>을 만들었어요. 「복용 시간 알림」에서 시각을 고르시면 약 이름이 칸에 들어가요.' : '담아 둔 약이 없어 <b>손으로 적는 빈 달력</b>이에요. 약 이름을 펜으로 적어 쓰세요.'}</p>
+  <p style="margin-top:6px">${rows.length ? '정해 둔 시각대로 칸을 만들었어요. <b>뽑아서 냉장고·식탁에 붙이고, 드실 때마다 칸에 펜으로 표시</b>해 주세요. 휴대폰이 없어도, 가족이 와서 봐도 한눈에 보여요.' : items.length ? '아직 시각을 정한 약이 없어 <b>손으로 적는 빈 달력</b>을 만들었어요. 「복용 시간 알림」에서 시각을 고르시면 약 이름이 칸에 들어가요.' : '담아 둔 약이 없어 <b>손으로 적는 빈 달력</b>이에요. 약 이름을 펜으로 적어 쓰세요.'}</p>
   <div class="actions" style="margin-top:12px"><button class="btn" onclick="window.print()">${I.cal} 종이로 뽑기</button>${rows.length || !items.length ? '' : `<button class="btn ghost" onclick="go('/schedule?t=sc1')">${I.clock} 시각 고르기</button>`}</div>
-  <div class="pp-opt vt-noprint" role="group" aria-label="달력 모양">
-    <span>기간</span>${[[1, '1주'], [2, '2주']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${PAPER.w === k}" onclick="paperSet('w',${k})">${n}</button>`).join('')}
-    <span>시작</span>${[['today', '오늘부터'], ['mon', '다음 월요일']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${PAPER.from === k}" onclick="paperSet('from','${k}')">${n}</button>`).join('')}</div>
+  <div class="pp-opt vt-noprint" role="group" aria-label="기간"><span>기간</span>${[[1, '1주'], [2, '2주']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${PAPER.w === k}" onclick="paperSet('w',${k})">${n}</button>`).join('')}</div>
+  <div class="pp-opt vt-noprint" role="group" aria-label="시작"><span>시작</span>${[['today', '오늘부터'], ['mon', '다음 월요일']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${PAPER.from === k}" onclick="paperSet('from','${k}')">${n}</button>`).join('')}</div>
   <section class="pp-sheet" aria-label="종이 복약 달력">
     <h2>${who ? esc(who) + '의 ' : ''}약 달력 <small>${days[0].getMonth() + 1}월 ${days[0].getDate()}일 — ${days[days.length - 1].getMonth() + 1}월 ${days[days.length - 1].getDate()}일</small></h2>
     ${weeks.map(table).join('')}
@@ -7417,8 +7416,7 @@ window.vPaperS = function vPaper(){
       <li><b>숨이 차거나 입술·얼굴이 붓거나 쓰러질 것 같으면</b> 바로 <b>119</b>.</li>
     </ul>
     <p class="pp-foot">약지도에 적어 둔 내용으로 만든 종이예요 — 처방이 아니에요. 용량·시각은 약봉투와 약사·의사 안내가 우선이에요.</p>
-  </section>
-  ${disclaimer('종이 달력은 잊지 않도록 돕는 도구예요. 용량·간격은 약봉투와 약사·의사 지시가 우선이에요.')}`;
+  </section>`;
 };
 window.vNewsS = function vNews(){ return `${topBar({ back: '이전' })}<div class="eyebrow">내 약 소식</div><h1>내 약 안전 소식 · 문 연 약국</h1>
   <p style="margin-top:6px">담아 둔 약에 회수 공지가 있는지, 지금 갈 수 있는 약국이 어디인지 한곳에 모았어요.</p>${myNews()}

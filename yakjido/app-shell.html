@@ -41,7 +41,7 @@ try { var th0 = localStorage.getItem('yakjido.theme'), de0 = document.documentEl
 <noscript><link rel="stylesheet" href="fonts/pretendard.css"></noscript>
 <style>
 :root{
-  --primary:#0B6E8F; --primary-deep:#08526B; --primary-rgb:11,110,143;
+  --primary:#0B6E8F; --primary-deep:#08526B; --primary-rgb:11,110,143; --face:#B3DAE8; --on-face:#053F52;
   --accent:#B5711C; --accent-text:#8A5512; --accent-tint:#FBF0DC;
   --surface:#FAF8F3; --card:#FFFFFF; --ground:#EFEBE3;
   --text:#1E2A30; --body:#3B474E; --muted:#4B5563; --faint:#6E787E;
@@ -63,7 +63,7 @@ try { var th0 = localStorage.getItem('yakjido.theme'), de0 = document.documentEl
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --primary:#5DB3D2; --primary-deep:#8CCDE3; --primary-rgb:93,179,210;
+    --primary:#5DB3D2; --primary-deep:#8CCDE3; --primary-rgb:93,179,210; --face:#244B5B; --on-face:#D7EEF6;
     --accent:#D9A24E; --accent-text:#E9B86A; --accent-tint:#2E2619;
     --surface:#161A1C; --card:#1E2427; --ground:#0E1214;
     --text:#E8ECEE; --body:#C3CBD0; --muted:#9AA6AD; --faint:#8A959B;
@@ -76,7 +76,7 @@ try { var th0 = localStorage.getItem('yakjido.theme'), de0 = document.documentEl
   }
 }
 :root[data-theme="dark"]{
-  --primary:#5DB3D2; --primary-deep:#8CCDE3; --primary-rgb:93,179,210;
+  --primary:#5DB3D2; --primary-deep:#8CCDE3; --primary-rgb:93,179,210; --face:#244B5B; --on-face:#D7EEF6;
   --accent:#D9A24E; --accent-text:#E9B86A; --accent-tint:#2E2619;
   --surface:#161A1C; --card:#1E2427; --ground:#0E1214;
   --text:#E8ECEE; --body:#C3CBD0; --muted:#9AA6AD; --faint:#8A959B;
@@ -105,7 +105,7 @@ try { var th0 = localStorage.getItem('yakjido.theme'), de0 = document.documentEl
 :root[data-theme="dark"] .g-eye{--gbg:#1F2740;--gfg:#A8BCEA}
 /* Z8 — 종이로 뽑을 때는 어둡게를 골랐어도 밝은 색으로(어두운 색 그대로 뽑으면 연회색 글씨가 흐리게 찍힌다 — 길동무 10-14) */
 @media print{:root:not([data-theme="light"]),:root[data-theme="dark"]{
-  --primary:#0B6E8F; --primary-deep:#08526B; --primary-rgb:11,110,143; --accent:#B5711C; --accent-text:#8A5512; --accent-tint:#FBF0DC;
+  --primary:#0B6E8F; --primary-deep:#08526B; --primary-rgb:11,110,143; --face:#B3DAE8; --on-face:#053F52; --accent:#B5711C; --accent-text:#8A5512; --accent-tint:#FBF0DC;
   --surface:#FFFFFF; --card:#FFFFFF; --ground:#EFEBE3; --text:#1E2A30; --body:#3B474E; --muted:#4B5563; --faint:#6E787E;
   --hairline:#E6E2DA; --tint:#DCEFF5; --tint2:#F3F1EB; --ui-line:#848C92; --normal:#1A7946; --caution:#8A6313; --alert:#B63629;
   --normal-tint:#E4F1E9; --caution-tint:#F6EEDD; --alert-tint:#F6E4E1; --rx:#4C5FB5; --rx-tint:#E9ECF8; --viz-1:#0075A8; --viz-2:#B96A12;
@@ -735,7 +735,7 @@ ul.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:24
 .dh-b small{display:block;font-size:.875rem;color:var(--muted);margin-top:2px}
 .dh-b.ok{background:var(--normal-tint)} .dh-b.ok svg.i{color:var(--normal)}
 .dh-b.due{background:var(--tint)} .dh-b.due svg.i{color:var(--primary)}
-.dh-tick{flex:none;min-height:48px;padding:0 14px;border-radius:var(--r-pill);background:var(--primary);color:var(--on-primary);font-weight:800;font-size:.875rem}
+.dh-tick{flex:none;min-height:48px;padding:0 14px;border-radius:var(--r-pill);background:var(--face,var(--primary));color:var(--on-face,var(--on-primary));font-weight:800;font-size:.875rem}
 .dh-low{display:flex;align-items:flex-start;gap:8px;padding:10px 16px;border-top:1px solid var(--hairline);background:var(--caution-tint);color:var(--caution);font-size:.875rem}
 .dh-low svg.i{flex:none;width:17px;height:17px;margin-top:1px}
 /* 지난 기록 달력 — 색만으로 뜻을 나르지 않도록 «다 드심»에는 채움, «일부»에는 반달, «빠짐»에는 테두리만 */
@@ -1551,7 +1551,7 @@ table.cmp td:first-child{font-weight:700;word-break:keep-all;min-width:6em}
 .privacy{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.875rem;margin-top:var(--s3)}
 
 /* 버튼 */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 var(--s5);border-radius:12px;font-weight:700;font-size:.9375rem;background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-raised);width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 var(--s5);border-radius:12px;font-weight:800;font-size:.9375rem;background:var(--face,var(--primary));color:var(--on-face,var(--on-primary));box-shadow:none;width:100%}   /* 12-14 공용 §6-3 — 큰 면은 파스텔 단색 + 짙은 글자(7.7:1) */
 .btn.ghost{background:var(--tint);color:var(--primary-deep);box-shadow:none}
 .btn.line{background:var(--card);color:var(--text);border:1.5px solid var(--ui-line);box-shadow:none}
 .btn+.btn{margin-top:var(--s2)}
@@ -1616,9 +1616,9 @@ body .cmp-bar,body .toast{left:calc(50% + 124px)}body .toast{bottom:40px}.cmp-ba
 .swatch.on{border-color:var(--primary);background:var(--tint);color:var(--primary-deep)}
 .loading{padding:var(--s5);text-align:center;color:var(--muted);font-size:.875rem}.sk i{display:block;height:96px;margin:16px 0;border-radius:16px;background:var(--hairline)}.sk i:first-child{height:44px;width:60%}
 /* 약 알아보기(사진·식별) */
-.big-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px;border-radius:18px;background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-raised);min-height:76px}
-.big-btn .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
-.big-btn .ic svg.i{width:26px;height:26px;stroke:var(--on-primary)}
+.big-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px;border-radius:18px;background:var(--face,var(--primary));color:var(--on-face,var(--on-primary));box-shadow:none;min-height:76px}
+.big-btn .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.55);display:grid;place-items:center;flex:none}
+.big-btn .ic svg.i{width:26px;height:26px;stroke:var(--on-face,var(--on-primary))}
 .big-btn b{display:block;font-size:1.125rem;line-height:1.3}
 .big-btn span{display:block;font-size:.875rem;opacity:.9;margin-top:2px}
 .big-btn.soft{background:var(--card);color:var(--text);border:1px solid var(--hairline);box-shadow:var(--shadow-card)}
@@ -2028,7 +2028,7 @@ main>*:nth-child(2){animation-delay:.04s} main>*:nth-child(3){animation-delay:.0
 .cs-more li{margin:5px 0;color:var(--body)}
 .cs-doc{display:inline-flex;align-items:center;gap:2px;min-height:48px;font-size:.875rem;font-weight:700;color:var(--primary-deep)}
 .cs-doc svg.i{width:16px;height:16px}
-.door-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:22px;border-radius:14px;background:var(--primary);color:var(--on-primary);font-size:1.0625rem;font-weight:800;box-shadow:var(--shadow-raised)}
+.door-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:22px;border-radius:14px;background:var(--face,var(--primary));color:var(--on-face,var(--on-primary));font-size:1.0625rem;font-weight:800;box-shadow:var(--shadow-raised)}
 .door-go:disabled{background:var(--tint2);color:var(--muted);box-shadow:none;border:1.5px dashed var(--ui-line);cursor:not-allowed}
 .door-why{margin-top:8px;text-align:center;font-size:.875rem;color:var(--muted)}
 .door-why[hidden],.door-msg[hidden]{display:none}
@@ -2122,7 +2122,7 @@ html:not(.ink) .rf-none{display:none}
 
 /* 진료로 넘기는 한 장(11-27 C2) */
 /* 12-14 종이 복약 달력 — 칸은 크게(어르신 펜), 인쇄하면 상자만 남는다 */
-.pp-opt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px}.pp-opt>span{font-size:.875rem;font-weight:700;color:var(--muted);margin-left:4px}
+.pp-opt{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:12px}.pp-opt+.pp-opt{margin-top:8px}.pp-opt>span{flex:none;width:2.6em;font-size:.875rem;font-weight:700;color:var(--muted)}
 .pp-sheet{margin-top:14px;background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow-card)}
 .pp-sheet h2{font-size:1.125rem;margin:0 0 10px;word-break:keep-all}.pp-sheet h2 small{display:block;font-size:.875rem;color:var(--muted);font-weight:700;margin-top:2px}
 .pp-wrap{overflow-x:auto;margin-top:8px}
@@ -2139,7 +2139,7 @@ html:not(.ink) .rf-none{display:none}
 .pp-note{margin-top:8px;font-size:.875rem;color:var(--muted)}
 .pp-tips{margin:12px 0 0 18px;font-size:.875rem;line-height:1.55;word-break:keep-all}.pp-tips li+li{margin-top:4px}
 .pp-foot{margin-top:10px;font-size:.75rem;color:var(--muted)}
-@media print{.pp-opt,#view>h1,#view>p{display:none!important}.pp-sheet{box-shadow:none;padding:0;margin:0}.pp-tbl th,.pp-tbl td{border-color:#555}.pp-tbl td{height:34pt}.pp-box{width:16pt;height:16pt;border-color:#333}.pp-d{font-size:10.5pt}.pp-tbl th.pp-t b{font-size:12pt}.pp-wrap{overflow:visible;break-inside:avoid}.pp-wrap+.pp-wrap{break-before:page}}
+@media print{.pp-opt,#view>h1,#view>p{display:none!important}.pp-sheet{box-shadow:none;padding:0;margin:0}.pp-tbl th,.pp-tbl td{border-color:#555}.pp-tbl td{height:34pt}.pp-box{width:9mm;height:9mm;border-color:#333}.pp-d{font-size:10.5pt}.pp-tbl th.pp-t b{font-size:12pt}.pp-wrap{overflow:visible;break-inside:avoid}.pp-wrap+.pp-wrap{break-before:page}}
 .fd-card{margin-top:14px}.fd-list{list-style:none;margin:10px 0 0;padding:0}
 .fd-list li{padding:10px 0;border-top:1px solid var(--hairline);font-size:.9375rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .fd-list li b{display:inline}.fd-list li span{display:block;color:var(--body);margin-top:2px}.fd-list li a{display:inline-block;margin-top:4px;min-height:36px;line-height:36px}
@@ -2311,7 +2311,8 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 #view .ask-chips .chip{background:var(--card);border:0;box-shadow:0 2px 8px rgba(30,38,41,.06);color:var(--primary-deep);font-weight:700}
 #view .ask-me span{border-radius:18px 18px 6px 18px}
 
-#view .go8,#view .ask-go8,#view .pill8.on,#view .a8 .go8.ask-call:not(.red){background:#08526B!important;color:#fff!important}
+#view .ask-go8,#view .pill8.on,#view .a8 .go8.ask-call:not(.red){background:#08526B!important;color:#fff!important}   /* 전화 단추·보내기·고른 알약은 작은 면이거나 응급 행동이라 진하게 둔다 */
+#view .go8:not(.ask-call):not(.line){background:var(--face,#B3DAE8)!important;color:var(--on-face,#053F52)!important}   /* 12-14 §6-3 — 「먹었어요」 같은 큰 면은 파스텔 단색 + 짙은 글자 */
 #view .go8.line{background:var(--tint)!important;color:var(--primary-deep)!important}
 #view .go8.red{background:#A8402F!important}
 #view .pill8,#view .chips8 a{min-height:48px}
