@@ -4861,6 +4861,10 @@ window.언어칸 = function () {
     if (!(r && r.위험)) { var 근답 = null; try { 근답 = 근거답(t, 엉뚱 && !(r && (r.위 || r.상담 || r.앱먼저)) ? null : r); } catch (e) {} if (근답) { if (!r) r = { 결: '', 할: [] }; r.근 = 근답; } }
     if (엉뚱 && r && r.근 && !r.위 && !r.상담) { r.결 = ''; r.할 = []; r.단 = []; r.더 = ''; r.칩 = []; }
     if (엉뚱 && r && !r.근 && !r.위 && !r.위험 && !겹말(r)) { var 약들 = []; try { 약들 = 약찾기(t); } catch (e) {} r = { 결: '말씀하신 것(' + String(t).replace(/\s*\([^)]*\)$/, '').slice(0, 40) + ')에 딱 맞는 답은 아직 준비되지 않았어요 — 엉뚱한 답을 드리기보다 솔직하게 말씀드려요.', 할: ['드시는 약 이름과 언제부터 그런지 적어 약사나 처방한 곳에 물어보세요.', '숨이 차거나 의식이 흐리거나 가슴이 아프면 바로 119예요.'], 단: 약들.length && drug(약들[0]) ? [단추(String(drug(약들[0]).name).split(' (')[0] + ' 자세히', '/drug/' + 약들[0], 1)] : [], 정직: 1 }; }   /* 12-07 §7 — 물은 주제가 답에 없으면 딴 답 대신 «준비된 답 없음» */
+    /* 12-14 질문 1,000 «답 없음» 111 — 약 이름이 있으면 그 약 설명 한 장으로 잇고, 증상만이면 조용한 한 줄(약사·진료) */
+    if (!r || (!r.결 && !r.근 && !r.위험 && !r.외)) { var 찾약 = []; try { 찾약 = 약찾기(t).map(function (i) { return drug(i); }).filter(Boolean).slice(0, 2); } catch (e) {}
+      if (찾약.length) r = { 결: '딱 맞는 답은 아직 준비 중이에요 — **' + 찾약.map(function (d) { return pfName(d.name); }).join(' · ') + '** 설명 한 장에 먹는 법·같이 먹으면 안 되는 것·임신·아이·어르신이 모여 있어요.', 할: ['약봉투나 상자를 들고 약사에게 물으시면 가장 빨라요.'], 단: 찾약.map(function (d, k) { return 단추(String(pfName(d.name)).split('(')[0] + ' 설명', '/drug/' + d.id, k === 0); }), 받: '' };
+      else if (r === null || r === undefined) r = null; }
     return r;
   }
   /* 앞 질문 이어 받기 — 「그럼 아이는?」·되묻기 단추는 앞 질문에 붙여 다시 답한다 */
@@ -4955,7 +4959,7 @@ window.언어칸 = function () {
     if (r.위험) return 급카드(r.위험, r.근);   /* 12-08 — 급한 답은 한 뼈대(엔진 글은 «왜 그런가요» 접힘으로만) */
     if (r.위험) return 급카드(r.위험);
     if (r.외) { var G = 외글[window.LANG] || 외글.en, N0 = (window.I18N && window.I18N.emg) || {}; return '<article class="ask-ans"><p class="ask-c">' + esc(G[0]) + '</p><div class="ask-chips">' + r.찾.map(function (x) { var 제 = x.t; try { if (window.I18N && I18N.t) 제 = I18N.t(x.t); } catch (e) {} return /[가-힣]/.test(제) ? '' : '<a class="chip" href="#' + esc(x.h) + '">' + esc(제) + '</a>'; }).join('') + '<a class="chip" href="#/drugs">' + esc(G[1]) + ' · ' + esc((window.I18N && I18N.t ? I18N.t('약 사전') : '') || 'Medicines') + '</a></div>' + (N0.e ? '<p class="ask-keep">' + esc(G[2]) + esc(N0.e) + '</p>' : '') + '<p class="ask-keep"><a href="#/me?t=meds">' + esc(G[3]) + ' ›</a></p></article>'; }
-    if (!r.결 && !r.근) return '<article class="ask-ans"><p class="ask-c">아직 이 질문은 찾지 못했어요. 이렇게 물어보시면 찾을 수 있어요.</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div></article>';
+    if (!r.결 && !r.근) return '<article class="ask-ans"><p class="ask-c">아직 이 질문은 찾지 못했어요. 약 이름을 함께 적어 주시면 그 약 설명으로 이어 드려요 — 증상이 걱정되면 약사나 진료에서 먼저 상의하세요.</p><div class="ask-chips">' + 예시.slice(0, 4).map(칩).join('') + '</div></article>';
     /* 11-17 주요 단추 하나 + 나머지는 글 링크 */
     var 단 = (r.단 || []).map(function (b, i) { var k = 'a' + 묻기.log.length + '_' + i + '_' + Date.now() % 100000; 묻기.할일[k] = b.할; return '<button type="button" class="pill8' + (i === 0 ? ' on' : '') + '" onclick="묻기단추(\'' + k + '\')">' + esc(b.글) + '</button>'; }).join('');
     var 상글 = r.상담 ? '<div class="ask-mine c8a"><p class="lab8">내 약·내 기록으로 본 답</p>' + r.상담.문.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.상담.근.length ? '<div class="ask-mine-src"><span>근거</span>' + r.상담.근.map(srcChip1).join('') + '</div>' : '') + '</div>' : '';
