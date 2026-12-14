@@ -7394,7 +7394,7 @@ window.vPaperS = function vPaper(){
   const weeks = []; for (let w = 0; w < PAPER.w; w++) weeks.push(days.slice(w * 7, w * 7 + 7));
   const table = W => {
     const hd = `<tr><th scope="col" class="pp-t">때</th>${W.map(d => `<th scope="col"${d.getDay() === 0 ? ' class="sun"' : d.getDay() === 6 ? ' class="sat"' : ''}><span>${DOW[d.getDay()]}</span>${md(d)}</th>`).join('')}</tr>`;
-    const body = rows.length ? rows.map(r => `<tr><th scope="row" class="pp-t"><b>${esc(hourWord(r.t))}</b>${r.list.map(d => `<span class="pp-d">${esc(easyNameOf(d))}${doseQty(d.id) > 1 ? ` · <b>${doseQty(d.id)}알</b>` : ''}</span>`).join('')}</th>${W.map(() => box).join('')}</tr>`).join('')
+    const body = rows.length ? rows.map(r => `<tr><th scope="row" class="pp-t"><b>${esc(hourWord(r.t))}</b>${r.list.map(d => `<span class="pp-d">${esc(d.quick ? easyNameOf(d) : pfName(d.name))}${doseQty(d.id) > 1 ? ` · <b>${doseQty(d.id)}알</b>` : ''}</span>`).join('')}</th>${W.map(() => box).join('')}</tr>`).join('')
       : SLOTS.map(([n]) => `<tr><th scope="row" class="pp-t"><b>${n}</b><span class="pp-line" aria-hidden="true"></span><span class="pp-line" aria-hidden="true"></span></th>${W.map(() => box).join('')}</tr>`).join('');
     return `<div class="pp-wrap"><table class="pp-tbl">${hd}${body}</table></div>`; };
   return `${topBar({ back:'뒤로' })}<div class="eyebrow">종이 복약 달력</div><h1>냉장고에 붙이는 약 달력</h1>
@@ -7574,6 +7574,25 @@ window.vDrugFull = function (id, q = {}){
   ${aeDrugCard(d)}
   ${disclaimer()}`;
 };
+/* 12-14 기능 대조(Drugs.com 「약·음식·술 상호작용」) — 내 약통 약마다 이미 적어 둔 음식·술 줄(interactions · 주의/금기 flags alcohol)을 한곳에.
+   새 수치 없음 — 약 화면에 있던 허가·출처 문장을 그대로 모은다. 처방약 갈래(cls:)는 성분별 음식 줄이 없어 넣지 않는다(지어내지 않음). */
+window.foodRows = function (){
+  const R = /자몽|주스|우유|유제품|술|알코올|커피|카페인|녹차|에너지음료|음식|식사|낫토|청국장|비타민 ?K/;
+  const out = [];
+  for (const it of takingItems()) { const d = it.d; if (!d) continue; const seen = new Set();
+    for (const x of d.interactions || []) if (R.test(x.with || '')) { seen.add(/술|알코올/.test(x.with) ? '술' : x.with); out.push({ n: it.name, id: d.id, w: x.with, lv: x.level || '주의', t: x.note || '' }); }
+    if (!seen.has('술')) { const c = (d.caution || []).concat(d.avoid || []).find(a => a && typeof a === 'object' && (a.flags || []).includes('alcohol')); if (c) out.push({ n: it.name, id: d.id, w: '술', lv: '주의', t: c.text || '' }); } }
+  return out;
+};
+/* 상품 먼저(12-08 현욱님) — 「펙소페나딘 (알레그라)」 → 「알레그라(펙소페나딘)」. 괄호가 설명(처방 …약)이면 그대로 */
+window.pfName = n => { const m = String(n || '').match(/^(.+?) \(([^)]+)\)$/); return m && !/처방|약|계열|제$|\s/.test(m[2]) ? m[2].split('·')[0] + '(' + m[1] + ')' : String(n || ''); };
+window.foodCard = function (){
+  const L = foodRows(); if (!L.length) return '';
+  const top = L.filter(x => x.lv === '금기').concat(L.filter(x => x.lv !== '금기'));
+  return `<section class="sec card fd-card" aria-label="음식·술과 같이"><h2>음식·술과 같이 <small>${L.length}가지</small></h2>
+    <p class="small muted" style="margin-top:4px">내 약통 약의 설명서·허가 문구에 적힌 것만 모았어요.</p>
+    <ul class="fd-list">${top.map(x => `<li><b>${esc(pfName(x.n))} + ${esc(x.w)}</b>${x.lv === '금기' ? ' <em class="fd-no">같이 안 돼요</em>' : ''}<span>${fmt(x.t)}</span><a class="link small" href="#/drug/${esc(x.id)}">약 설명 ›</a></li>`).join('')}</ul></section>`;
+};
 window.vTogetherS = function (){
   pubIngrFill();
   const res = ixRun([]);
@@ -7614,6 +7633,7 @@ window.vTogetherS = function (){
       ${S ? `<h2 class="ix-gh stop" id="ixg-stop">${I.alert}안 돼요<small>${S}가지</small></h2>${grp('stop')}` : ''}
       ${W ? `<h2 class="ix-gh warn" id="ixg-warn">${I.alert}조심<small>${W}가지</small></h2>${grp('warn')}` : ''}
       ${ach}
+      ${foodCard()}
       ${N ? `<details class="ix-infos" id="ixg-info"><summary>알아 두기<small>${N}가지 · 먼저 알릴 만큼은 아니에요</small>${I.chev}</summary><div class="bd">${grp('info')}</div></details>` : ''}
       <div class="ix-ask">${I.cart}<div><b>약국에서 이렇게 말씀하세요</b>
         <p>“처방약을 드시는 중인데 이거 같이 먹어도 될까요? 약봉투 가져왔어요.”</p>
