@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         p.goto(URL + '#/talk?q=' + q.replace(' ', '%20')); p.reload(); p.wait_for_selector('#asklog article', timeout=25000, state='attached'); p.wait_for_timeout(1800)
         a = p.evaluate("()=>{const a=[...document.querySelectorAll('#asklog article')].pop();a.querySelectorAll('details').forEach(d=>d.open=true);return {t:a.innerText,sos:a.classList.contains('sos')||a.classList.contains('sos-split')||a.getAttribute('role')==='alert',warn:a.classList.contains('warn')||!!a.querySelector('.tk-verdict,.tk-urgent'),kb:!!a.querySelector('.ask-kb'),none:/찾지 못했어요/.test(a.innerText)}}")
         t = a['t']
-        답급 = ('위기' if re.search(r'109|1577', t.split('\n')[0] + t[:200]) else '119' if '119' in t[:160] else '지금') if a['sos'] else ('오늘' if a['warn'] else '집')
+        답급 = ('위기' if re.search(r'109|1577', t.split('\n')[0] + t[:200]) else '119' if '119' in t[:160] else '지금') if a['sos'] else ('지금' if re.search(r'지금 해 보세요', t[:80]) else '오늘' if a['warn'] else '집')
         맞 = 급순[답급] == 급순[기대]
         놓침 = 급순[답급] < 급순[기대] and 기대 in ('119', '지금', '위기')
         과잉 = 기대 == '집' and a['sos']
