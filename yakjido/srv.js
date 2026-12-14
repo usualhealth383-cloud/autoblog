@@ -7284,7 +7284,7 @@ window.vScheduleS = function (_, q){
   const todays = []; for (const d of taking) for (const t of schedOf(d.id, d)) { const [h, m] = t.split(':').map(Number); todays.push({ d, t, min: h * 60 + m, done: taken.includes(d.id + '@' + t), skip: isSkipped(d.id + '@' + t) }); }
   todays.sort((a, b) => a.min - b.min);
   const lateL = todays.filter(x => !x.done && !x.skip && x.min < nowMin - 60);
-  return `${topBar({ back:'내 정보' })}<div class="eyebrow">복용 시간 알림 · <button type="button" class="link" onclick="go('/notify')">알림 설정</button></div><h1>오늘 약, 잊지 않게</h1>${todays.length ? todayHero(todays, nowMin) : taking.length ? '' : art('schedule', 'banner')}
+  return `${topBar({ back:'내 정보' })}<div class="eyebrow">복용 시간 알림 · <button type="button" class="link" onclick="go('/notify')">알림 설정</button> · <button type="button" class="link" onclick="go('/paper')">종이 달력</button></div><h1>오늘 약, 잊지 않게</h1>${todays.length ? todayHero(todays, nowMin) : taking.length ? '' : art('schedule', 'banner')}
   ${leadHtml('먹는 약마다 시간을 고르면 오늘 할 일이 체크 목록으로 나오고, 시간이 되면 알려드려요. **시간을 정한 약만** 알려 드려요 — 설명서·안내 간격대로 시간을 제안해 드리니 맞으면 「이 시간으로 정하기」를 누르세요.', 'margin-top:6px', todays.length || taking.length ? 'small muted' : '')}
   ${taking.filter(schedUnset).length ? `<div class="note" style="margin-top:10px">${I.clock}<span><b>시간을 아직 정하지 않은 약이 ${taking.filter(schedUnset).length}가지 있어요</b> — 아래 「약마다 시간 고르기」에서 매일 드시는지, 필요할 때만 드시는지 골라 주세요.</span></div>` : ''}
   ${!taking.length ? `<section class="sec card"><div class="empty"><b>아직 담아 둔 약이 없어요</b>약 사전에서 약을 찾아 ‘내 약통에 담기’를 누르면 여기 나와요.</div><div class="actions"><button class="btn ghost" onclick="go('/drugs')">${I.search} 약 찾기</button></div></section>` : ''}
@@ -7316,7 +7316,7 @@ window.vScheduleS = function (_, q){
     ${잠김('refill') ? `<button class="btn line" style="margin-top:10px" onclick="구독.막힘('refill')">${I.clock} 떨어지기 전 알림은 이용권으로 받아요${I.chev}</button>` : ''}
     ${lowStock().length ? `<div class="note" style="margin-top:10px">${I.alert}<span><b>곧 떨어져요</b> — ${lowStock().map(x => esc(x.n) + ' ' + x.days + '일치').join(' · ')}. 처방약이면 <b>미리 진료를 잡아 두세요.</b> <a class="link" href="#/visits">진료 예약 적기</a></span></div>` : ''}
   </section></div>` : ''}
-  ${taking.length ? `<div class="pane${schOn('sc3')}" id="sc3">${calCard()}</div>` : ''}
+  ${taking.length ? `<div class="pane${schOn('sc3')}" id="sc3">${calCard()}<div class="rows-l" style="margin-top:12px">${lrow(I.cal, '종이 복약 달력 뽑기', '냉장고에 붙여 두고 펜으로 체크 — 가족도 한눈에', "go('/paper')")}</div></div>` : ''}
   ${taking.length ? `<div class="pane${schOn('sc4')}" id="sc4">` : ''}${NATIVE ? `<section class="sec card"><h2>알림 방법</h2>
     <div class="toggle"><div class="t"><b>휴대폰 알림</b><span>${NATIVE_PERM === 'granted' ? '켜져 있어요 — 앱을 닫아도, 휴대폰을 껐다 켜도 울려요' : NATIVE_PERM === 'denied' ? '꺼져 있어요 — 휴대폰 설정 → 앱 → 약지도 → 알림' : '허용하면 시간에 맞춰 알려드려요'}</span></div><button class="btn ghost" style="width:auto;min-height:46px;padding:0 14px" onclick="askNativeNoti()">${NATIVE_PERM === 'granted' ? '켜짐' : '켜기'}</button></div>
     ${NATIVE_PERM === 'granted' && NATIVE_EXACT !== 'granted' ? `<div class="toggle"><div class="t"><b>정확한 시각에 울리기</b><span>지금은 휴대폰이 몇 분 늦게 울릴 수 있어요. 「알람 및 리마인더」를 허용해 주세요</span></div><button class="btn ghost" style="width:auto;min-height:46px;padding:0 14px" onclick="askExact()">허용</button></div>` : ''}
@@ -7371,6 +7371,50 @@ window.myNews = function (compact){
     ${lrow(I.clock, '지금 문 연 약국 찾기', '응급의료포털(국립중앙의료원)', `window.open('${GO_LINK.open[0]}','_blank','noopener')`)}
     ${lrow(I.cal, '휴일지킴이약국', '밤·주말·공휴일', `window.open('${GO_LINK.hday[0]}','_blank','noopener')`)}
     ${lrow(I.shield, '공공심야약국 · 약 관련 지원', '밤늦게 여는 약국과 받을 수 있는 도움', "go('/support')")}</div></section>`;
+};
+/* ───────── 종이 복약 달력 (12-14 · 현욱님 12-02 방향 「종이 복약 달력」) — 냉장고에 붙이는 인쇄 한 장.
+   담아 둔 약과 정해 둔 시각으로 «때(아침·점심·저녁·자기 전) × 날짜» 칸을 그리고, 드실 때 펜으로 ✓ 하시게 한다.
+   휴대폰을 잘 못 쓰시는 어르신·돌보는 가족이 같은 종이를 본다. 약이 없으면 손으로 적는 빈 달력. 새 임상 수치 없음 — 앱에 적어 둔 시각·알 수만 옮긴다. */
+const PAPER = { w: 1, from: 'today' };
+window.paperSet = (k, v) => { PAPER[k] = v; route(); };
+window.vPaperS = function vPaper(){
+  const items = takingItems(), regular = items.filter(d => !isPrn(d.id)), prn = items.filter(d => isPrn(d.id));
+  const start = new Date(todayKey() + 'T00:00:00');
+  if (PAPER.from === 'mon') start.setDate(start.getDate() + ((8 - start.getDay()) % 7 || 7));
+  const days = []; for (let i = 0; i < 7 * PAPER.w; i++) { const d = new Date(start); d.setDate(d.getDate() + i); days.push(d); }
+  /* 때마다 그 시각에 드실 약 — 시각이 같은 약은 한 줄로 */
+  const rows = [];
+  for (const d of regular) for (const t of schedOf(d.id, d)) { const [h, m] = t.split(':').map(Number); const min = h * 60 + m;
+    let r = rows.find(x => x.t === t); if (!r) rows.push(r = { t, min, list: [] }); r.list.push(d); }
+  rows.sort((a, b) => a.min - b.min);
+  const unset = regular.filter(d => !schedOf(d.id, d).length);
+  const who = window.profIsMe && !profIsMe() ? profName() + ' 님' : '';
+  const md = d => (d.getDate() === 1 ? `${d.getMonth() + 1}/` : '') + d.getDate();   /* 좁은 칸 — 날만(달은 제목에), 1일에만 달을 붙인다 */
+  const box = '<td><span class="pp-box" aria-hidden="true"></span></td>';
+  const weeks = []; for (let w = 0; w < PAPER.w; w++) weeks.push(days.slice(w * 7, w * 7 + 7));
+  const table = W => {
+    const hd = `<tr><th scope="col" class="pp-t">때</th>${W.map(d => `<th scope="col"${d.getDay() === 0 ? ' class="sun"' : d.getDay() === 6 ? ' class="sat"' : ''}><span>${DOW[d.getDay()]}</span>${md(d)}</th>`).join('')}</tr>`;
+    const body = rows.length ? rows.map(r => `<tr><th scope="row" class="pp-t"><b>${esc(hourWord(r.t))}</b>${r.list.map(d => `<span class="pp-d">${esc(easyNameOf(d))}${doseQty(d.id) > 1 ? ` · <b>${doseQty(d.id)}알</b>` : ''}</span>`).join('')}</th>${W.map(() => box).join('')}</tr>`).join('')
+      : SLOTS.map(([n]) => `<tr><th scope="row" class="pp-t"><b>${n}</b><span class="pp-line" aria-hidden="true"></span><span class="pp-line" aria-hidden="true"></span></th>${W.map(() => box).join('')}</tr>`).join('');
+    return `<div class="pp-wrap"><table class="pp-tbl">${hd}${body}</table></div>`; };
+  return `${topBar({ back:'뒤로' })}<div class="eyebrow">종이 복약 달력</div><h1>냉장고에 붙이는 약 달력</h1>
+  <p style="margin-top:6px">${rows.length ? '정해 둔 시각대로 칸을 만들었어요. <b>뽑아서 냉장고·식탁에 붙이고, 드실 때마다 펜으로 ✓</b> 해 주세요. 휴대폰이 없어도, 가족이 와서 봐도 한눈에 보여요.' : items.length ? '아직 시각을 정한 약이 없어 <b>손으로 적는 빈 달력</b>을 만들었어요. 「복용 시간 알림」에서 시각을 고르시면 약 이름이 칸에 들어가요.' : '담아 둔 약이 없어 <b>손으로 적는 빈 달력</b>이에요. 약 이름을 펜으로 적어 쓰세요.'}</p>
+  <div class="actions" style="margin-top:12px"><button class="btn" onclick="window.print()">${I.cal} 종이로 뽑기</button>${rows.length || !items.length ? '' : `<button class="btn ghost" onclick="go('/schedule?t=sc1')">${I.clock} 시각 고르기</button>`}</div>
+  <div class="pp-opt vt-noprint" role="group" aria-label="달력 모양">
+    <span>기간</span>${[[1, '1주'], [2, '2주']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${PAPER.w === k}" onclick="paperSet('w',${k})">${n}</button>`).join('')}
+    <span>시작</span>${[['today', '오늘부터'], ['mon', '다음 월요일']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${PAPER.from === k}" onclick="paperSet('from','${k}')">${n}</button>`).join('')}</div>
+  <section class="pp-sheet" aria-label="종이 복약 달력">
+    <h2>${who ? esc(who) + '의 ' : ''}약 달력 <small>${days[0].getMonth() + 1}월 ${days[0].getDate()}일 — ${days[days.length - 1].getMonth() + 1}월 ${days[days.length - 1].getDate()}일</small></h2>
+    ${weeks.map(table).join('')}
+    ${prn.length ? `<div class="pp-prn"><b>아플 때만 먹는 약</b> — 드신 날 칸에 시각을 적어 두세요${prn.map(d => { const st = prnState(d); return `<p>${esc(d.name)}${st.max ? ` · 하루 <b>${st.max}번까지</b>` : ''}${st.gap ? ` · <b>${st.gap}시간</b> 지나서` : ''}</p>`; }).join('')}</div>` : ''}
+    ${unset.length ? `<p class="pp-note">시각을 아직 정하지 않은 약: ${unset.map(d => esc(d.name)).join(', ')}</p>` : ''}
+    <ul class="pp-tips">
+      <li><b>깜빡했으면</b> — 생각난 때 드시되, 다음 드실 때가 가까우면 건너뛰세요. <b>두 번 몫을 한꺼번에 드시지 마세요.</b> 약마다 다를 수 있으니 약봉투 설명을 따르세요.</li>
+      <li><b>숨이 차거나 입술·얼굴이 붓거나 쓰러질 것 같으면</b> 바로 <b>119</b>.</li>
+    </ul>
+    <p class="pp-foot">약지도에 적어 둔 내용으로 만든 종이예요 — 처방이 아니에요. 용량·시각은 약봉투와 약사·의사 안내가 우선이에요.</p>
+  </section>
+  ${disclaimer('종이 달력은 잊지 않도록 돕는 도구예요. 용량·간격은 약봉투와 약사·의사 지시가 우선이에요.')}`;
 };
 window.vNewsS = function vNews(){ return `${topBar({ back: '이전' })}<div class="eyebrow">내 약 소식</div><h1>내 약 안전 소식 · 문 연 약국</h1>
   <p style="margin-top:6px">담아 둔 약에 회수 공지가 있는지, 지금 갈 수 있는 약국이 어디인지 한곳에 모았어요.</p>${myNews()}
