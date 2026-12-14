@@ -1361,6 +1361,7 @@ details.cmpr .link{display:inline-flex;align-items:center;min-height:48px;margin
 .pop-pic img{position:absolute;inset:0;width:44px;height:44px;border-radius:10px;object-fit:cover;background:transparent;border:1px solid var(--hairline)}
 .pop span{min-width:0}
 .pop b{display:block;font-size:.9375rem;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.pop b.pop-long{font-size:.875rem;letter-spacing:-.02em}@media (max-width:340px){.pop b.pop-long{font-size:.8125rem}}   /* 12-14 긴 상품명(까스활명수큐·베나치오에프)이 360 에서 끝 글자 하나만 꺾이던 것 — 한 단 낮춤 */
 .pop small{display:block;font-size:.875rem;color:var(--muted);line-height:1.35;margin-top:2px;word-break:keep-all}
 .phead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-top:var(--s3);padding:14px;background:var(--card);border:1px solid var(--hairline);border-radius:14px}
 .phead .pop-pic,.phead .pop-pic .pimg,.phead .pop-pic img{width:72px;height:72px;border-radius:12px}
@@ -2159,7 +2160,7 @@ body.vt-big .vt-v,body.vt-big .vt-ol li{font-size:1.5rem;line-height:1.5}body.vt
 <script>
 window.__YAKJIDO_OK__ = true;
 const D = JSON.parse(document.getElementById('data').textContent || '{}');
-const BUILD = '2026-12-15 01:45';
+const BUILD = '2026-12-15 01:57';
 const DATAV = '95cab56243'.indexOf('__') === 0 ? BUILD : '95cab56243';
 const BRANDMARK = (typeof window !== 'undefined' && window.__BRANDMARK__) || 'icon-192.png';
 let CORE = 0, CORE_P = null;
@@ -5748,7 +5749,7 @@ const POP = [['타이레놀', '타이레놀정 500 mg', '열·통증'], ['판콜
 ['케토톱', '케토톱 플라스타', '근육·관절 통증'], ['지르텍', '지르텍정', '콧물·두드러기']];
 function popTiles(){
 const pic = p => popPic(pimg(p[1]) || pubImg(p[0]), p[1] || p[0]);
-const tile = p => `<button class="pop" onclick="go('/brand/${encodeURIComponent(p[0])}')">${pic(p)}<span><b>${esc(p[0])}</b><small>${esc(p[2])}</small></span></button>`;
+const tile = p => `<button class="pop" onclick="go('/brand/${encodeURIComponent(p[0])}')">${pic(p)}<span><b${p[0].length >= 6 ? ' class="pop-long"' : ''}>${esc(p[0])}</b><small>${esc(p[2])}</small></span></button>`;
 return `<section class="sec"><div class="sech"><h2 class="sec-h">많이 찾는 약</h2><span class="secn">누르면 성분·먹는 법</span></div>
 <div class="pop-grid">${POP.slice(0, 8).map(tile).join('')}</div>
 <details class="more-rows"><summary>더 보기 <span class="muted">${POP.length - 8}가지</span>${I.chev}</summary><div class="pop-grid" style="margin-top:8px">${POP.slice(8).map(tile).join('')}</div></details></section>`;
