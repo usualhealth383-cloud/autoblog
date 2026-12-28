@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>박찬 통합과학 학원 홈페이지 시안</title>
+<meta name="claude:search" content="대구 월성동 과학 학원의 홈페이지 시안. 남색 첫 화면에 한 주 강의 시간표가 그림처럼 놓이고, 중등부와 고등부 반을 목록에서 눌러 펼쳐 수업 시간과 수업 방식을 본다. 원장 인사말, 읽을거리, 오시는 길과 상담 버튼이 이어지는 학원 소개 웹사이트 모양이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#12151B);--paper:light-dark(#F6F3EC,#1A1E26);--ink:light-dark(#18233A,#E8ECF3);--sub:light-dark(#5B6476,#A3ACBC);
+--line:light-dark(#E4E0D6,#2C3240);--navy:light-dark(#18233A,#0E1524);--blue:light-dark(#1F6FD1,#7EAAF3);--green:light-dark(#1E7F5C,#5CCB9D);
+--hot:light-dark(#D9472B,#FF8A70);--chip:light-dark(#EEF3FC,#1E2A42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.in-w{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+h2{font-size:clamp(28px,4.2vw,40px);line-height:1.15;font-weight:900;margin:0 0 10px;letter-spacing:-.02em}
+h3,h4,p{margin:0}
+.kick{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.sub{color:var(--sub);max-width:40em}
+
+/* 머리줄 */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff;padding-top:env(safe-area-inset-top)}
+header.top .in-w{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:900;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo span{color:#6FA6FF}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;color:#D6DDEB}
+nav a:hover,nav a:focus-visible{background:#ffffff1a;color:#fff}
+.call{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#18233A;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:15px;white-space:nowrap}
+@media(max-width:820px){nav{display:none}.call{margin-left:auto}}
+
+/* 첫 화면 */
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px}
+.hero .in-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+@media(max-width:900px){.hero .in-w{grid-template-columns:minmax(0,1fr);gap:32px}.hero{padding:36px 0 44px}}
+.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.08;font-weight:900;letter-spacing:-.03em;margin:0}
+.hero .lead{font-size:18px;color:#C9D3E6;margin-top:18px;max-width:28em}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero .facts span{font-size:14px;border:1px solid #ffffff33;border-radius:999px;padding:5px 12px;color:#E5EAF4}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--blue);color:#fff;font-size:16px}
+.btn.line{background:transparent;border:1px solid #ffffff55}
+.btn:focus-visible,.call:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #8DB8FF;outline-offset:2px}
+
+/* 주간 시간표 그림 */
+.ttwrap{background:#FBF9F4;color:#18233A;border-radius:20px;padding:18px 16px 14px;box-shadow:0 24px 60px #0006}
+.ttwrap header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding:0 4px}
+.ttwrap header b{font-size:17px}
+.ttwrap header small{font-size:12px;color:#6B7385}
+.tt{position:relative}
+.ttgrid{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));grid-template-rows:26px 380px;column-gap:4px;position:relative}
+@media(max-width:520px){.ttgrid{grid-template-rows:24px 330px;column-gap:3px}}
+.day{grid-row:1;text-align:center;font-size:13px;font-weight:700;color:#5B6476}
+.hours{grid-column:1/-1;grid-row:2;position:relative}
+.hr{position:absolute;left:0;right:0;border-top:1px dashed #DDD7C9}
+.hr span{position:absolute;left:0;top:-9px;font-size:11px;color:#8A90A0;background:#FBF9F4;padding-right:4px}
+.lane{grid-row:2;position:relative;background:#F2EEE5;border-radius:8px}
+.blk{position:absolute;left:2px;right:2px;border-radius:7px;padding:5px 5px;overflow:hidden;color:#fff;display:flex;flex-direction:column;gap:1px}
+.blk b{font-size:11px;line-height:1.25}.blk b.s{display:none}
+.blk span{font-size:10px;opacity:.9;line-height:1.2}
+.blk.g{background:#1E7F5C}.blk.b{background:#1F6FD1}.blk.b2{background:#5A8FE0}.blk.n{background:#56627C}
+.blk.open{border-bottom-left-radius:0;border-bottom-right-radius:0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(max-width:520px){.blk b.f{display:none}.blk b.s{display:block;font-size:11px;text-align:center}.blk span{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;padding:0 4px;font-size:12px;color:#5B6476}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+section{padding:72px 0}
+@media(max-width:700px){section{padding:52px 0}}
+.alt{background:var(--paper)}
+
+/* 반 목록 */
+.groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:30px;align-items:start}
+@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}}
+.grp h3{font-size:15px;color:var(--sub);font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}
+.cls{border-bottom:1px solid var(--line)}
+.cls summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:12px;padding:18px 2px;min-height:64px}
+.cls summary::-webkit-details-marker{display:none}
+.nm b{display:block;font-size:20px;font-weight:900;letter-spacing:-.01em}
+.cls.main .nm b{font-size:22px}
+.nm small{font-size:14px;color:var(--sub)}
+.cls em{font-style:normal;font-size:13px;font-weight:700;color:var(--blue);background:var(--chip);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cls em.hot{color:#fff;background:var(--hot)}
+.cls summary i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative}
+.cls summary i::before,.cls summary i::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s}
+.cls summary i::after{transform:rotate(90deg)}
+.cls[open] summary i::after{transform:rotate(0)}
+.cls .in{padding:0 2px 24px;display:grid;gap:16px}
+.ln{font-size:16px;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+h4{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.tm,.pt{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tm li{display:grid;gap:0;background:var(--paper);border-radius:10px;padding:9px 12px}
+.alt .tm li{background:var(--bg)}
+.tm b{font-size:15px}.tm span{font-size:14px;color:var(--sub)}
+.pt li{font-size:15px;padding-left:18px;position:relative}
+.pt li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acts .btn{min-height:44px;font-size:15px}
+.more{font-size:15px;font-weight:700;color:var(--blue);text-decoration:none;padding:10px 4px}
+
+/* 수업 원칙 */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:34px}
+@media(max-width:900px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ways{grid-template-columns:minmax(0,1fr)}}
+.way svg{width:40px;height:40px;color:var(--blue)}
+.way b{display:block;font-size:19px;margin:12px 0 6px}
+.way p{color:var(--sub);font-size:15px}
+
+/* 원장 인사말 */
+.greet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+@media(max-width:900px){.greet{grid-template-columns:minmax(0,1fr);gap:20px}}
+.greet blockquote{margin:0;font-size:clamp(24px,3.2vw,32px);line-height:1.4;font-weight:900;letter-spacing:-.02em}
+.greet blockquote span{color:var(--blue)}
+.greet .sign{margin-top:16px;color:var(--sub);font-size:15px}
+.greet .txt{display:grid;gap:14px;font-size:16.5px}
+.greet details summary{cursor:pointer;font-weight:700;color:var(--blue);list-style:none;padding:8px 0}
+.greet details summary::-webkit-details-marker{display:none}
+.greet details[open] summary{display:none}
+.greet details div{display:grid;gap:14px;margin-top:4px}
+
+/* 읽을거리 */
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+@media(max-width:800px){.reads{grid-template-columns:minmax(0,1fr)}}
+.reads a{display:block;text-decoration:none;padding:20px 18px 22px 0;border-bottom:1px solid var(--line)}
+.reads a small{font-size:13px;color:var(--blue);font-weight:700}
+.reads a b{display:block;font-size:18px;line-height:1.4;margin-top:4px}
+.reads a span{font-size:14px;color:var(--sub)}
+.reads a:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* 오시는 길 */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:900px){.visit{grid-template-columns:minmax(0,1fr);gap:24px}}
+.sign-img{border-radius:14px;overflow:hidden;background:#0d1730}
+.sign-img img{display:block;width:100%;height:auto}
+.sign-img p{font-size:13px;color:#C9D3E6;padding:10px 14px}
+.addr{display:grid;gap:14px}
+.addr div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;font-size:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.addr div b{color:var(--sub);font-size:14px;padding-top:2px}
+.addr .tel{font-size:26px;font-weight:900;letter-spacing:.01em}
+.addr .btns{display:flex;flex-wrap:wrap;gap:10px;border:0;grid-template-columns:none}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+
+footer{background:var(--navy);color:#AEB8CC;font-size:13px;padding:36px 0 calc(96px + env(safe-area-inset-bottom))}
+footer b{color:#fff;font-size:16px}
+footer .in-w{display:grid;gap:10px}
+
+/* 폰 아래 고정 줄 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--bg);border-top:1px solid var(--line)}
+.dock a{flex:1;min-height:48px}
+@media(max-width:820px){.dock{display:flex}}
+.mark{font-size:12px;color:var(--sub);margin-top:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in-w">
+  <a class="logo" href="#home"><span>박찬</span> 통합과학 학원</a>
+  <nav aria-label="메뉴"><a href="#classes">반 안내</a><a href="#time">시간표</a><a href="#greet">원장 인사말</a><a href="#visit">오시는 길</a></nav>
+  <a class="call" href="tel:0532133577">☎ 053-213-3577</a>
+</div></header>
+
+<main id="home">
+<div class="hero"><div class="in-w">
+  <div>
+    <h1>원장이 모든 반을<br>직접 가르칩니다</h1>
+    <p class="lead">대구 월성동, 중등부부터 고3 수능 준비까지. 기본 개념과 원리부터 차근차근, 한 학생 한 학생을 끝까지 챙깁니다.</p>
+    <div class="facts"><span>원장 직강</span><span>소수 정예</span><span>월성 CGV 옆 그루타워 501호</span></div>
+    <div class="ctas"><a class="btn" href="#classes">우리 아이 반 찾기</a><a class="btn line" href="tel:0532133577">전화 상담 053-213-3577</a></div>
+  </div>
+  <div class="ttwrap" id="time">
+    <header><b>한 주 강의 시간표</b><small>오후 1시 ~ 8시</small></header>
+    <div class="tt"><div class="ttgrid"><div class="day" style="grid-column:2">월</div><div class="day" style="grid-column:3">화</div><div class="day" style="grid-column:4">수</div><div class="day" style="grid-column:5">목</div><div class="day" style="grid-column:6">금</div><div class="day" style="grid-column:7">토</div><div class="day" style="grid-column:8">일</div><div class="hours"><div class="hr" style="top:0.00%"><span>1시</span></div><div class="hr" style="top:14.29%"><span>2시</span></div><div class="hr" style="top:28.57%"><span>3시</span></div><div class="hr" style="top:42.86%"><span>4시</span></div><div class="hr" style="top:57.14%"><span>5시</span></div><div class="hr" style="top:71.43%"><span>6시</span></div><div class="hr" style="top:85.71%"><span>7시</span></div><div class="hr" style="top:100.00%"><span>8시</span></div></div><div class="lane" style="grid-column:2"></div><div class="lane" style="grid-column:3"><div class="blk b open" style="top:64.29%;height:22.86%"><b class="f">고1 예비 · 기존</b><b class="s">고1</b><span>5시 30분 ~</span></div></div><div class="lane" style="grid-column:4"><div class="blk b open" style="top:64.29%;height:22.86%"><b class="f">고1 예비 · 기존</b><b class="s">고1</b><span>5시 30분 ~</span></div><div class="blk b2" style="top:14.29%;height:42.86%"><b class="f">고1 예비 · 겨울 수요반</b><b class="s">고1</b><span>2 ~ 5시</span></div></div><div class="lane" style="grid-column:5"><div class="blk g" style="top:14.29%;height:42.86%"><b class="f">중등부 특강</b><b class="s">중등</b><span>2 ~ 5시</span></div></div><div class="lane" style="grid-column:6"><div class="blk b open" style="top:64.29%;height:22.86%"><b class="f">고1 예비 · 기존</b><b class="s">고1</b><span>5시 30분 ~</span></div></div><div class="lane" style="grid-column:7"><div class="blk g" style="top:0.00%;height:42.86%"><b class="f">중등부 특강</b><b class="s">중등</b><span>1 ~ 4시</span></div><div class="blk n" style="top:42.86%;height:42.86%"><b class="f">고3 수능 준비</b><b class="s">고3</b><span>4 ~ 7시</span></div></div><div class="lane" style="grid-column:8"><div class="blk b" style="top:0.00%;height:42.86%"><b class="f">고1 예비 · 일요반</b><b class="s">고1</b><span>1 ~ 4시</span></div><div class="blk n" style="top:42.86%;height:42.86%"><b class="f">고3 수능 준비</b><b class="s">고3</b><span>4 ~ 7시</span></div></div></div></div>
+    <div class="legend"><span><i style="background:#1E7F5C"></i>중등부</span><span><i style="background:#1F6FD1"></i>고1 예비</span><span><i style="background:#5A8FE0"></i>고1 예비 겨울 수요반</span><span><i style="background:#56627C"></i>고3 수능 준비</span></div>
+  </div>
+</div></div>
+
+<section id="classes"><div class="in-w">
+  <p class="kick">반 안내</p>
+  <h2>학년에 맞는 반을 눌러 보세요</h2>
+  <p class="sub">겨울방학에 시작해 새 학기 내신반으로 이어집니다. 반 이름을 누르면 수업 시간과 수업 방식이 펼쳐집니다.</p>
+  <div class="groups">
+    <div class="grp"><h3><span>중등부</span><span>중학생</span></h3><details class="cls main" id="c0" open>
+<summary><span class="nm"><b>중등부 겨울 특강반</b><small>중학생</small></span><em class="hot">겨울방학 모집</em><i aria-hidden="true"></i></summary>
+<div class="in"><p class="ln">외우는 과학이 아니라 「왜 그런지」가 보이는 과학. 기본 개념과 원리부터 차근차근 다집니다.</p><div class="two"><div><h4>수업 시간 · 겨울방학 개강</h4><ul class="tm"><li><b>목요반</b><span>오후 2시 ~ 5시</span></li><li><b>토요반</b><span>오후 1시 ~ 4시</span></li></ul></div><div><h4>이렇게 가르칩니다</h4><ul class="pt"><li>기본 개념과 원리 중심 강의</li><li>그래프 · 실험 · 자료를 스스로 설명할 때까지</li><li>꼼꼼한 학생 관리</li></ul></div></div>
+<div class="acts"><a class="btn" href="tel:0532133577">이 반 상담하기</a><a class="more" href="https://blog.naver.com/parkchan3577/224480078542">블로그에서 자세히 보기</a></div></div></details><details class="cls" id="c1">
+<summary><span class="nm"><b>중등부 내신반</b><small>중학생</small></span><em class="">새 학기</em><i aria-hidden="true"></i></summary>
+<div class="in"><p class="ln">겨울 특강에서 다진 개념으로 학교 시험과 수행평가를 준비합니다.</p><div class="two"><div><h4>수업 시간</h4><ul class="tm"><li><b>시간</b><span>새 학기 시작 전에 안내해 드립니다</span></li></ul></div><div><h4>이렇게 가르칩니다</h4><ul class="pt"><li>학교 교과서 · 시험 범위에 맞춘 정리</li><li>수행평가 · 탐구 보고서 쓰는 법</li></ul></div></div>
+<div class="acts"><a class="btn" href="tel:0532133577">이 반 상담하기</a></div></div></details></div>
+    <div class="grp"><h3><span>고등부</span><span>현 중3 ~ 현 고2</span></h3><details class="cls main" id="c2">
+<summary><span class="nm"><b>고1 예비반</b><small>현 중3</small></span><em class="hot">겨울방학 모집</em><i aria-hidden="true"></i></summary>
+<div class="in"><p class="ln">고1 내신부터 고3 수능까지 이어지는 통합과학을 처음부터 차근차근 공부합니다.</p><div class="two"><div><h4>수업 시간</h4><ul class="tm"><li><b>일요반</b><span>오후 1시 ~ 4시 · 처음부터</span></li><li><b>기존 반 (화 · 수 · 금)</b><span>오후 5시 30분 · 물질과 규칙성부터 이어서</span></li><li><b>수요반 (겨울방학)</b><span>오후 2시 ~ 5시 · 처음부터</span></li></ul></div><div><h4>이렇게 가르칩니다</h4><ul class="pt"><li>개념 위주의 이해 중심 강의</li><li>사고력 · 응용력을 키우는 문제 풀이</li><li>EBS 강의실 같은 집중 수업</li></ul></div></div>
+<div class="acts"><a class="btn" href="tel:0532133577">이 반 상담하기</a><a class="more" href="https://blog.naver.com/parkchan3577/224480077519">블로그에서 자세히 보기</a></div></div></details><details class="cls" id="c3">
+<summary><span class="nm"><b>고1 내신반</b><small>현 고1 · 새 고1</small></span><em class="">새 학기</em><i aria-hidden="true"></i></summary>
+<div class="in"><p class="ln">학교별 시험 범위에 맞춰 통합과학 내신을 준비합니다.</p><div class="two"><div><h4>수업 시간</h4><ul class="tm"><li><b>시간</b><span>새 학기 시작 전에 안내해 드립니다</span></li></ul></div><div><h4>이렇게 가르칩니다</h4><ul class="pt"><li>학교 교과서 · 기출 중심 정리</li><li>시험 전 범위 다시 보기</li></ul></div></div>
+<div class="acts"><a class="btn" href="tel:0532133577">이 반 상담하기</a></div></div></details><details class="cls" id="c4">
+<summary><span class="nm"><b>고3 수능 준비반</b><small>현 고2</small></span><span></span><i aria-hidden="true"></i></summary>
+<div class="in"><p class="ln">2028학년도 첫 통합과학 수능. 이론 정리부터 EBS 연계 교재까지 계획대로 갑니다.</p><div class="two"><div><h4>수업 시간</h4><ul class="tm"><li><b>토요반</b><span>오후 4시 ~ 7시</span></li><li><b>일요반</b><span>오후 4시 ~ 7시</span></li></ul></div><div><h4>이렇게 가르칩니다</h4><ul class="pt"><li>12월 ~ 2월 통합과학 이론 정리</li><li>3월 ~ 5월 EBS 수능특강 · 수능완성</li><li>6월 모의평가 이후 다음 계획</li></ul></div></div>
+<div class="acts"><a class="btn" href="tel:0532133577">이 반 상담하기</a><a class="more" href="https://blog.naver.com/parkchan3577/224480078183">블로그에서 자세히 보기</a></div></div></details></div>
+  </div>
+  <p class="mark">중등부 내신반 · 고1 내신반 시간은 아직 정해지지 않아 「새 학기 전 안내」로 두었습니다(원장님 확인 필요).</p>
+</div></section>
+
+<section class="alt"><div class="in-w">
+  <p class="kick">이렇게 가르칩니다</p>
+  <h2>외우기 전에, 왜 그런지부터</h2>
+  <div class="ways">
+    <div class="way"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="17" r="9"/><path d="M16 30h8M17 34h6M20 8v-3"/></svg><b>개념과 원리 중심</b><p>용어를 외우기 전에 현상이 왜 일어나는지부터 함께 따라갑니다.</p></div>
+    <div class="way"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 33h28M10 28V18M18 28V12M26 28V20M33 9l-7 7-5-4-7 6"/></svg><b>스스로 설명하는 힘</b><p>그래프 한 장, 실험 하나를 학생이 자기 말로 설명할 때까지 다집니다.</p></div>
+    <div class="way"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="28" height="20" rx="3"/><path d="M14 34h12M20 28v6M13 15h14M13 21h8"/></svg><b>EBS 강의실 같은 집중</b><p>짧고 분명한 설명, 바로 이어지는 문제 풀이로 수업 시간을 알차게 씁니다.</p></div>
+    <div class="way"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="14" r="6"/><path d="M8 34c1.5-7 6-10 12-10s10.5 3 12 10"/></svg><b>원장 직강 · 학생 관리</b><p>원장이 맡을 수 있는 반만 열어, 어디에서 막히는지 끝까지 함께 찾습니다.</p></div>
+  </div>
+</div></section>
+
+<section id="greet"><div class="in-w greet">
+  <div>
+    <p class="kick">원장 인사말</p>
+    <blockquote>통합과학은 이제 <span>고3까지</span><br>함께 가는 과목입니다</blockquote>
+    <p class="sign">박찬 통합과학 학원 원장</p>
+  </div>
+  <div class="txt">
+    <p>안녕하십니까. 박찬 통합과학 학원 원장입니다. 저희 학원은 통합과학만 전문으로 가르치는 학원입니다.</p>
+    <p>통합과학은 고1 한 해로 끝나는 과목이 아닙니다. 고1 내신에서도 중요하지만, 2028학년도 수능부터는 탐구 영역을 보는 학생이라면 문과, 이과 구분 없이 모두 통합과학을 치르게 되었습니다.</p>
+    <details><summary>인사말 이어서 읽기</summary><div>
+      <p>이과 학생에게도 통합과학은 든든한 바탕이 됩니다. 통합과학이 탄탄하면 고2에 배우는 선택 과목도 한결 수월하게 공부할 수 있습니다.</p>
+      <p>난이도는 아직 누구도 장담할 수 없습니다. 하지만 공부하는 방법은 분명합니다. 통합과학 전체의 흐름을 잡고, 과목과 과목이 어떻게 이어지는지를 함께 공부하는 것입니다.</p>
+      <p>학년마다 필요한 것이 다른 만큼 각 반의 성격에 맞게 정성껏 가르쳐, 학생들이 과학에 자신감을 갖도록 최선을 다하겠습니다. 감사합니다.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="alt"><div class="in-w">
+  <p class="kick">읽을거리</p>
+  <h2>원장이 쓰는 과학 이야기</h2>
+  <div class="reads">
+    <a href="https://blog.naver.com/parkchan3577/224465727717"><small>통합과학 이야기</small><b>통합과학, 중학교 과학과 무엇이 다를까요?</b><span>네이버 블로그에서 읽기</span></a>
+    <a href="https://blog.naver.com/parkchan3577/224475134399"><small>통합과학 이야기</small><b>고등학교 과학 시험, 왜 그래프 문제가 많을까요?</b><span>네이버 블로그에서 읽기</span></a>
+    <a href="https://blog.naver.com/parkchan3577"><small>블로그</small><b>새 글 · 공지사항 모두 보기</b><span>blog.naver.com/parkchan3577</span></a>
+  </div>
+</div></section>
+
+<section id="visit"><div class="in-w visit">
+  <div>
+    <p class="kick">오시는 길 · 상담</p>
+    <h2>월성 CGV 옆,<br>이 간판을 찾아오세요</h2>
+    <div class="sign-img" style="margin-top:20px"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABMAjADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDtpdaVN0hYHCnoeelfNF7Jv1u9fO5TMxzn3r0m48W2TQOTf2y/I/O/Hb3NeVGZZJJJAwIZyQfXpX6z4bUWpTkfH8UT5kkh5dAjNI+xFGWY8gD1qEato+4BNYicHpw39RSPNtRX2iQZ+ZM8MPQ1ptqfh+50oW//AAilspjk8xdu0diOpPvX6LmGIxFGcVShdPc+dweGozg3UdmZ8koIDo+5CMg+ta3hacR+MNOkY4CyZOD7VhMxZRkAHHQHge1XNLm+z6nBLnGw9a1zJc2Clda2M8PFRrK3c634p3Xn/Eq4l3ZBhixn/rmtcXv+QjPWtXxle/avG1xIWzmGI9f+mS1gtLhuO3vWGQUrYKCZtmC5q7aO/wDDnxQ1nQ9Dg0iOytpreEkqWAB598V6poXjH/hJPB91qM0K2wV2iaPOeAByPXrXzFPrenWLmOa42zf3McfnXqXgLXrf/hDpFiPmRtKW5yATgdM9a+G4uy/A0Y/WKSXPe57uU1cRJ+zqX5Geevq2nQysftUuSx6xSA9fcVPFd2t6jPZ3Il2feIBGD+NerNdae0bSzWVltAyWkjUL+JIrzjxHdaddeJJ20q1it7bAOIgAHPc8V6PDGfVswkqTholucubZZRw8edPVlEMOlKbiGFN01xCmTwrsAf1NRBgeSRW54X03w1q9/cw67YW9xPIqrAZTjpjIBGOTg19TmmLeEoOqo3sePgsNGvU5G7Gl8O7u2l8dWkiSRkMrj5SD/CR2qDxvIj/EbVyDkCZcfhGtdronh/wv4f1U32laWlrcBGjDEk7QQQcAkj1rzfxPNv8AG+ptzgyDr/uLXxeRZmsyzJ1FG2h7eY4L6rhVC99ShnCE9x0r3fRZWfwFpZDDP2cYAI968D8wqW56AGrdtruqRW6ww6hPGiDaqBjj8K9jinIZ5pRSg9jjynHLCTu0eveHpUh+KNvM7BVMUkWc/wB4qf6GvYfD12q6tFlgMqR1r5z8NT3Gozo0rkuyKQ4PIOM5/SvU/DOvNd6pB5hMdyuRLFnB3Y6j2r8HxmDlhq8qUt0foGHrqrTU1szP8Q3tg37TEMYuUFw01o3lc52/Lz+tfcsS5iX6V+b+uTt/w11ZOccLZ5Y/7yD+tfpDCc26EdwK1xMbQic9L3qkrmZr9/f6Xok17pmjXGrXCFQtpbuiO4LYJBdlUYBJ5I6VxH/C0dWhl2Xnwy8Uw4HLL9mcD/vmU132s6naaNo82p33nfZ4QC5hheVgMgcKoJPXsK44/FTwJwzaheR57vp1yv8ANBWFOzWquVVTT0IB8XdIj4u/D/iG2buGsWfH/fOakT4xeDsjzzq1v7y6ZcDH/jlW4fib4CmIU+JLWL2n3Rf+hYrQj8YeCLpfk8T6LKDxg3cZ/mapqPYhSfQow/FbwDcHC69tP/TW1mj/APQkFeD/ALUfizw5r/hXQrfRtTgvZ4tRWRljzlR5bjPOPUV9FNd+C7pcPdaDMD2LxNXzF+1anh+3Hh2TRE0xT58gmFnsB27T94JyR9avDRTqDnJ21PO/hB4V0zxt8SbPRNZEj2cpffHHIyFwEYjleRyPXtX0pJ+yv8K5CGW21aJs5DJqdxx+G+vinwf8WbjwL4xtdd0e0S4ubV2/dzMQj5BXkj6n8q+lfAX7UnxC8da+ulaF8Lm1SRf9bJaThY4uM/M7sFB6d8114ijUvzQ2M6UujPovwJ4I0vwF4Sj8P6RJcSW0bs6tcOXf5jkgk84rpmQMvIzXH6TqvxAuYt+p+HNPs+hCC4DsPyJFbD6hryRlv7JSQj+FJQCfzNeW027nYpRSPAPEv7Lmo6n4k1PVNN8ZJCt5cNcLBNaoVjyBxnbnt+tebeO/gd4l+H/h9Nc1nWrDULBZUhkW2jKOu48HlRkde9fUms/ES68OQtca14Q1mG1QbnuLdVuQo9dkZLfpXz58bv2g/h940+Hc3hfw7fz3N9cTxjaYHQJg87iwG089DzXZQjUm9roxqTsrpnt2l/Bn4cal4Zs2u/CWmO7wrmRYVVzx13AA5rjviF+z/wDD3SPh9rGtaLpM1rf21uZIXW7lAUj/AGd2Ome1e1eEbhbvwTpdwo4e2Rh+QqHxzYXGqfDvWLC1haaea1dEjU4LHHTJrldlUs11Not8t7n5zQXkjW8Tm5lBaNXJ3nqRmvR/hf8ADrVfiZqF7a2fiOfTPssYfzNok3EkDGGzXDX/AIF8e6BpKT6x4H1y2hhhQSTFUlVcLyT5ZJxXpv7NPxH8JeG/EmqnWtbtrNLiBBG8pOGO4dCK9CphoOLaSbOf2807X0O3l/Zi8bRuGs/H1nKO4uLYD/0Fazrv9nX4sQ823iHQLgDsVdCf0r6Htvih8P7oAQeLtIOfW5QfzNaMXjTwjPxF4m0l/pdxn+ted7C2rgdKxMrWUj5Rn+CXxntSCLHTbrH/ADxuCP54qhd/C34yWsDtL4VWSIY3GO5j7Eerc8Zr7VtLuzvrYXFlcw3ETHh4nDKfxFF6ivYygrk7D/KpUYc3wmntZ8t73PnTXPC+vePvCNovhN7B57Z4pHN47IrKytwNoJ3dPyrgb/4W/Fywc/8AFK6fdqMkvb3mAe/RiDXtnwXlV9K1OHhvKnijIz0IDV6ZdqrQDKrnI7A1c8LTnLVGUcZUgtGfn/N4mube8mtbjTUjmgkaGVN/Kuh2svocEEU4eKIycNZH6hv/AK9Z/jyJrX4q+I4QxwNVuSPoZGb+tbnwm8IWPjr4kW3h/VJpo7WWORmMRwxIQkYP1FXLKqHLdoccyqqyuQx+I4HP/HpMB19f611ei+GvGPiDSotV0XwRq2o2Mo/d3EM0CBucHhpAf0r2Q/speDHw0Ws65bnH8EwP8816/wCB/CFr4I8EWXhq0vJ7uG1Uqs0+N7DJPOPrXJPB0Evd3OqONqvc+QLnwz40sI2e+8Ea1Aq/eYmJ8f8AfDnisAa3peTi6B9DtP8AKvvyWBJ4WjbowI5r5dvv2V9fN1O9l4wtPLaRnRZbYfKp5xkCs44GlPd2Zbx1SJ5UmqadIMi7RQO7Z4p66ppTgFNTsjn/AKboM/ma6DUvhJq3gHxz4ej8R3VjqNjqF8tspgjIyxBO1g3YgH8q+nbn4QfDW9j/ANI8GaOx9VtUX+QpVsrhGzT3JjmcpNqx8o6Tf2x17TzFcwv/AKXDzHIr4+cehP8Ak13vxYO7X9MkGPngdck453E9zVz42fDbwt4K0rQtd8M6Tb6Yy6rBHOYRgPGzcAj/AHtv5Vy3x0dhp+hzhmB81lyCQeYyfWiOBtDlT3COM5pc7WxzgB44GR6Ef408I2cBD/OvOBduFyLmde3+sP8AjUovrhSMXlz/AN/G/wAawlk03szqWaxW6PQsOMnYefY0gBznaw49DXBDVbtT8t9Pn3dv6mpV13UF5W+kB6c8/wA6zeT1VsUs0p9juM4PINPUnpnFcOPEOrAY+3Icf3kX/CpR4m1dDnzbdvcoP6VLymstkWsypM7pZCBjrU6TYHIx7ZrhF8WaqMZFmfqpFTL4uvw3zW9qf93IpPLay6D/ALQovqdNreladr2n/Zb+EMOiSDh4z7MOcewrZ/Z0tLvQfiR4t0u753WFtLHJjAkUNLz9fX8K4U+Lrk/esoT9CQf512/wk8QtefFQxNaeR5mmyDduyWwenXtn9a6MPRrU9JrQ5q1WlUV09Tz7xxoc+qfHzxHpdnIVka9ZzJISRCgVfy68V1mkeHdH8P2wSxhEsuPmuZV3SE+2egp/jC4t9H+M/iWeaFnN3KsmYwMgYxVH/hJ9N6us4H0FLE+2krQWhphpUo6yepul8njp70gPT+lYq+JtGP3nnUf7uf5VMviDRSMm9df96J/8K8yWGqrdM71iKfc1BjgZxUikEf41ljXNFbpqcXP95GH8xU8epacxwupWpz/tY/nUuhNbple2g9mj5cvNxsZgVU5jYD2OOtSWV/pzKsK6jBwM5Lgdfqfai4TzbaSPPBUj8PaszS9C0iJLiF7cXDhgQ8jHcv5Yr9z4FxtWnVdGmk7n5vnVCnKHNN2N/Nu6fu7239z5g/xpcKBhZomB9CD/ACqouh6MqjdYAj2kYH+dMl8O6FIcrFdxeyTdPzFfq/t8T1gj5SMMP/Oy8Y5XGY0Zh/sgmmSGaOyuG8thtjOSwIxWcPDdkgOy+1FR2AlH+FMGgorhk1G9yDnEr7lODnkDFcmNq4mrSdNQ3OilSw8ZJqexNDcTS3kzzyFyFjG4n5v9WtTA7geg4qtDbahamQrqEEm9ix3wk89OOalA1Atn7RaS+oaJgP0YVWBqTw+HUJwdy61OFSfNGSHRXM9vqd0E8lomSPiWJX5yc9RWtH4j1CCFEVo0BIQBEChc+1ZEzMLyRZPKEmAWEKkKB+JNVL6eKBIpJ38uMSqWbnp9K/IMxqKtmbVV+7c+loXjhlybm7NdX1w+Zr6WVR0Bbj8hUS7uEX/x0VTtNZ065R/sTXN0ynJWGEk4+vaqV5rWqu4gstNmsoyOZ3jLsPoBX6jhcThMFQ5qEb+iPmalCvXqWqO3qb/2dxxuBcDdsByQPcdqiVmVgd2xwchvQ/WuEmOtaZffbre5mlJ5kdlw3ODyvp+FbNh42srhRHqMPkn/AJ6RcqPqO351lh+I8Jir0q2nqa1Mqq0kp0nf0PRLDxZq0ERiupvtcYQ/fADdOcEYyf61i3Oox6xeXGrRBhHNJ8m/gnCgfzFZkGsaTcTIsWpWyAox3SPtA46cnrT9JI/4RS2ZcnLvz6/NSweCwlDGe0w1rvsLEVK8sPy1uncuL88i89SBk1zGo+LH07UZrJrJN0LFSwPJ/WumhRiykdM56+9ZkFnbvcXNxJAjSvKSWcZ7Co4ozWrl+H56T3KyjDwrTcZq56dH9g0BPD7JrtrLLeWhuLwWzh/spXaEjYA5DHc/5V0/hTxf4Fj1WS51bUJba9U7YJDFIUK98kDjnHWvGFVFY4289cd6nR8HB5Hoea/DMVUliKrqz3Z9rBKnBQjser+ILTwk/wARrXxvZeKrXzhLBHJE9wixlVkQ5wec4Hr2r7l034l/D+ewgCeOPDpYxqdv9ow56f71fMX7I2maRrF34oe80+1uHh8pF82JWAyqnoc19Mv4K8LTnE3h6wI9PJUfyxUVbTSi+hnGdpOSNuLxX4XvV223iLSZwf8Anndxt/ImrMcGmXse+KO1nX1UK4rjX+F/gSaX5/DloDnqpdf5MK6Tw34W0Lwtbzw6HZC1jnk8yRRI7hmwB/ETjgCuaUVFaM1U+d6lqXw/ok4PnaPYSf79uh/mKoXHgrwlcDEvhzTP+A26r/ICuiJGK4PxH8PItY1mfVIvE/iHT5Jsbo7O4RUXHcBkOOtTBtu1xzSSui1N8NfBUoO7w9a4/wBkuv8AIivB/wBpT4d+ENB+EN3ruj6NHa38U6KtwJZGKqQcj5mPHA/IV6Wfhv4nilP2b4t+NIV7Lus2x+cBrm/GHwT8R+LdBfSdX+Lvie7tGYMYLmG1KsR0yUhU9/WuyinGV7nO3dH53pHK+rBBHIAzkBtpwOv4V+pHwL8FaL4K+Dej22lQJ5lzbpc3FwB80zuNxJPtnA+lfnr420i48L+MdY8ONIs8unTNbmfbt39QGx9Oa+sv2Zvj7oeseFLHwJ4mvYrHVrVfJtZJm2rdIOgBP8QHGOvGa6cUnUp+50HS0lc+lNY1Wy0PQbzWdSl8q0s4WnmkwW2ooyTgc9Aa8m0n9p34Raxq8VnD4jSFJiBFczqY425wPmYYHPY17DJHFcWzRSKskbrtKsAQwPqK4GT4JfCibxAmtSeCdMN6j+YJcMAGzkHaDtz+FebT5FfnRtNvod7iOaAMNro4znqCMfrXxx+1b8I9I0Rrb4laDbJaNJcJa6hBENqSbj8smOx65P0r7IDRxxBBhQBgAdgK+WP2u/iJosfgqHwPZ3Uc+qXNzHPNFGQxt4kPJcdicnGeuD6GtsI5KfumNVXWh9C/DR2k+Evh53+8bCLP/fIrqmIri/hPOLj4LeGZgc79PhP/AI4K3/EMs0XhfUZLeRo5Vt5Cjr1U7TgiuepFuo/U6ITtBFLxlHFN4J1WJ1zvs5lPGf8Alma/IlrgxStAuMRyMoGOm1iK900T4lfErxJpE9lrXxTvbG1JkhdHWHc4DEY+5nGM1xeo/DvRLSF7q28VWNwVYOIVIDPzyM7utelhV7PRswmr62OHXUJI8v8AZ7h1XG54oHZV+rAYFXbLXbMTRn7ckR3AczshH/jwr7y/ZO0HRrj9nq1Z9Ptps3M25pYlYsQ55JIr2W88C+FLiIiXQNOZTwf9HX/CtJY1Rnaxny3WiPOP2Tbpbv8AZ0smV96rdSJnzC/Ze5J9a9xnGbZ165U141+zVaxaf8NdZ0y3RUitdfu4VRRwoxGQP1r2d8FCOMV5VeV6jkjsor3LHgfwNmYar46s2bm11sw/7uN1eyTZMGPUjj8a8Q+Dkvl/GT4r2IxxrvmD/wAe/wAa91SHzE6DFdE9Hc5muh+efxeZNO+M3idpSVRbwuf+BAmsH4efGGPwJ49tPEUOktdm3Dp5JbbvDAr149f0r6j+Kv7MK+O/GeqeJbbxbPpzXoTdB5AkRSqgZ9e3rXxr8T/hzffCz4jN4Ru9TTUpDbi6jnRPL8xSM4KknntXoUqlOpHlZDg1qfXnh/8AbKsdZ1a20qDwBrd3dz8JBYATv9SFyce/SvdtG8YeJNVgEsvgLULKMjIM91FnH0BzXm/7Mnwq0bwZ8KrTXXhSfWtWQXFxcMM7B0CL6AAD8Sa9yu7m2sbGW7u5o4LeFC7yOdqqo6kntXmYh0ublhE66fNy3uZja7eIuX0S6HGcKysf0rmdX+Lnhnw6rP4ktdW0uNeTPNYTGEAesgXaPxNJovxm+GPiHX00XSfGGl3N3I2yNFnXEp9FOfmP0rtbuws7+0e1vLWO4hcbWSVQwI78GsnFRa5lYOZvqfL3xb+Lngbxf4g8H2HhjXbfUbi21qC4dYeRswy53dO4719WRHMQ718HfHL4T2Pwt+Lui+IPDtsIdB1O+TMI4+zXG8EKp/usN3HsMV906ZM0+k28zfeeNWP5V0YuMVCLiZ0Lqo7nmX7QuiX+t/ByWPTLC5vbqC+tJ1itkLvhbiMkhQCTgZP514l8c4HPhDS5pILqMicEeZbugXMePmJAxye/qK+xOK8q/aEs7a5+A2tiQKGQRyBsDI2yKf6VhQneSTN5+6mz4XYDG3BpyxyO3ypJ9QDijdvjyp52cflX1l8PvgP8MPE/w40fW9T0Tz7u5tw8somdd5yR0BxXpVZRppNo4Itydj5hh8KeLLizW+svC2s3dq3Kz29rJIG+mAao3dhqFkwTUNMv9PkI3LHeQPC5A77WAOOn51+i/hTwpo3g7wpa+HdEgeOxtV2RpI28gfU1yfxN+Cvhb4n3en32sXmo2NzYK6xy2DohZXxuVgysD90dq5fravZrQ6fYO10z4HaQqpdnCqByW4A/EmkiuVmGYbmGYY6xSK4/Q19O33wB8MeDfiH4VnXVL/VtOvdR+yT2uoMjA5ikYH5VXulel+IPgT8MdQ0yaZ/CFgtysTbZo96spAJBGDj9K2lWhpbqYtNHw15si/xYpyzyDjdn60y4R4ru5t2OWguprfPc7JWQfyr0/wCFnwP8RfEhX1BrwaTosbbGuCm6WY458vsB2yQec1pJKMeZ6Exk27I84WSc85YgexrufhLdmD4t6cGbAeCaE54zkLXvkX7JfgRLUJPr3iKWQjmT7RGDn2wlVbT9mOPwx4nsde8L+Kb+6NqxZrTU9jhx/ssoTaePeuOdSElY6IRad2eKfFu5MfxXvGGRvhRv1P8AhXE/bJFOSua9r1n4bHx78fW8OXt5caTKunmaUxYMi7WwDyOVOWwcdjUvir9mDUPDuhXmt6d4skvIrWIym2uYMvIB23Aj+VXT5ElFhUbvpseIfaztHT/CpFvUxkqD2571mW8wntYbmPhZo1dQeuCMin7x0wOfetnSRkqjNIXcJ6xr+Qo8+3PWNQfpWbvO4DPWlEvY4FQ6C6opVmup46fEsuMNpfOO0o/wqSy8QQxGaWWxnEkjjhORikuNHv7ZT59lOh/2lIxVF4mj4KuufYmurKc4qZfV9rT3DFYOOIjyy2Okj8WaMc+ZBdp9IyaD4q8PZ5luE/3oyP61yxZQ2GJB9xTCYyTlgfwr7On4g4jrE8d8O0Oh16+JfD0n/MQ2/wC8uP60v9uaEfu6jE34j/GuNLJjOVx/u/8A16aFhJ5Cn8MV20eP6kpJOKMZcPUkrq53Uc9rdqWtJVlUfeYdKfggHgCsrw0qfYpQMjD5wOnStnax568dc1+k4LFfWsOqrW6PmcVTVGo4R2Myea3i1mdLiaNGMKN8zAdzVe8is7+2a3M8bK2Rw9ZviiAP4nIkXIFsuM/7zVkmzgIwRjjpmvwniCVswnbufcZek8PH0Op0a2SDUdSt7fCxAqSEPHetlF6BfzrE8GRJFLqEaAKp2/1rqEjUqOR0r9b4bUXgIcyPkc3quGIauULmPfdw7wGP2dsHHcMorHutBsLnBktgD3YcVt6lpKXssW67nhEalFMJwTkgnJ/Cqv8AwjzoB5evakuOm4j/ABr5DO+GsVXxMqtHY9bAZtQp0VGb1MCHwxZWt7HOSWVeiOcjPqasaZ4m0iw0ldPu0uA8UjbnVdynJ7fhWk/h7UcnZ4knxjpJEGz+tZzeB7lyT/asBJ5JaHH9a5sDlubYCpzwVzor4vBYmPLJln/hL9CEqKk82C3OYjn+daUYHlEqrqrtvCuu1scDpXO/8IZqMMiyRXdi5Q5wUx/Wl1PUte0nURaXX2OVjGsytHnBUkgZ9+DXNxLicxrUUsTC0UbZdTwsZ/uXdnSD5jzgU/Pv29a48eJ9TA5tLdvxI/pUq+Lr0fM2nRgf7/8A9avguZHucr3O48PeO/H/AIE1O6n8G6tLpy3WDMyKGEmAMZB/zxXu/wAMvGP7VnxHVbvQbu2Gmhip1HUY9kLEcHbj73PHUV89/D7VE8TfErRtCvrNYobq5jjkZXyCpYZHTuOK/VvRdJsNF0O10vTreOC1t4lijRBwFAx/StZ1VCGybMeRN2PL9E8H/HI2ivr/AMStF80gErZ6Q6hfbLTnP1rei8OfEqBgT47tJfZtNOP/AEbXV+J/EVp4U8L3Wu31veXFvbDc8dpEZZCM44XvXz9eftneAreZlOj6mAD/ABxlSPqMcVzw56j0QTXKtz2VLX4kRJga/ocp/wBvT5F/9q1Rup/itbyZWDw5fIO2WgJ/Nmryuz/bR+FtwwFxFqEA9THu/wAK6zRv2pfg5rE6wjxKLNm5zdKEH55NW6NRa8pCkn1Jte+Jnjvwtbvcav8ACe+u7eMbmn0i5+1DHrt2DFeaP+2j4IIlhk8L6ys8TbZIk+Zkb0b5eOa+qYWgu7ZJ4WSWKRQysuCGBr5z/aZ+Ceh6/wCFbjx3pFnFaa9piGZ5UXAuIuAyPjr2I+lKlUje0kX7PqfJPjjxDH4x+I+r+J4bR7SLUZRKttIctHx0J9TXT/Ab4W+H/iL8WpdO1yS6FnDbmfyreXy2L8gHPJFeaJf2TqskNyjI4BXnsa96/ZKuEHx+mjBDCWxOCDnua6lNpOwpaJJH1Rpvwhi0HTVtfD/jbxTZRoNqo92kqgf8CTNeXfF3xd8b/hjqVjb+GFn8U2dzGWklbTmme3Iz94q4Bzj0r6eA+Wq8yx4Ik2j64rgp1bPVXNZwstD87vEnx2/aA1kPaX9tqujQMNsn2TTXjJHuWZsV5Tf3UjNJPfLeSTOSXeeNmdz6sTX6sSWtm/LKjfUCoBpenM4Jt4m+qDB/SuyFdR2Rh0seE/ATxR8Q9V+BXh6bSNL0aayhtltkkuLgxu4QAZI7Zru/EniD4lR+GbuP/hDdLuJGhdSYtU6fKQSBs/rXptrbwW8Ijt4UjQdFQYFQapAkunTBhk+Ww/Q1zc6c72K1UT8oyjwyzxsMSLcShwezbzlfwNKBkAcHkd6uazD5PizXIFAAj1e9X8BO9UmZII98hwOBkc8/hXRFvmLa0Pub9jaYS/s8qmf9XfTJ/wCPE/1r6EkGUOa+af2KLgT/AAZ1iNHV44tWdFI94425/E19LPyprlr/AMRjp/DqeS/s9qy+G/F6vwR4oux/5DiNevPwjc9q+RLT9oHTfhF8QfGXhG90G5vCddlujNFKFAV4ohjBH+ye9dKv7Y3gi4tsPo+rRSsDhQgYZ7c5qnhpyd0tClVSjYk+EUuf2kvixFnrqe4c+5/xr6Gg4jAHPFfJ/wCzV4iPif46+PNXWMxDUJmu0jY/MiswwD719Y7dq46VriFytRZzxberOT8S/E7wJ4Y1d9H17xTpenagsfmm3ubhUfaehwTnHIr46/aM8d+GPEfj1Ljw6umazD9iKnUbdw/lP027gcHg5xR+19pbT/tB2crSFVl0j88OleKLGqWywKB5YGAAPzp0rQszVRurn3z+zH8RdL8Y/Bmx0yKVBqOkj7NcxbuQc5B+mGFeua9o9l4i8NX2iakrNaXsLwTKhwSjAg4Nfmn8ItF+Kc/xJc/Cq7trbVoIhLJJcyFYjFk/KwA55B4/lX3R4f8AE/xltrCGDxX4B0uadV+e407UmYOfZDEMfnUYiioy5osuMtLHl+j/ALIaaN4zsr2Pxrdy6TaTiVbV4AJQoOQglBHHvivqNAFjC56DHNcY3jbV4kHm+A9fZv8AplGGH55Fch4y+LHjfS9NYeHvhR4hvLlhhWnVY0T3PXOPT9azlKdZpNijaJxX7YOr6bF4E0DSZXQ382t280MefmKpncw/MfnX0N4cnWfwlptwp4kto2491Br8+vHem/F7xz4m/t7xD4N1+8vQAq7LMJHEuclEXecA4BznsK+tfCXxc0PSvBGj2GvafrWm3UNpFHMtxZkBWCAHnce4NbV4KNOMU7kx0k5HdfEnU9R0n4Ua9qek3Bt762s5JoZQM4ZRkcfpXxn4h+K3iLX/AIdRJf8AxEGovd28RudNS3CHLAE/Nk8c+g/Cvor4ifGHwBd/DTWrGPxBH51xZyRxxlCCzFSAPzIr4NiLRWVvG/ylYkUj0woqaMeWPNbUr4tGXZtYaBtkNnLKi8blHFer/Aew+KPjzxMdI0bxrrOhaDYhZLgxbflBJxHHlTgnaee2Rwa8Z8zJ3Gvo39j7xxpdj4k1nwlqFxHDcXWya1ZyMSkZ3IPcYX866ZVpODsjP2Si0fUWl+AbTTIcSeINcvXI+aW5uFJJ9eFFP1Pwhe3Fg40fxZrOn3BGUcSLImf9pSOR9CKT4keFdT8a/Dm90DRdfuNFvZsGO8g5II/hPPQ96pfCrwh4p8GeEJNM8VeJTrdw0peJhHsWFOyDk5FedfTmb1OhJ9D52v8AV/ipov7TXhPwp8QddttQsG1M3djPbwmFJ1WKRehJ+Ybxxk9TX1+6LJbsjcBhg9uK8Q+Oup+H9P8AGPw7SV4v7XbxArwICN3leTKHP0yV/MV7eHBXOeP0ratLmUXaxilyt3Pkz4s/s76Z4S8Ia7430zxFqkrRSy3rWc7qY8SSbnAwMgDcxH0r0X9lvxhpOu/Bq30izkQXemuyTRZ+YBz5ik+2HFeH/GD9oDxrqWseL/h3NpOlR6XC8to10XO8x7SQQMdegr0j4J/s/wDhyx8B6P4u0XxF4i0/Wbu0R3uLa72qwxwpTGMcdK2ld0vfYopc10d/8ZPCHxT8RTWN58OvGSaVHCvl3FhKoCzZP39/bHpg9K2PhNpXxH0XwnPbfEnW7TVb7ziYHt1OVjwMBmzyc57Cul03R/EVnaiK58RR3hA4eS0w34nfTdSsvGEkJTTdW02Bum+S0L498bx/Oub2l48nQ0cHe5z+ty6XB8dvDDx+UdTmtLpCARuaLMWSfYHGPrXW+JofP8H6jDjO63cY/CvHrX4a+K9F+N2kePdf8XJrMxdrExpZeSI0kKkKp8xsKCv617bqaeZol0nXMLj/AMdNKdoyjZigrxaPzIsMpo9jGcZSBFP4AVIJAASPWqs7yWt1PbOAPImePr6HFQtdsOse7nnDdK9P2sVuzn9nJ7F7zBzmgOpHJ/WqAvQRkQufo1C3sY6wS49jmj20O4eyl2MTxC/i1LTNprGpXbO3KPMWyPxNcjK3i9ZPnW6Y/gR/OvuebwX4fcE/2LYH/tiB/Ssqf4f+HCcnRrUEf3Fx/KvOco9EdS5u58feGtO17X/E8Ol3kMnluDwyckj8feqfiiyv/D/iH+zjarnylkO+PcRmvsKHwRpFjqKXtnYJDcx/ckUnK1kaz4G0q+1GS8vIHe5ZQrS7yCwHY1Clr5FXdvM+NzfT4/eW8JyO8ZFR/aA/Jt4uPQYr6quPh5oZORbOD7nP8zXMa38LPDt5h3hmidOnkttz+RrX20afvdiFGT0Z4zpGtWtlaSJJazFnbcNnI6e5rWj1w3SlbLSLyUA4YhRwPzrrD8J9IUlUur1fX5v/AK9Z+trp3w8tIbS1SS7lu38wo77Sq4xkkZ7ivrcu48rUoLDw1seXXyWnKTqSRTfTdO1OY3d9pOqBjEqLsCg4BJzjd7/pWHq1hodjD5ko1S3BO0M0YIJ/76q+fHqE7m0lRn0kJNY2v+JodZskgWxa22tuLbi27p2rw8ZXeJqyrTerOyhT9lBQS0JdJ1rRNLkuSJ7lhKV2jyxnHOc/N7it6Pxf4Xdcq91nviHI/Q15v52OOeK2tE8UNotvNElssgmYOxPB4yB/M19Nl/FlbCUVSWqPOxWT0sRPnkdgfFXhvPy3coH+1GRUyeI/D0q8anGPZgf8K54fEBSf3mmqee5BrW8L/ELw/p/iX7fq+jhoBCybI4ElO48hirEA/jXpLjmqt4pnE+HaT2bRd/trQSc/2vbn86Dq2it9zVLY/Q1lDxV4VmuLiWbTYiZpTIC9nGAoz04PBq5DrPw9kC+dpNru7k2yj+Varj63xUwXDNNv4mXEvLFo90d5CwPTDCsTXNKudV1pZ7VBKi2qRlh0zlv8a6CG5+FsyfPptqhPcLt7ewrch13wRbWKWdjeQW8KDCoEOAfrjrXjZ7xYsxoeyjCx6GAyVYWpzp3POtE0B5vFtnZ3SYSRuVNeiTeANNa4jhNsmxpQhz6f5FZH9taFF4tsbyG+jaKNiXcAjaOPau7g8X+FbnULWKPWbcEzqdzZAAweelfBSjNnv6WPKfF2mp4B+Ktu2hs1sYlE8Zz91lYcivuf4KftSeFfF2gWek+LrmPRtbjURZmb93cY43BuxI5x718TfG+70+88f2l3pl5DdxfZ2UyRNkA7lI5/CuAtbySLocetdkHGUOSa+Zzyg07o/Zy31Cwv4BJaXcMyMMgxuDkfhWXf+EvD2pMxvdIsrgN182EPn86/KrQ/ib4q8Ooo0fXb+w2nI+zTtGv/AHyMCu8sv2pfi1ZxLGvi2aULx+/hVz+eaSo8vwSM3zPdH3pffBX4X6kxN74D8PzH1exjP9Kq2fwB+D9nex3UHw88PRyxsGVlsowQQcg8Cviy2/bB+LUCjdqdnN7yWyj+RNTv+2X8W2QhZ9MXP8QgBNVaptzEKHWx+i8Yigt1RVWONBgAcACvBf2lfjDoHhD4X6noVreQXWuahCbe3tEbcRu5Jb0GBXyBrH7Sfxc8Rq1vP4sureOUbTFYxiLIP+0DmucuLAXZMl9mWeT5pZHYszk/3mPLVMMOlq2a8/Sx5ilmbZUhC5RVABx1x+NfSf7GMqx/tBxxDAD2j/yP+FeS32g2SWkj+UysASCGP+NWfhD8SJvhh8SrXxVDaLeeQjxtAzbd4Kkdfx/StUr3XcmVmvQ/W1enNcd458AWfjY2rza3rWly2xOx9MvHt92ePm2kZr5ptv25bcwj7R4NlD9wk4P8zVyH9t7SXIM3hG9UdysiH+bCuZYWoncp1k1Y9Qn+BF4OLD4reObUdh/aLvj8zUTfBvx/An+gfHHxMv8A18xCf+biuMtf20fAz4N3ourxA/3URsf+P1tW37X/AMLJyBLJqVv/ANdYV/oxrT2dVdDC/mew+CdE1/QfDK2HiPxI/iG7V2b7ZJD5TFc8AjJ/nW9dJvtZF6kqRXjtn+1L8H7jAfxGIMj/AJaxsP5ZrRf9oz4PNatIPGdr0ztCOT9MbaxdKpzXsapq1rn5wePdX1PTPi/4rsv3WyPW7zAZecGd69z/AGOIrbxP8WNUh1eztp/K08Mium4AmQjIBrxb4pWj6r8TvEfimwAk0y/1CWeB/usVZyQSvoc1Y+EPxW1b4SeLbjX9H0+2vJZ4BbvHcSFVC7t3UA8/hXWot6dQbuj9VNH0DRtBimi0fTLWxSd/NlW3jCB2wBuOOpwB+VaJBI5FfEtl+3Fre1ftfhCxf18u6b+qitu2/bgt3x9p8HyJ/wBc5w388VzvCVb3H7SOx7t4k+A/wn8V67cazrvgbRrzULlt011Lao0khxjJJGT0Fc6/7KXwNd9y+BdPjPrGirj8hXncP7bXh5m/f+F9RUf7BQ/zaro/bV8ElOdC1cN/d2Rn9d9WqVZbE3ie3eB/hX4E+HSTDwj4cstNknAE00UYDyY/vHHNdmVyCa+dfhr+0uvxK+Ktt4b0/So7Cw+zyXEst1J+8bDKoAAyP4j37V9EpPC6ZSVDxngg1hVhOL94uFmj4m/bKihs/ij4bvbmVIUlsZoQzcZO9W/oa+bhqNjlQLuE/Q19D/t7qk2u+CCCp+aYc/7rf4V8atbuo+YDr2raN2lcpJWsfX/7I+sWtt8cdRt5rqFI5tOUqWfAJDPnqa+6Fv7FgCtzCfo4/wAa/GPT7+ewnElvK8LA8MhwfzFdVbfETxXbxqsPiXV0C/wpduP61cqUamrdiUpR2R+vKywuPkkQ/Qg0ErjqK/J2z+MXxCsyDb+NvECAdAb5yP51rQftAfFKIYHjjVs+rSlv5mksGn9oUpS2sfqWNvtilMKP2/WvzJsf2kfizGCqeNbtyQf9ZEGI465LV97fA3xJqXiz4F6Drmr3pvL2eAGWcjBY1nWwzpR5rjpyu+Vo6LxdpNvf+CtVt5IlcPaSjDc87Divy/O6ItC/Bilkix/usR/Sv1Y1RBLo13H2aJl/SvyF17UdZg8R65HCxMNvql3GD5edoE7jrU0ZNx1NXCz0Og3YBBrb+GPhG18TfHfQNKlvprOK5n3tNbvsmRlxzGwOVJ9fYV5OfFWqoMCWFh7oK2vCXxF1zwx430/xRYrbNfWL+ZCHGFJ/2sfQVtTk1sTLY/VHSfCXiXS7dIrTxxezxgAD7fD9ob/vosDVjUNF8ezxMtj4xsrZjwGbSw//ALOK+L9O/bd8fhB9p0PRZPXZMy/+yV0Nr+3JrSoBc+ELJz3KXTf/ABNT9Wm3dWIjJI9F179mbxf4j+Idv4x1b4otd6hbyLJD5umrtQA52L8/yqTjPXoPSvWFb4q2tk0T6T4ZvH6B/tskOfwERx+dfP2l/ttC7u4rebwafMlkRBsuMj5mC9fxr68tJxdafDcbcCSMPjOcZGamt7SCXOhxUZvQ/M74v6fq9v8AFPxJDrlnBHqckolnht2LxjcoI2kgEjBHUCrfhT4/fFnwl4dg0PTtQH2O3jMcMbW5ldPTGDk4z6V0X7WN/baD+0pemWCTF3ZwyhkAxwiqe9ZH7N2rWeq/tF6BC0R2kzqA+MH90TXRComtVdEuNkfcPwh8YXHir4PaLrGtX0MmozQlrg7TF824j7p5HaoPGHjLWLH4seF/COk3FrDDq0Vy8tw6eYyGMKRgf8C9e1ddfeGdF1CzlSbS7R3dCu9ohuB9c44PvXxPd/Cb9pPTfG661pVlf3VzaSzC1urjVTNsR26Irt8owBxx0rmpxhOTexq+a1j7Fm8Pa9eavp9zc+J1a1tplne2SzC+aR23b+Pyrp7hd1nIgxyhH6V8labrv7W+kX9rdaj4an1K2hcNNbwpbgyr3AYyDBr0f/hdnjiCwb+1fgh4xgfGP3ZtZB09p8/pUzpNNWaZMHZM+OPF1t9k8c+ILYf8stVuE/8AHzWETknB4znmtjxnqX2vx9r1/fQS6bPe38l19ivSElhDNnawyR+IrCF1buci4i9jvH+NOo2aQXUd1GQaMn6D19aTcrdJIz9HH+NKeBgMp+hH+NYss+2Uksb9pHsbmC5iU43wuHUdOOKhktQRnaBXOfCXwjp/g3wCdO0+6vLlJblpmku3Vn3FV7qq8cDtXbPGvpW1ZKM2kZx2MJ7PMgxWfd6duc5XNdP5a+YeKgmjQv0rK4HFzaPuBwPzNY97oyltrDgDmvQJo0AwBWRcRoVyRyRXm5jWcY8qNaMbs8+udGiiieSUhFALs54CqBkn8AK+UvGWrHxB44vb5T/o6v5UA7BBx+pya+pPi9qFzo/wk1a6sWVJXCQbiM4V3Ctj3IJFfJCqFXaOwxzVZPSuvaPc0rPodf8ADTwDYePNbvbHUZ7iKK3hEoFu+1mJz3GOOK9Ef9nLw8ybo9S1VPQedu/ma8t8H+Lta8GarLf6HLFHNOgifzYw4K89j9a7+L41eOGdFaexI/69gP5VrjJVVU91kRirE0v7OOm9Y9c1Jc9MhDVKX9nRM/L4hu+P70Sn+lbNt8ZPGDnay6cQDj/UH/GtKD4t+JpZyslrpbD/AK4t/wDFVx+2rL7RSUexxj/s6zr9zxE3Hd4P8BWB4p+C+oeGfDF5rf8AbUNzHaqGMQiYFwWA64A7/pX0t4J1668UaZdXGoW9tG8UgjXyFZQQRznJNU/i1bRD4O6+Qv8Ay7g/+PLUQx1X2ii2X7OPLex8WxxEqCp4I9amEG3kvtA7s1WbNVMMWR/AD+lfU/wa+Gfgqf4f6d4nvdFjvdSudzPJcszqCGIGEJ2jgele3WxHsoKTVzCMLs+YbbRNYuYRLaaVqVzET9+K1kI/PFdL4S8Aa74l8RJpstvJpMZGWudRjMKD2BI5NfbdraW0cCrFCkSDokahVH4CvM/2hE8j4FanLCzJIskbJIvDKeehHSuGnmjlJKxr7JHzD4r8OS+FfFd5oM19BeyWpAaaDO1vpnHpVXRPDet+JtSGmaFpcl9c4yyoAERfVmYgDt3zzxTZLia+k+1XUrSzPtDOxyWx6nvX1Z+z1pNhb/CIXsUAFxe3Uxnl/iYKxwM+gruxWIdKlzIzjG7sfPWofBL4i2EHnNo9vJxny4ZkB/mBXCXFjf2WoNYX1pNaXaYVoJlKsCen1zx3r9CLi1gezScoNxbGOw614J8fdKsI5vDWsLbJ9sOoJA0mPvoQThvXmvKpZlJuzRq6SPBm8FeNY442Pha/ZXAK42nIPTv6c1STQvEMiM0Oi38qg7WKR52kdQcV9w21vEbSxbByUi7+wrmfCVrANO1ABB/x/SfzFNZnJdB+wR8dzW19ZzeTe2k9s55CTIVJHqM9qAxVQZGwTXsv7QltDFruhSIgDGKQE1N8CdM03UJ9ba/0+2uikcIXz4w+3O/OAfoK7o4xunz2MnTV7Hj1pqP2a6WSJ08xSCucVu/8JlqinLm3OR3jUV9AfEDwn4Zi+HWuXMWh2Mc8NmzxypEFZTkcjFeffBPwl4e8SaLqdxrmnJeyRtEEMjEbcjJ6EUU8dePNYmVFXseeT+ML2aAxNFbEMCp24z+lcxvw7Hdj8f8A69fQvxO+HPg3RfhpqmraXosdteQKhjlWR+MsoPBOO5pngD4deD9a+G1hqGp6OtxdSs++UyOpOGIHQgU3j/d5rAqKTPAEuHHRxke9Wo9QCwCMp8w/jz1/WvRvi74K8OeFNM0u50KxNs9xcNHJ+8ZgQFz3JxXmKouSp5x610U8S6iuJwSdiwNQG/OMfSpo9RCkZZjn8a6jQvA+k6x4bi1K5ub1Jm6iKRQvbsVNc3r+kwaHqotLaaeVCgfdMwJB/ACnHFNysJ0luPj1MHA3NzXdeHfEegWuiRQ3lxClwGJJaHLe3OK4Gy09LpdxnmjwcYj246+4NRNCyTGATyH0Yhcj9K0WJfNYj2Olz0DxPrWi3mg3EdpqEUkpxhADk8/SvNxlejY56k0kvmR3aL5rMCeQQPp2FBG7rzVxqc+qGqdkPEjA8GniWTH3v1qFhgcE0mTgcmm5MbgiyJpMfe/WnLNMcleQOpBqmC27G40quwJAJFPnkgUUd14NluBBPcWtzcQSJ/y0tpzFIOD0YEGup8MeOPGV5LNA3jPxHGkQ48vU5tx/8eryKC4mj3eXIyckfKxGau2WoXloxltZ2ic8Fl704Sb3InBHruqrea3Ik2t6nqGrSJ/q5NSuHn8v/dDE4/CsG78KafdW7Ri3SMt/FGNp/SuRTxNriEYv3P1UH+lTjxj4gjOBeKR7xr/hV2TMlFouyeALYHAuZ1HbJzn9aqP4I2HC3khx2KinL4114yYaeFuAeYhzUyeLtWcHzBbt9Y//AK9Q4ItNlA+EZM4Fycj1U/4VL/wgl2671vYBxnBUj+lalp4jvJGbfb2xPrtbj/x6ugt9YlkiUNa23pn5/wD4qhRSFzSuea3lhcaNq32SeRGbGQ6HjB+tfbP7PH7QHw/8IfBfSfC3iLVGtb613hsxswwWJHIB9a+NPG8xbxOzhFT90vyrnH86zbO7nXaVfGT2ptKa5WU073P0+uv2jvhA2nux8WRjcpG0W82Tnj+5Xx3pWiadrWieLbmBElimvr6eF2UgkO7uhI7dRXP6KBLoFq7hS2wclQa9H+FlnFc+F/EvmM/yzygYx/zwBrGVNU1aI4Sbep83XHhG5+ysVmt2cDgBCCfbOKyT4W1wHKWJPfAdf8a9eit4yC2P4m/nUohiQAiNST3NNRJdSzPGjoHiBOumT59ip/rTTputRDL6dcgdfu5x+Ve1gLu27AB+NJKqiI8Z47n2qkn3Fznj2kXr22oRS9Sjq2OnRg2OT14r9APDf7Xvg1vDNrFL4f10ywQpHIyxowLAYOMN6jvX57XXyarMV4/et0+telfD+VxokyhjjzBxn2NNxU1aQNtao2P2kPHUHxR+J8XinTNJ1Cxs4LQWx+2IoZzkfNhSfl49q5X4QeMIPAnxa0XxRdI8kFlOzyovLFGTacAn61veK0DeGL1mJJwP5ivJYiVkOCRikrLToP4kfpLaftg/C+eFXdNThz/fhz/LNaUH7V3wmmxu1K4iz/fgf/CvzXjvLpFXbO4B4xnipBf3QbYZWIz3JqfZUuwNy7n6eWv7R/wluVDf8JKIl/vPbygfntq+Pjz8JpItw8ZWWMd1kH81r87obqYfCkvu+bZwSOlbHhEQ3nhO3ku7aCZizAl0B7ikqNN6oG5LqN/aj1HRvF37Q15rvha/t7+wlsoVeaM7RvXOR82PWvEW0y/VuIh7bZVH9a+gZtH0mVSz6dbkgdkxVMeGtAmYh9Kg6dsj+RpyWhUZHgjWWpJ0jnH0l/wNN2arGcB7xeOcSt/jXub+EPDrIf8AiX457Sv/AI1EfBfh53/49ZV+k7/41hYpTP/Z" alt="건물 외벽의 박찬 통합과학 학원 간판" width="560" height="76"><p>그루타워 5층 · 파란 「박찬」 글씨 간판</p></div>
+  </div>
+  <div class="addr">
+    <div><b>상담 전화</b><span class="tel">053-213-3577</span></div>
+    <div><b>상담 시간</b><span>매일 오후 2시 ~ 오후 10시</span></div>
+    <div><b>주소</b><span>대구 달서구 조암로 25 그루타워 501호<br>(월성 CGV 옆)</span></div>
+    <div class="btns"><a class="btn" href="tel:0532133577">전화로 상담하기</a><a class="btn ghost" href="https://map.naver.com/p/search/%EB%B0%95%EC%B0%AC%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%ED%95%99%EC%9B%90">네이버 지도에서 보기</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in-w">
+  <b>박찬 통합과학 학원</b>
+  <span>대구 달서구 조암로 25 그루타워 501호 · 053-213-3577 · 블로그 blog.naver.com/parkchan3577</span>
+  <span>남교입 제2019-115호 · 교습비(월) / 총 교습시간 — 중등부 21만 원 / 1,042분 · 26만 7,000원 / 1,303분 · 고등부 22만 원 / 912분 · 31만 7,000원 / 1,303분</span>
+</div></footer>
+
+<div class="dock"><a class="btn" href="tel:0532133577">전화 상담</a><a class="btn ghost" href="#classes" style="background:var(--bg)">반 찾기</a></div>
+</body>
+</html>
