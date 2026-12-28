@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박찬 블로그 홈 시안</title>
+<meta name="claude:search" content="네이버 블로그를 홈페이지처럼 보이게 바꾸는 시안 세 가지를 휴대폰 화면 모양으로 보여 주는 페이지. 공지로 고정한 학원 홈 글 한 편에 반 고르기 카드를 놓는 방식, 학년으로 찾는 방식, 목록형 방식을 비교하고 PC 첫 화면 버튼과 카테고리 정리안을 함께 담았다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F0E8,#14171D);--paper:light-dark(#FAF8F3,#1C2029);--card:light-dark(#FFFFFF,#232834);
+--ink:light-dark(#1E2B47,#E9ECF2);--sub:light-dark(#5A6377,#A6AFBF);--line:light-dark(#E2DCCD,#323949);
+--blue:light-dark(#1F6FD1,#7EA9F2);--navy:#1E2B47;--soft:light-dark(#E8EFFB,#22304A);--warn:light-dark(#8A4B00,#FFC37A);--warnbg:light-dark(#FFF2DA,#3A2C14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;font-weight:900;margin:0 0 12px}
+h2{font-size:24px;line-height:1.3;margin:0 0 8px}
+h3{font-size:18px;margin:0}
+p{margin:0}
+.lead{color:var(--sub);max-width:46em;font-size:17px}
+section{margin-top:48px}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.find div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.find b{display:block;font-size:17px;margin-bottom:4px}
+.find span{color:var(--sub);font-size:15px}
+.find .key{background:var(--navy);color:#fff;border-color:var(--navy)}
+.find .key span{color:#C9D4EA}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:22px;align-items:start}
+.opt{display:grid;gap:12px}
+.opt h3 em{font-style:normal;color:var(--blue)}
+.opt>p{color:var(--sub);font-size:15px}
+.ph{width:100%;max-width:360px;margin:0 auto;border:10px solid #1A1D24;border-radius:36px;overflow:hidden;background:#FAF8F3;color:#1E2B47;box-shadow:0 18px 40px rgba(20,25,40,.18)}
+.ph .top{background:linear-gradient(#18233A,#22314F);color:#fff;padding:14px 16px 16px}
+.ph .top small{font-size:11px;opacity:.75}
+.ph .top b{display:block;font-size:19px;font-weight:900;margin-top:2px}
+.ph .nt{background:#fff;text-align:center;padding:10px 12px;border-bottom:1px solid #ECE6D8}
+.ph .nt i{font-style:normal;font-size:10px;font-weight:700;color:#03A94D;letter-spacing:.06em}
+.ph .nt div{font-size:14px;font-weight:700}
+.ph .body{padding:16px 14px 20px;display:grid;gap:12px}
+.hero{background:#fff;border:1px solid #ECE6D8;border-radius:14px;padding:16px;text-align:center}
+.hero b{font-size:22px;font-weight:900;line-height:1.25;display:block}
+.hero b span{color:#1F6FD1}
+.hero p{font-size:12px;color:#5A6377;margin-top:6px}
+.lbl{font-size:12px;font-weight:700;color:#5A6377;margin:4px 2px -4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{border-radius:14px;padding:14px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.big small{font-size:11px;opacity:.85}
+.big b{font-size:18px;font-weight:900;line-height:1.25}
+.big span{font-size:11px;opacity:.9}
+.c1{background:#1F8A62}.c2{background:#2F5FC4}
+.sm{background:#fff;border:1px solid #ECE6D8;border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.sm span{font-size:11px;color:#5A6377;font-weight:500}
+.sm i{font-style:normal;color:#1F6FD1}
+.call{background:#1E2B47;color:#fff;border-radius:14px;padding:14px;text-align:center}
+.call b{font-size:20px;font-weight:900;display:block}
+.call span{font-size:12px;opacity:.85}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#ECE6D8;border-radius:10px;padding:4px}
+.tabs span{text-align:center;font-size:12px;font-weight:700;padding:7px 0;border-radius:7px;color:#5A6377}
+.tabs .on{background:#fff;color:#1E2B47}
+.path{background:#fff;border:1px solid #ECE6D8;border-radius:14px;padding:12px;display:grid;gap:8px}
+.path .row{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center}
+.path .yr{font-size:11px;font-weight:700;color:#fff;background:#1F8A62;border-radius:8px;text-align:center;padding:6px 0;line-height:1.25}
+.path .yr.b{background:#2F5FC4}
+.path .row b{font-size:14px;display:block}
+.path .row span{font-size:11px;color:#5A6377}
+.path .row .yr{font-size:11px;font-weight:700;color:#fff;background:#1F8A62;border-radius:8px;text-align:center;padding:6px 0;line-height:1.25}
+.path .row .yr.b{background:#2F5FC4}
+.arrow{font-size:11px;color:#5A6377;text-align:center}
+.list{background:#fff;border:1px solid #ECE6D8;border-radius:14px;overflow:hidden}
+.list div{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px;border-top:1px solid #F1ECE1}
+.list div:first-child{border-top:0}
+.list u{text-decoration:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
+.list b{font-size:14px;display:block}
+.list span{font-size:11px;color:#5A6377}
+.list em{font-style:normal;color:#9AA2B1;font-size:16px}
+.quote{background:#fff;border-left:0;border:1px solid #ECE6D8;border-radius:14px;padding:14px}
+.quote b{font-size:15px;display:block;line-height:1.5}
+.quote span{font-size:11px;color:#5A6377}
+.pick{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 10px}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.pcb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:700px){.pcb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcb div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
+.pcb small{display:block;font-size:12px;color:var(--blue);font-weight:700}
+.pcb b{font-size:16px}
+.pcb .main{border:2px solid var(--blue)}
+.pcb .dk{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pcb .dk small{color:#9DB8EE}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:500}
+td b{color:var(--blue)}
+.steps{display:grid;gap:10px;margin-top:14px;counter-reset:s;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 52px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:14px}
+.small{font-size:13px;color:var(--sub);margin-top:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="w">
+<header>
+  <h1>블로그를 홈페이지처럼 — 시안 세 가지</h1>
+  <p class="lead">홈페이지를 새로 만들지 않고, 지금 블로그의 크림색·남색·파란 「박찬」 그대로 「글 고르기 쉬운 첫 화면」을 만드는 안입니다. 중심은 <b>중등부</b>와 <b>고1 예비반</b>, 고3 수능 준비반은 작게 남겨 「고3까지 가르치는 학원」이라는 믿음은 유지합니다.</p>
+  <div class="find">
+    <div class="key"><b>먼저 알아야 할 것</b><span>학부모님 대부분이 보는 휴대폰 블로그에는 PC에서 꾸민 버튼·위젯·프롤로그가 안 보입니다. 휴대폰은 표지 · 공지 · 소개 · 인기글 · 글 목록 순서로 고정입니다(12-28 직접 확인).</span></div>
+    <div><b>그래서 해법은 「학원 홈」 글 한 편</b><span>반 고르기 카드를 담은 글을 하나 써서 <strong>공지로 고정</strong>하면, 휴대폰·PC 모두 맨 위에 뜹니다. 카드를 누르면 그 반 안내 글로 갑니다.</span></div>
+    <div><b>PC는 버튼 다섯 개만 바꿈</b><span>지금 PC 디자인은 학부모님 반응이 좋으니 그대로 두고, 버튼 이름과 프롤로그 순서만 새 반 구성에 맞춥니다.</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>휴대폰 첫 화면 — 공지 「학원 홈」 글 세 가지 꼴</h2>
+  <p class="lead">세 안 모두 실제로는 블로그 글 한 편입니다(그림 카드 + 글 링크). 고르시면 그 꼴로 그림과 글을 만들어 복사·붙여넣기 묶음으로 드립니다.</p>
+  <div class="phones">
+
+    <div class="opt">
+      <h3>A안 · <em>안내판</em> <span class="pick">추천</span></h3>
+      <p>큰 카드 두 장(중등부 · 고1 예비)이 먼저 눈에 들어오고, 나머지는 한 줄 버튼. 지금 PC 디자인과 가장 비슷해 바꿔도 낯설지 않습니다.</p>
+      <div class="ph">
+        <div class="top"><small>대구 월성동 · 원장 직강</small><b>박찬 통합과학 학원</b></div>
+        <div class="nt"><i>NOTICE</i><div>학원 홈 · 반 고르기</div></div>
+        <div class="body">
+          <div class="hero"><b><span>박찬</span> 통합과학 학원</b><p>원장이 모든 반을 직접 가르칩니다 · 소수 정예</p></div>
+          <p class="lbl">이번 겨울방학 모집</p>
+          <div class="g2">
+            <div class="big c1"><small>중등부</small><b>중등부<br>겨울 특강반</b><span>목 · 토 · 겨울방학 개강 ›</span></div>
+            <div class="big c2"><small>고등부</small><b>고1<br>예비반</b><span>현 중3 · 일요반 새 반 ›</span></div>
+          </div>
+          <div class="sm">고1 내신반 <span>고1 학교 시험 대비 <i>›</i></span></div>
+          <div class="sm">고3 수능 준비반 <span>현 고2 · 토 · 일 <i>›</i></span></div>
+          <div class="sm">강의 시간표 <span>모든 반 한눈에 <i>›</i></span></div>
+          <div class="sm">원장 인사말 <span>저희 학원을 소개합니다 <i>›</i></span></div>
+          <div class="call"><b>053-213-3577</b><span>매일 오후 2시 ~ 10시 · 월성 CGV 옆 그루타워 501호</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opt">
+      <h3>B안 · <em>학년으로 찾기</em></h3>
+      <p>학부모님은 「반 이름」보다 「우리 아이 학년」으로 찾습니다. 지금 학년을 고르면 겨울방학 → 새 학기로 이어지는 길이 보입니다.</p>
+      <div class="ph">
+        <div class="top"><small>대구 월성동 · 원장 직강</small><b>박찬 통합과학 학원</b></div>
+        <div class="nt"><i>NOTICE</i><div>우리 아이 학년으로 반 찾기</div></div>
+        <div class="body">
+          <div class="hero"><b>지금 몇 학년인가요?</b><p>학년을 누르면 맞는 반 안내 글로 갑니다</p></div>
+          <div class="tabs"><span>중1</span><span class="on">중2</span><span>중3</span><span>고2</span></div>
+          <div class="path">
+            <div class="row"><span class="yr">겨울<br>방학</span><div><b>중등부 겨울 특강반</b><span>목 오후 2~5시 · 토 오후 1~4시</span></div></div>
+            <div class="arrow">↓ 새 학기에는</div>
+            <div class="row"><span class="yr">3월~</span><div><b>중등부 내신반</b><span>학교 시험 · 수행평가 대비</span></div></div>
+          </div>
+          <div class="path">
+            <div class="row"><span class="yr b">현 중3</span><div><b>고1 예비반 → 고1 내신반</b><span>일요반 새 반 · 기존 반 화 · 수 · 금</span></div></div>
+            <div class="row"><span class="yr b">현 고2</span><div><b>고3 수능 준비반</b><span>토 · 일 오후 4~7시</span></div></div>
+          </div>
+          <div class="sm">강의 시간표 전체 보기 <span><i>›</i></span></div>
+          <div class="call"><b>053-213-3577</b><span>학년만 말씀해 주시면 맞는 반을 안내해 드립니다</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opt">
+      <h3>C안 · <em>목록형</em></h3>
+      <p>원장님 한 마디로 시작하고, 반을 은행 앱처럼 한 줄씩 정리. 가장 차분하고, 반이 늘어도 줄만 더하면 됩니다.</p>
+      <div class="ph">
+        <div class="top"><small>대구 월성동 · 원장 직강</small><b>박찬 통합과학 학원</b></div>
+        <div class="nt"><i>NOTICE</i><div>학원 안내 · 반 목록</div></div>
+        <div class="body">
+          <div class="quote"><b>“원장인 제가 맡을 수 있는 반만 열어, 한 학생 한 학생을 끝까지 챙깁니다.”</b><span>원장 인사말 읽기 ›</span></div>
+          <p class="lbl">중등부</p>
+          <div class="list">
+            <div><u style="background:#1F8A62">중</u><span><b>중등부 겨울 특강반</b><span>목 · 토 · 겨울방학 개강</span></span><em>›</em></div>
+            <div><u style="background:#1F8A62">중</u><span><b>중등부 내신반</b><span>새 학기 · 학교 시험 대비</span></span><em>›</em></div>
+          </div>
+          <p class="lbl">고등부</p>
+          <div class="list">
+            <div><u style="background:#2F5FC4">고1</u><span><b>고1 예비반 (현 중3)</b><span>일요반 새 반 · 기존 반</span></span><em>›</em></div>
+            <div><u style="background:#2F5FC4">고1</u><span><b>고1 내신반</b><span>학교 시험 대비</span></span><em>›</em></div>
+            <div><u style="background:#6A7894">고3</u><span><b>고3 수능 준비반 (현 고2)</b><span>토 · 일 오후 4~7시</span></span><em>›</em></div>
+          </div>
+          <div class="sm">강의 시간표 <span><i>›</i></span></div>
+          <div class="call"><b>053-213-3577</b><span>매일 오후 2시 ~ 10시</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="small">화면 속 반 이름·시간은 지금 블로그 글 기준이고, 「중등부 내신반」 「고1 내신반」 글은 아직 없어 새로 씁니다. 실제 글에서는 카드 하나하나가 그림 한 장이고, 그림마다 그 반 글 주소를 연결합니다.</p>
+</section>
+
+<section>
+  <h2>PC 첫 화면 — 버튼 다섯 개만 바꾸기</h2>
+  <div class="pc">
+    <p class="lead" style="font-size:15px">지금: 학원 소개 · 반별 안내 · 강의 시간표 · 통합과학 이야기 · 상담·오시는 길 → 바꾼 뒤(파란 테두리가 이번 중심):</p>
+    <div class="pcb">
+      <div><small>01</small><b>학원 소개</b></div>
+      <div class="main"><small>02</small><b>중등부</b></div>
+      <div class="main"><small>03</small><b>고1 예비 · 내신</b></div>
+      <div><small>04</small><b>고3 수능 준비</b></div>
+      <div class="dk"><small>05</small><b>상담 · 오시는 길</b></div>
+    </div>
+    <p class="small">아래 프롤로그 카드 다섯 장 순서도 중등부 특강반 → 고1 예비반 → 고1 내신반 → 강의 시간표 → 원장 인사말 로 바꿉니다. 프롤로그는 올린 날짜 순이라, 중등부·고1 글을 새로 올리거나 고쳐 올리면 저절로 앞에 옵니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2>카테고리 정리안</h2>
+  <table class="stack">
+    <thead><tr><th>묶음</th><th>지금</th><th>바꾼 뒤</th></tr></thead>
+    <tbody>
+      <tr><td>학원 안내</td><td>학원 소개 · 학원 공지사항</td><td>학원 소개(원장 인사말) · <b>강의 시간표</b> · 공지사항</td></tr>
+      <tr><td>중등부</td><td>중등부반</td><td><b>중등부 특강반</b> · <b>중등부 내신반</b>(새로)</td></tr>
+      <tr><td>고등부</td><td>고1 예비반 · 고1 내신반(글 없음) · 고3 수능준비반</td><td><b>고1 예비반</b> · <b>고1 내신반</b>(새 글) · 고3 수능 준비반</td></tr>
+      <tr><td>읽을거리</td><td>통합과학 이야기</td><td>그대로(고등부 학부모용)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>고르시면 이렇게 진행합니다</h2>
+  <ol class="steps">
+    <li>원장님이 A · B · C 중 하나를 고르십니다.</li>
+    <li>그 꼴로 카드 그림(2160 px)과 「학원 홈」 글을 만들어 복사·붙여넣기 묶음으로 드립니다.</li>
+    <li>글을 올리고 <b>공지로 등록</b> → 휴대폰·PC 맨 위에 「학원 홈」이 뜹니다.</li>
+    <li>PC 버튼 다섯 개 그림과 연결 주소를 바꿉니다.</li>
+    <li>새 글 「중등부 내신반」 「고1 내신반」을 원장님 원글로 받아 씁니다.</li>
+  </ol>
+  <div class="note"><b>원장님 확인 두 가지</b><br>① 「<b>중3 예비반</b>」이라는 이름은 「다음 학년을 미리 배운다」로 읽혀 선행학습 유발 광고로 보일 수 있습니다. 화면에서는 「<b>중등부 겨울 특강반</b>」 → 새 학기 「중등부 내신반」으로 적었습니다. 이름을 그대로 쓰실지 정해 주세요.<br>② 그림 카드에 글 주소를 거는 것은 네이버 글쓰기의 「사진에 링크」 기능을 쓸 생각입니다 — 실제 화면에서 아직 확인하지 못했습니다(미검증). 안 되면 카드 바로 아래에 「자세히 보기 ›」 글 링크를 붙입니다.</div>
+</section>
+</div>
+</body>
+</html>
