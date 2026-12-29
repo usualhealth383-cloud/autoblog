@@ -70,7 +70,7 @@ def vopen(vid, parent=None):
 def v_home():
     btn = ''.join(f'<button type="button" data-g="{g}" aria-pressed="false">{lab}</button>' for g, lab, _ in GRADES)
     pins = [n for n in notices if n.get('pin')] or notices[:1]
-    nl = ''.join(f'<a class="nrow" href="#notice-{n["id"]}"><span><b>{e(n["title"])}</b><small>{dot(n["date"])}</small></span>{ic("go")}</a>' for n in (pins + [n for n in notices if n not in pins])[:2])
+    nl = ''.join(f'<a class="nrow" href="#notice-{n["id"]}"><span><span class="chip{" hot" if n.get("pin") else ""}">{"중요" if n.get("pin") else e(n.get("tag", "공지"))}</span><b>{e(n["title"])}</b><small>{dot(n["date"])}</small></span>{ic("go")}</a>' for n in (pins + [n for n in notices if n not in pins])[:3])
     return f'''<section class="view on" id="v-home" data-nav="home">
 <p class="eyebrow">대구 월성동 · 원장 직강</p>
 <h1 class="q">학생이 지금<br>몇 학년인가요?</h1>
@@ -92,30 +92,78 @@ def v_timetable():
         rows += f'<div class="day{" off" if not items else ""}"><p class="dn">{d}</p><ul class="tl">{cell}</ul></div>'
     return vopen('timetable') + f'<div class="week">{rows}</div><p class="note">고1 예비반 기존 반(화요반 · 수요반 · 금요반)은 오후 5시 30분에 시작합니다. 새 학기 내신반 시간은 시작 전에 공지사항으로 알려 드립니다.</p>{CALL}</section>'
 
+def nbody(n):
+    """공지 한 건의 속 — 한 줄 설명, 「항목 · 내용」 줄, 덧붙임, 이어 볼 곳. (옛 꼴 body 줄 목록도 받는다)"""
+    out = f'<p class="nl">{md(n["lead"])}</p>' if n.get('lead') else ''
+    if n.get('rows'):
+        out += '<dl class="nr">' + ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}{f"<small>{e(c)}</small>" if c else ""}</dd></div>' for a, b, c in n['rows']) + '</dl>'
+    out += ''.join(f'<p class="nl">{md(x)}</p>' for x in n.get('body', []))
+    if n.get('foot'): out += f'<p class="nf">{md(n["foot"])}</p>'
+    if n.get('link'): out += f'<a class="more" href="{n["link"][0]}">{e(n["link"][1])}{ic("go")}</a>'
+    return out
+
 def v_notice():
-    rows = ''
-    for n in notices:
-        body = ''.join(f'<p>{md(x)}</p>' for x in n['body'])
-        link = f'<a class="more" href="{n["link"][0]}">{e(n["link"][1])}{ic("go")}</a>' if n.get('link') else ''
-        rows += f'<details class="ntc" id="notice-{n["id"]}"><summary><span><b>{e(n["title"])}</b><small>{dot(n["date"])}{" · 중요" if n.get("pin") else ""}</small></span><i aria-hidden="true"></i></summary><div class="nb">{body}{link}</div></details>'
-    return vopen('notice') + f'<div class="ntcs">{rows}</div></section>'
+    pins = [n for n in notices if n.get('pin')]
+    top = ''.join(f'<article class="feat" id="notice-{n["id"]}"><p class="chips"><span class="chip hot">중요</span><span class="chip">{e(n.get("tag", "공지"))}</span><time>{dot(n["date"])}</time></p><h2>{e(n["title"])}</h2>{nbody(n)}</article>' for n in pins)
+    rows = ''.join(f'<details class="ntc" id="notice-{n["id"]}"><summary><span><span class="chip">{e(n.get("tag", "공지"))}</span><b>{e(n["title"])}</b><small>{dot(n["date"])}</small></span><i aria-hidden="true"></i></summary><div class="nb">{nbody(n)}</div></details>' for n in notices if not n.get('pin'))
+    return vopen('notice') + top + f'<div class="ntcs">{rows}</div>{CALL}</section>'
 
 def v_stories():
     cards = ''.join(f'<a class="story" href="#post-{p["id"]}"><span><b>{e(p["title"])}</b><em>{e(p["lead"])}</em><small>{dot(p["date"])}</small></span>{ic("go")}</a>' for p in posts if p['kind'] == 'story')
     return vopen('stories') + f'<div class="stories">{cards}</div></section>'
 
-def body(p):
-    out = []
-    for b in p['body']:
-        if b['t'] == 'p': out.append(f'<p>{b["h"]}</p>')
-        elif b['t'] == 'h': out.append(f'<h2>{e(b["h"])}</h2>')
-        elif b['t'] == 'img': out.append(f'<img src="{b["src"]}" alt="{e(b["alt"])}" loading="lazy" width="1200" height="{1026 if "h1p" in b["src"] else 1200}">')
-        elif b['t'] == 'table': out.append('<table>' + ''.join('<tr>' + ''.join(f'<{"th" if i == 0 else "td"}>{c}</{"th" if i == 0 else "td"}>' for i, c in enumerate(r)) + '</tr>' for r in b['rows']) + '</table>')
+NUM = '①②③④⑤⑥⑦⑧⑨⑩'
+def plain(h): return html.unescape(re.sub(r'<[^>]+>', '', h)).strip()
+def flow(lines):
+    """문장마다 줄을 바꾼 글을 문단으로 잇는다. 짧은 인사·물음 줄(16자 아래)과 따옴표 줄은 줄바꿈을 남긴다."""
+    out = lines[0]
+    for prev, nx in zip(lines, lines[1:]):
+        keep = len(plain(prev)) < 16 or len(plain(nx)) < 16 or plain(nx)[:1] in '"“' or plain(prev)[:1] in '"“'
+        out += ('<br>' if keep else ' ') + nx
+    return out
+
+def body(p, toc=False):
+    """글 본문. 첫 문단은 크게, ①②③ 줄은 번호 목록, 「· 낱말 — 설명」 줄은 정리 목록, 맨 끝 인사는 서명으로. 글자는 고치지 않는다."""
+    out, ol, hn = [], [], 0
+    def close():
+        if ol: out.append('<ol class="pts">' + ''.join(ol) + '</ol>'); ol.clear()
+    blocks = p['body']
+    for k, b in enumerate(blocks):
+        if b['t'] == 'p':
+            lines = b['h'].split('<br>'); first = plain(lines[0])
+            if first[:1] in NUM:
+                if all(plain(x)[:1] in NUM for x in lines): items = [(x, '') for x in lines]
+                else: items = [(lines[0], ' '.join(lines[1:]))]
+                for t, d in items:
+                    t = re.sub(r'^\s*[' + NUM + r']\s*', '', t)
+                    ol.append(f'<li><b>{t}</b>{f"<span>{d}</span>" if d else ""}</li>')
+                continue
+            close()
+            if all(plain(x).startswith('·') for x in lines):
+                li = ''
+                for x in lines:
+                    x = re.sub(r'^\s*·\s*', '', x); a, sep, c = x.partition(' — ')
+                    li += f'<li><b>{a}</b><span>{c}</span></li>' if sep else f'<li><span>{x}</span></li>'
+                out.append(f'<ul class="facts">{li}</ul>'); continue
+            last = k == len(blocks) - 1
+            if last and first.startswith('감사합니다'):
+                out.append('<p class="sign">' + '<br>'.join([lines[0]] + [f'<b>{x}</b>' for x in lines[1:]]) + '</p>'); continue
+            out.append(f'<p{" class=lead" if k == 0 else ""}>{flow(lines)}</p>')
+        else:
+            close()
+            if b['t'] == 'h': hn += 1; out.append(f'<h2 id="s-{p["id"]}-{hn}">{e(b["h"])}</h2>')
+            elif b['t'] == 'img': out.append(f'<img src="{b["src"]}" alt="{e(b["alt"])}" loading="lazy" width="1200" height="{1026 if "h1p" in b["src"] else 1200}">')
+            elif b['t'] == 'table': out.append('<table>' + ''.join('<tr>' + ''.join(f'<{"th" if i == 0 else "td"}>{c}</{"th" if i == 0 else "td"}>' for i, c in enumerate(r)) + '</tr>' for r in b['rows']) + '</table>')
+    close()
+    if toc:  # 첫 문단 바로 아래에 「이 글의 요점」 — 소제목을 번호 줄로, 누르면 그 자리로
+        hs = [b['h'] for b in blocks if b['t'] == 'h']
+        box = '<div class="toc"><p>이 글의 요점</p>' + ''.join(f'<button type="button" data-go="s-{p["id"]}-{n + 1}"><i>{n + 1}</i><span>{e(h)}</span>{ic("go")}</button>' for n, h in enumerate(hs)) + '</div>'
+        out.insert(1, box)
     return ''.join(out)
 
 def v_about():
     p = P['about']
-    return vopen('about') + f'<article class="post">{body(p)}</article>{CALL}</section>'
+    return vopen('about') + f'<article class="post">{body(p, toc=True)}</article>{CALL}</section>'
 
 def v_post(p):
     back = ('classes', '반 안내') if p['kind'] == 'class' else ('stories', '통합과학 이야기')

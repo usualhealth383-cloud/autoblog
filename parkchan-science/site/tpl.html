@@ -15,7 +15,7 @@ html{-webkit-text-size-adjust:100%}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-ul{list-style:none}
+ul,ol{list-style:none}
 .ic{width:18px;height:18px;flex:none}
 :focus-visible{outline:3px solid #8FB0FF;outline-offset:2px;border-radius:6px}
 
@@ -71,6 +71,7 @@ ul{list-style:none}
 .bh h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .bh a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--sub)}
 .nrow,.story{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.nrow>span{display:block}
 .nrow b,.story b{display:block;font-size:17px;font-weight:700;line-height:1.45}
 .nrow small,.story small,.ntc small{display:block;margin-top:2px;font-size:14px;color:var(--sub)}
 .nrow .ic,.story .ic{color:#9AA5B8}
@@ -98,17 +99,34 @@ ul{list-style:none}
 .day .none{font-size:16px}
 .note{margin-top:16px;font-size:15px;color:var(--sub)}
 
-/* 공지사항 */
-.ntcs{margin-top:24px;border-top:2px solid var(--ink)}
+/* 공지사항 — 중요 공지는 위에 크게, 나머지는 갈래 꼬리표 + 제목, 속은 「항목 · 내용」 줄 */
+.chip{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--blue);font-size:13px;font-weight:700;line-height:1.5}
+.chip.hot{background:var(--blue);color:#fff}
+.feat{margin-top:24px;padding:26px 22px;border-radius:20px;background:var(--tint)}
+.feat .chips{display:flex;align-items:center;gap:6px}
+.feat .chip{margin:0;background:#fff}
+.feat .chip.hot{background:var(--blue)}
+.feat time{margin-left:auto;font-size:14px;color:var(--sub)}
+.feat h2{margin-top:12px;font-size:24px;line-height:1.35;font-weight:800;letter-spacing:-.03em}
+.nl{margin-top:8px;font-size:17px;color:#2B3A52}
+.nr{margin-top:16px;border-top:1px solid #D5DCE8}
+.nr div{padding:14px 0;border-bottom:1px solid #D5DCE8}
+.nr dt{font-size:14px;font-weight:700;color:var(--blue)}
+.nr dd{margin-top:2px;font-size:18px;font-weight:700;line-height:1.5}
+.nr dd small{display:block;font-size:16px;font-weight:500;color:#2B3A52}
+.nf{margin-top:14px;font-size:15px;color:var(--sub)}
+.ntcs{margin-top:28px;border-top:2px solid var(--ink)}
 .ntc{border-bottom:1px solid var(--line)}
 .ntc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;cursor:pointer;list-style:none}
 .ntc summary::-webkit-details-marker{display:none}
+.ntc summary>span{display:block}
 .ntc summary b{display:block;font-size:18px;font-weight:700;line-height:1.45}
 .ntc summary i{flex:none;width:10px;height:10px;margin-right:6px;border-right:2px solid #9AA5B8;border-bottom:2px solid #9AA5B8;transform:rotate(45deg);transition:transform .15s}
 .ntc[open] summary i{transform:rotate(-135deg)}
-.nb{padding:0 0 20px}
-.nb p{font-size:17px;color:#2B3A52}
-.nb p+p{margin-top:6px}
+.nb{padding:0 0 22px}
+.nb .nr{margin-top:0;border-color:var(--line)}
+.nb .nr div{border-color:var(--line)}
+.nb .nl{margin:0 0 12px}
 
 /* 이야기 · 글 */
 .stories{margin-top:24px;border-top:2px solid var(--ink)}
@@ -120,9 +138,31 @@ ul{list-style:none}
 .pd{margin-top:8px;font-size:14px;color:var(--sub)}
 .post{margin-top:24px}
 .vh+.post{margin-top:20px}
-.post p{font-size:17px;line-height:1.8;color:#22314A}
+.post{max-width:640px}
+.post p{font-size:17px;line-height:1.85;color:#22314A}
+.post p.lead{font-size:20px;line-height:1.65;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.post p b{color:var(--ink);background:linear-gradient(transparent 62%,#DCE6FB 62%)}
+.post p.sign{margin-top:36px;text-align:right;color:var(--sub)}
+.post p.sign b{display:inline-block;margin-top:2px;font-size:18px;color:var(--ink);background:none}
+.toc{margin:24px 0 0;padding:20px 20px 8px;border-radius:18px;background:var(--tint)}
+.toc p{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.toc button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border-top:1px solid #D5DCE8;text-align:left;font-size:17px;font-weight:700;line-height:1.4}
+.toc p+button{border-top:0}
+.toc i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:14px;font-weight:800}
+.toc span{flex:1}
+.toc .ic{width:16px;height:16px;color:#9AA5B8;transform:rotate(90deg)}
+.pts{margin:4px 0 0;counter-reset:n}
+.pts li{position:relative;padding:14px 0 14px 42px;border-bottom:1px solid var(--line);counter-increment:n}
+.pts li::before{content:counter(n);position:absolute;left:0;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--blue);font-size:15px;font-weight:800}
+.pts b{display:block;font-size:17px;font-weight:700;line-height:1.6}
+.pts span{display:block;margin-top:2px;font-size:16px;line-height:1.7;color:var(--sub)}
+.facts{margin:16px 0}
+.facts li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7}
+.facts li:first-child{border-top:1px solid var(--line)}
+.facts b{flex:none;width:4.6em;font-weight:700;color:var(--blue)}
 .post p+p{margin-top:16px}
-.post h2{margin:40px 0 14px;padding-top:28px;border-top:1px solid var(--line);font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.post h2{margin:48px 0 14px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.post h2::before{content:"";display:block;width:28px;height:3px;margin-bottom:14px;border-radius:2px;background:var(--blue)}
 .post img{display:block;width:100%;height:auto;margin:20px 0;border-radius:14px;background:var(--tint)}
 .post table{width:100%;margin:16px 0;border-collapse:collapse;border-top:2px solid var(--ink)}
 .post th,.post td{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;text-align:left;vertical-align:top}
@@ -141,7 +181,7 @@ ul{list-style:none}
 .ghost{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;border:1px solid #CBD3DE;font-size:17px;font-weight:700}
 
 footer{max-width:720px;margin:0 auto;padding:24px 20px 48px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;color:#6B778C}
-footer a{text-decoration:underline;text-underline-offset:3px}
+footer a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:3px}
 
 @media (min-width:960px){
   body{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
@@ -165,12 +205,16 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .grades{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
   .grades button{height:76px;font-size:22px}
   .answer{padding:34px}.answer h2{font-size:31px}
+  .feat{padding:34px}.feat h2{font-size:28px}
+  .nr div{display:grid;grid-template-columns:180px 1fr;align-items:baseline}
+  .nr dt{font-size:15px}.nr dd{margin-top:0}
   .main .call{max-width:360px}
   .btns{grid-template-columns:repeat(2,minmax(0,300px))}
   .btns .call{max-width:none;margin-top:0}
   .row{display:grid;grid-template-columns:150px 1fr;column-gap:24px}
   .day{grid-template-columns:72px 1fr}
   .pt{font-size:34px}
+  .post p.lead{font-size:22px}.post h2{font-size:24px}
   .post img{max-width:560px}
 }
 </style>
@@ -183,10 +227,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </div>
 <main class="main" id="main">{{VIEWS}}</main>
 <footer>
-  <p>박찬 통합과학 학원 · 대구 달서구 조암로 25 그루타워 501호 · <a href="https://blog.naver.com/parkchan3577" target="_blank" rel="noopener">네이버 블로그</a></p>
-  <p>남교입 제2019-115호 · 교습비(월) / 총 교습시간</p>
-  <p>중등부 21만 원 / 1,042분 · 26만 7,000원 / 1,303분</p>
-  <p>고등부 22만 원 / 912분 · 31만 7,000원 / 1,303분</p>
+  <p>박찬 통합과학 학원 · 대구 달서구 조암로 25 그루타워 501호</p>
+  <p><a href="#notice-fee">교습비 안내</a> · <a href="https://blog.naver.com/parkchan3577" target="_blank" rel="noopener">네이버 블로그</a></p>
 </footer>
 <script>
 var D={{DATA}};
@@ -206,6 +248,9 @@ function show(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',show);if(location.hash)show();
+
+// 글 안 「이 글의 요점」 — 누르면 그 소제목으로
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var t=document.getElementById(b.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 
 // 홈 — 학년을 누르면 맞는 반, 다시 누르면 닫힘
 var ans=document.getElementById('answer'),hint=document.getElementById('hint');

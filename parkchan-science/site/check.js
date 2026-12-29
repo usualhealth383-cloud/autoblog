@@ -11,7 +11,8 @@ const VIEWS = ['home', 'classes', 'timetable', 'notice', 'stories', 'about', 'ma
     await p.goto('file://' + path.join(__dirname, 'dist', 'index.html'), { waitUntil: 'networkidle' });
     for (const v of VIEWS) {
       await p.evaluate(h => { location.hash = h; }, v); await p.waitForTimeout(350);
-      if (v === 'notice') await p.click('#notice-n3 summary');
+      if (v === 'notice') await p.click('.ntc summary');
+      if (v === 'about' && !(await p.locator('#v-about .toc button').count())) bad(w + ' toc');
       await p.evaluate(async () => { for (const i of document.querySelectorAll('.view.on img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } });
       const r = await p.evaluate(() => {
         const W = document.documentElement.clientWidth, over = [], clip = [], small = [], img = [];
@@ -39,7 +40,7 @@ const VIEWS = ['home', 'classes', 'timetable', 'notice', 'stories', 'about', 'ma
     if (await p.evaluate(() => location.hash + '|' + document.querySelector('.view.on').id) !== '#post-h1p|v-post-h1p') bad(w + ' inner link');
     // 홈 공지 줄 → 공지사항 탭에서 그 줄이 펼쳐짐 · 없는 주소는 홈
     await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(200); await p.click('.nrow'); await p.waitForTimeout(300);
-    if (!(await p.evaluate(() => document.querySelector('.view.on').id === 'v-notice' && !!document.querySelector('.ntc[open]')))) bad(w + ' notice open');
+    if (!(await p.evaluate(() => document.querySelector('.view.on').id === 'v-notice' && !!document.querySelector('.feat, .ntc[open]')))) bad(w + ' notice open');
     await p.evaluate(() => { location.hash = 'nope'; }); await p.waitForTimeout(200);
     if (await p.evaluate(() => document.querySelector('.view.on').id) !== 'v-home') bad(w + ' fallback');
     // 블로그로 나가는 안내 글 링크가 남아 있으면 안 된다(맨 아래 「네이버 블로그에서도 보기」·바닥글 제외)
