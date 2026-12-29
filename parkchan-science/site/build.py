@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""박찬 통합과학 학원 홈페이지 짓기. 사용: python3 build.py → dist/index.html (+ dist/img)
+- 반·시간: 아래 CLASSES(올라간 블로그 글·원장님 확인 값만).   - 공지사항: content/notices.json (맨 위가 최신, pin 은 홈에도 보임)
+- 글: content/posts.json (import_blog.py 가 블로그에서 옮김).   - 틀: tpl.html
+화면은 모두 미리 그려 넣고(자바스크립트가 꺼져도 글이 보인다) 스크립트는 탭 바꾸기와 학년 고르기만 한다."""
+import html, json, pathlib, re, shutil
+HERE = pathlib.Path(__file__).resolve().parent
+e = html.escape
+TEL, TELH = '053-213-3577', 'tel:0532133577'
+NMAP = 'https://map.naver.com/p/entry/place/1297678376'
+
+CLASSES = {
+ 'mid': dict(name='중등부 겨울 특강반', who='중1 · 중2', what='기본 개념과 원리를 탄탄히 다지는 반입니다.',
+             times=[('목요반', '오후 2시 ~ 5시', ''), ('토요반', '오후 1시 ~ 4시', '')],
+             next='겨울방학에 개강합니다. 새 학기에는 중등부 내신반으로 이어집니다.'),
+ 'h1p': dict(name='고1 예비반', who='중3', what='통합과학을 처음부터 차근차근 공부하는 반입니다.',
+             times=[('일요반', '오후 1시 ~ 4시', '처음부터'), ('수요반', '오후 2시 ~ 5시', '겨울방학 · 처음부터'), ('기존 반', '오후 5시 30분', '화요반 · 수요반 · 금요반')],
+             next='새 학기에는 고1 통합과학 학교별 내신반이 열립니다.'),
+ 'h3': dict(name='고3 수능 준비반', who='고2', what='2028학년도 첫 통합과학 수능을 준비하는 반입니다.',
+            times=[('토요반', '오후 4시 ~ 7시', ''), ('일요반', '오후 4시 ~ 7시', '')], next=''),
+}
+GRADES = [('m1', '중1', 'mid'), ('m2', '중2', 'mid'), ('m3', '중3', 'h1p'), ('h2', '고2', 'h3')]
+# 한 주 시간표: 요일 → (시간, 반, 덧말)
+WEEK = [('월', []), ('화', [('오후 5시 30분', '고1 예비반', '기존 반')]),
+        ('수', [('오후 2시 ~ 5시', '고1 예비반', '겨울방학 수요반'), ('오후 5시 30분', '고1 예비반', '기존 반')]),
+        ('목', [('오후 2시 ~ 5시', '중등부 겨울 특강반', '')]), ('금', [('오후 5시 30분', '고1 예비반', '기존 반')]),
+        ('토', [('오후 1시 ~ 4시', '중등부 겨울 특강반', ''), ('오후 4시 ~ 7시', '고3 수능 준비반', '')]),
+        ('일', [('오후 1시 ~ 4시', '고1 예비반', '일요반'), ('오후 4시 ~ 7시', '고3 수능 준비반', '')])]
+# 메뉴: (묶음, [(id, 아이콘, 이름, 제목 아래 한 줄)])
+MENU = [('', [('home', 'home', '홈', '')]),
+        ('수업', [('classes', 'list', '반 안내', '학년별 반과 수업 시간입니다. 반 이름을 누르면 안내 글이 열립니다.'),
+                  ('timetable', 'cal', '강의 시간표', '요일별 수업 시간입니다.')]),
+        ('소식', [('notice', 'bell', '공지사항', '개강 · 모집 · 휴강 소식을 알려 드립니다.'),
+                  ('stories', 'book', '통합과학 이야기', '학부모님들이 자주 물으시는 것을 글로 풀었습니다.')]),
+        ('학원', [('about', 'user', '원장 인사말', ''), ('map', 'pin', '오시는 길 · 상담', '')])]
+ICON = {'home': '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+        'list': '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+        'cal': '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+        'bell': '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+        'book': '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+        'user': '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 3.6-6 7-6s6 2 7 6"/>',
+        'pin': '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+        'tel': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+        'back': '<path d="M15 5l-7 7 7 7"/>', 'go': '<path d="M9 5l7 7-7 7"/>'}
+def ic(n, cls=''): return f'<svg class="ic {cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>'
+
+posts = json.loads((HERE / 'content' / 'posts.json').read_text(encoding='utf-8'))
+notices = json.loads((HERE / 'content' / 'notices.json').read_text(encoding='utf-8'))
+P = {p['id']: p for p in posts}
+def dot(d): y, m, dd = d.split('-'); return f'{y}. {int(m)}. {int(dd)}.'
+def md(s): return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e(s, quote=False))
+CALL = f'<a class="call" href="{TELH}">{ic("tel")}전화로 상담하기 <span>{TEL}</span></a>'
+
+def times(c): return ''.join(f'<li><b>{e(a)}</b><span>{e(b)}{f"<small>{e(n)}</small>" if n else ""}</span></li>' for a, b, n in c['times'])
+
+def nav():
+    out = []
+    for g, items in MENU:
+        if g: out.append(f'<div class="ng">{g}</div>')
+        for vid, icon, label, _ in items:
+            out.append(f'<a class="nv{" on" if vid == "home" else ""}" data-v="{vid}" href="#{vid}">{ic(icon)}{label}</a>')
+    return ''.join(out)
+
+def vopen(vid, parent=None):
+    for _, items in MENU:
+        for v, _i, label, sub in items:
+            if v == vid: return f'<section class="view" id="v-{vid}" data-nav="{vid}"><h1 class="vh">{label}</h1>' + (f'<p class="vs">{sub}</p>' if sub else '')
+    return f'<section class="view" id="v-{vid}" data-nav="{parent}">'
+
+def v_home():
+    btn = ''.join(f'<button type="button" data-g="{g}" aria-pressed="false">{lab}</button>' for g, lab, _ in GRADES)
+    pins = [n for n in notices if n.get('pin')] or notices[:1]
+    nl = ''.join(f'<a class="nrow" href="#notice-{n["id"]}"><span><b>{e(n["title"])}</b><small>{dot(n["date"])}</small></span>{ic("go")}</a>' for n in (pins + [n for n in notices if n not in pins])[:2])
+    return f'''<section class="view on" id="v-home" data-nav="home">
+<p class="eyebrow">대구 월성동 · 원장 직강</p>
+<h1 class="q">학생이 지금<br>몇 학년인가요?</h1>
+<div class="grades" id="grades" role="group" aria-label="학년 고르기">{btn}</div>
+<p class="hint" id="hint">학년을 누르면 맞는 반과 수업 시간이 나옵니다. 한 번 더 누르면 닫힙니다.</p>
+<div class="answer" id="answer" hidden aria-live="polite"></div>
+<a class="jump" href="#classes">모든 반 한눈에 보기{ic("go")}</a>
+<div class="blk"><div class="bh"><h2>공지사항</h2><a href="#notice">모두 보기</a></div>{nl}</div>
+</section>'''
+
+def v_classes():
+    rows = ''.join(f'''<div class="row"><p class="g">{e(c["who"])}</p><div><h2><a href="#post-{k}">{e(c["name"])}</a></h2><p class="what">{e(c["what"])}</p><ul class="tl">{times(c)}</ul>{f'<p class="next">{e(c["next"])}</p>' if c["next"] else ""}<a class="more" href="#post-{k}">안내 글 읽기{ic("go")}</a></div></div>''' for k, c in CLASSES.items())
+    return vopen('classes') + f'<div class="list">{rows}</div>{CALL}</section>'
+
+def v_timetable():
+    rows = ''
+    for d, items in WEEK:
+        cell = ''.join(f'<li><b>{e(t)}</b><span>{e(n)}{f"<small>{e(x)}</small>" if x else ""}</span></li>' for t, n, x in items) or '<li class="none">수업 없음</li>'
+        rows += f'<div class="day{" off" if not items else ""}"><p class="dn">{d}</p><ul class="tl">{cell}</ul></div>'
+    return vopen('timetable') + f'<div class="week">{rows}</div><p class="note">고1 예비반 기존 반(화요반 · 수요반 · 금요반)은 오후 5시 30분에 시작합니다. 새 학기 내신반 시간은 시작 전에 공지사항으로 알려 드립니다.</p>{CALL}</section>'
+
+def v_notice():
+    rows = ''
+    for n in notices:
+        body = ''.join(f'<p>{md(x)}</p>' for x in n['body'])
+        link = f'<a class="more" href="{n["link"][0]}">{e(n["link"][1])}{ic("go")}</a>' if n.get('link') else ''
+        rows += f'<details class="ntc" id="notice-{n["id"]}"><summary><span><b>{e(n["title"])}</b><small>{dot(n["date"])}{" · 중요" if n.get("pin") else ""}</small></span><i aria-hidden="true"></i></summary><div class="nb">{body}{link}</div></details>'
+    return vopen('notice') + f'<div class="ntcs">{rows}</div></section>'
+
+def v_stories():
+    cards = ''.join(f'<a class="story" href="#post-{p["id"]}"><span><b>{e(p["title"])}</b><em>{e(p["lead"])}</em><small>{dot(p["date"])}</small></span>{ic("go")}</a>' for p in posts if p['kind'] == 'story')
+    return vopen('stories') + f'<div class="stories">{cards}</div></section>'
+
+def body(p):
+    out = []
+    for b in p['body']:
+        if b['t'] == 'p': out.append(f'<p>{b["h"]}</p>')
+        elif b['t'] == 'h': out.append(f'<h2>{e(b["h"])}</h2>')
+        elif b['t'] == 'img': out.append(f'<img src="{b["src"]}" alt="{e(b["alt"])}" loading="lazy" width="1200" height="{1026 if "h1p" in b["src"] else 1200}">')
+        elif b['t'] == 'table': out.append('<table>' + ''.join('<tr>' + ''.join(f'<{"th" if i == 0 else "td"}>{c}</{"th" if i == 0 else "td"}>' for i, c in enumerate(r)) + '</tr>' for r in b['rows']) + '</table>')
+    return ''.join(out)
+
+def v_about():
+    p = P['about']
+    return vopen('about') + f'<article class="post">{body(p)}</article>{CALL}</section>'
+
+def v_post(p):
+    back = ('classes', '반 안내') if p['kind'] == 'class' else ('stories', '통합과학 이야기')
+    return (vopen(f'post-{p["id"]}', back[0]) + f'<a class="back" href="#{back[0]}">{ic("back")}{back[1]}</a><h1 class="pt">{e(p["title"].split(" · ")[0] if p["kind"] == "class" else p["title"])}</h1><p class="pd">{dot(p["date"])}</p>'
+            f'<article class="post">{body(p)}</article>{CALL}<p class="src"><a href="{p["blog"]}" target="_blank" rel="noopener">네이버 블로그에서도 보기</a></p></section>')
+
+def v_map():
+    return vopen('map') + f'''<h2 class="mh">월성 CGV 옆 건물 5층</h2>
+<dl class="info"><div><dt>주소</dt><dd>대구 달서구 조암로 25 그루타워 501호</dd></div><div><dt>상담 전화</dt><dd><a href="{TELH}">{TEL}</a></dd></div><div><dt>상담 시간</dt><dd>매일 오후 2시 ~ 오후 10시</dd></div></dl>
+<div class="btns">{CALL}<a class="ghost" href="{NMAP}" target="_blank" rel="noopener">네이버 지도로 보기</a></div></section>'''
+
+views = v_home() + v_classes() + v_timetable() + v_notice() + v_stories() + v_about() + v_map() + ''.join(v_post(p) for p in posts if p['kind'] != 'about')
+data = {'C': {k: dict(name=c['name'], what=c['what'], times=c['times'], next=c['next']) for k, c in CLASSES.items()}, 'G': {g: [lab, k] for g, lab, k in GRADES}}
+page = (HERE / 'tpl.html').read_text(encoding='utf-8')
+for k, v in {'{{NAV}}': nav(), '{{VIEWS}}': views, '{{DATA}}': json.dumps(data, ensure_ascii=False), '{{TEL}}': TEL, '{{TELH}}': TELH, '{{ICTEL}}': ic('tel'), '{{ICGO}}': ICON['go'], '{{ICTELP}}': ICON['tel']}.items():
+    page = page.replace(k, v)
+assert '{{' not in page, re.findall(r'\{\{\w+\}\}', page)
+(HERE / 'dist').mkdir(exist_ok=True)
+(HERE / 'dist' / 'index.html').write_text(page, encoding='utf-8')
+shutil.copytree(HERE / 'img', HERE / 'dist' / 'img', dirs_exist_ok=True)
+print('ok', len(page), '공지', len(notices), '글', len(posts))
