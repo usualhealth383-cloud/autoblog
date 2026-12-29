@@ -3,7 +3,7 @@
 - 반·시간: 아래 CLASSES(올라간 블로그 글·원장님 확인 값만).   - 공지사항: content/notices.json (맨 위가 최신, pin 은 홈에도 보임)
 - 글: content/posts.json (import_blog.py 가 블로그에서 옮김).   - 틀: tpl.html
 화면은 모두 미리 그려 넣고(자바스크립트가 꺼져도 글이 보인다) 스크립트는 탭 바꾸기와 학년 고르기만 한다."""
-import html, json, pathlib, re, shutil
+import html, json, pathlib, re, shutil, sys
 HERE = pathlib.Path(__file__).resolve().parent
 e = html.escape
 TEL, TELH = '053-213-3577', 'tel:0532133577'
@@ -176,12 +176,60 @@ def v_map():
 <div class="btns">{CALL}<a class="ghost" href="{NMAP}" target="_blank" rel="noopener">네이버 지도로 보기</a></div></section>'''
 
 views = v_home() + v_classes() + v_timetable() + v_notice() + v_stories() + v_about() + v_map() + ''.join(v_post(p) for p in posts if p['kind'] != 'about')
-data = {'C': {k: dict(name=c['name'], what=c['what'], times=c['times'], next=c['next']) for k, c in CLASSES.items()}, 'G': {g: [lab, k] for g, lab, k in GRADES}}
+
+# ── 주소 · 검색 정보 ───────────────────────────────────────────────
+# 공개 판(dist)은 화면마다 진짜 주소(/classes, /post/mid)를 갖고, 미리보기 판(--hash → dist-preview)은 #이름 을 쓴다.
+SITE, NAME = 'https://chanscience.com', '박찬 통합과학 학원'
+HASH = '--hash' in sys.argv
+def R(vid):
+    if HASH: return '#' + vid
+    if vid == 'home': return '/'
+    m = re.match(r'(post|notice)-(.+)$', vid)
+    return f'/{m.group(1)}/{m.group(2)}' if m else '/' + vid
+def cut(t, n=110):
+    t = re.sub(r'\s+', ' ', t).strip()
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
+BASE_DESC = '대구 월성동 박찬 통합과학 학원. 원장이 모든 반을 직접 가르칩니다. 중등부 특강반 · 고1 예비반 · 고3 수능 준비반. 상담 ' + TEL
+META = {'home': (f'{NAME} · 대구 월성동 과학학원', BASE_DESC),
+        'classes': (f'반 안내 · {NAME}', '학년별 반과 수업 시간. 중등부 겨울 특강반, 고1 예비반(현 중3), 고3 수능 준비반(현 고2).'),
+        'timetable': (f'강의 시간표 · {NAME}', '요일별 수업 시간표. 중등부 겨울 특강반, 고1 예비반, 고3 수능 준비반.'),
+        'notice': (f'공지사항 · {NAME}', '개강 · 모집 · 예정강의 · 교습비 안내.'),
+        'stories': (f'통합과학 이야기 · {NAME}', '학부모님들이 자주 물으시는 것을 글로 풀었습니다. 통합과학과 중학교 과학의 차이, 그래프 문제 읽는 법.'),
+        'about': (f'원장 인사말 · {NAME}', cut(plain(P['about']['body'][0]['h']) + ' ' + plain(P['about']['body'][2]['h']))),
+        'map': (f'오시는 길 · 상담 · {NAME}', f'대구 달서구 조암로 25 그루타워 501호 (월성 CGV 옆 건물 5층). 상담 {TEL}, 매일 오후 2시 ~ 오후 10시.')}
+for p in posts:
+    if p['kind'] != 'about':
+        t = p['title'].split(' · ')[0] if p['kind'] == 'class' else p['title']
+        META['post-' + p['id']] = (f'{t} · {NAME}', cut(' '.join(plain(b['h']) for b in p['body'] if b['t'] == 'p')[:400]))
+def head(vid, preview=False):
+    t, d = META[vid]; url = SITE + (R(vid) if not HASH else '/')
+    h = f'<title>{e(t)}</title>\n'
+    if preview: h += '<meta name="claude:search" content="박찬 통합과학 학원 홈페이지. 학년을 누르면 맞는 반과 수업 시간이 나오고, 반 안내·강의 시간표·공지사항·통합과학 이야기·원장 인사말·오시는 길이 메뉴로 나뉘어 있습니다. 흰 바탕에 파란 강조색 하나를 쓴 학원 안내 사이트입니다.">\n'
+    return h + (f'<meta name="description" content="{e(d)}">\n<link rel="canonical" href="{url}">\n'
+                f'<meta property="og:type" content="{"article" if vid.startswith("post-") else "website"}">\n<meta property="og:site_name" content="{NAME}">\n<meta property="og:locale" content="ko_KR">\n'
+                f'<meta property="og:title" content="{e(t)}">\n<meta property="og:description" content="{e(d)}">\n<meta property="og:url" content="{url}">\n'
+                f'<meta property="og:image" content="{SITE}/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n')
+LD = {'@context': 'https://schema.org', '@type': 'EducationalOrganization', 'name': NAME, 'url': SITE + '/', 'telephone': '+82-53-213-3577', 'image': SITE + '/og.jpg',
+      'address': {'@type': 'PostalAddress', 'addressCountry': 'KR', 'addressRegion': '대구광역시', 'addressLocality': '달서구', 'streetAddress': '조암로 25 그루타워 501호'},
+      'openingHoursSpecification': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '14:00', 'closes': '22:00'},
+      'sameAs': ['https://blog.naver.com/parkchan3577', NMAP]}
+
+data = {'C': {k: dict(name=c['name'], what=c['what'], times=c['times'], next=c['next']) for k, c in CLASSES.items()}, 'G': {g: [lab, k] for g, lab, k in GRADES}, 'T': {k: v[0] for k, v in META.items()}}
 page = (HERE / 'tpl.html').read_text(encoding='utf-8')
-for k, v in {'{{NAV}}': nav(), '{{VIEWS}}': views, '{{DATA}}': json.dumps(data, ensure_ascii=False), '{{TEL}}': TEL, '{{TELH}}': TELH, '{{ICTEL}}': ic('tel'), '{{ICGO}}': ICON['go'], '{{ICTELP}}': ICON['tel']}.items():
+for k, v in {'{{NAV}}': nav(), '{{VIEWS}}': views, '{{DATA}}': json.dumps(data, ensure_ascii=False), '{{TEL}}': TEL, '{{TELH}}': TELH, '{{ICTEL}}': ic('tel'), '{{ICGO}}': ICON['go'], '{{ICTELP}}': ICON['tel'],
+             '{{HEAD}}': head('home', preview=HASH), '{{LD}}': json.dumps(LD, ensure_ascii=False), '{{PATHMODE}}': 'false' if HASH else 'true', '{{ROOT}}': '' if HASH else '/'}.items():
     page = page.replace(k, v)
 assert '{{' not in page, re.findall(r'\{\{\w+\}\}', page)
-(HERE / 'dist').mkdir(exist_ok=True)
-(HERE / 'dist' / 'index.html').write_text(page, encoding='utf-8')
-shutil.copytree(HERE / 'img', HERE / 'dist' / 'img', dirs_exist_ok=True)
-print('ok', len(page), '공지', len(notices), '글', len(posts))
+if not HASH:  # 안쪽 링크와 그림을 진짜 주소로
+    page = re.sub(r'href="#([a-z0-9-]+)"', lambda m: f'href="{R(m.group(1))}"', page).replace('src="img/', 'src="/img/')
+OUT = HERE / ('dist-preview' if HASH else 'dist'); OUT.mkdir(exist_ok=True)
+(OUT / 'index.html').write_text(page, encoding='utf-8')
+shutil.copytree(HERE / 'img', OUT / 'img', dirs_exist_ok=True)
+for f in ('icon.svg', 'touch.png', 'og.jpg'): shutil.copy(HERE / 'static' / f, OUT / f)
+if not HASH:
+    routes = {R(k): {'id': k, 'head': head(k)} for k in META}
+    for n in notices: routes[R('notice-' + n['id'])] = {'id': 'notice', 'head': head('notice')}
+    (OUT / 'routes.json').write_text(json.dumps(routes, ensure_ascii=False), encoding='utf-8')
+    today = max([p['date'] for p in posts] + [n['date'] for n in notices])
+    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{R(k)}</loc><lastmod>{today}</lastmod></url>\n' for k in META) + '</urlset>\n', encoding='utf-8')
+print('ok', OUT.name, len(page), '공지', len(notices), '글', len(posts), '주소', len(META))

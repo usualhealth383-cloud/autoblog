@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>박찬 통합과학 학원 · 대구 월성동</title>
-<meta name="claude:search" content="박찬 통합과학 학원 홈페이지. 학년을 누르면 맞는 반과 수업 시간이 나오고, 반 안내·강의 시간표·공지사항·통합과학 이야기·원장 인사말·오시는 길이 메뉴로 나뉘어 있습니다. 흰 바탕에 파란 강조색 하나를 쓴 학원 안내 사이트입니다.">
-<meta name="description" content="대구 월성동 박찬 통합과학 학원. 원장이 모든 반을 직접 가르칩니다. 중등부 · 고1 예비반 · 고3 수능 준비반. 상담 {{TEL}}">
+<!--HEAD-->{{HEAD}}<!--/HEAD-->
+<link rel="icon" href="{{ROOT}}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ROOT}}touch.png">
+<meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">{{LD}}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -235,19 +237,36 @@ var D={{DATA}};
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function svg(p){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 
-// 탭 바꾸기 — 주소 끝의 #이름 으로 화면을 고른다. 공지 하나(#notice-n1)는 공지사항 탭에서 그 줄을 펼친다.
+// 탭 바꾸기 — 공개 판은 주소(/classes, /post/mid …)로, 미리보기 판은 #이름 으로 화면을 고른다. 공지 하나(notice-n3)는 공지사항 탭에서 그 줄을 펼친다.
+var PATH={{PATHMODE}};
+function R(id){if(!PATH)return '#'+id;if(id==='home')return '/';var m=id.match(/^(post|notice)-(.+)$/);return m?'/'+m[1]+'/'+m[2]:'/'+id}
+function cur(){
+  if(!PATH)return (location.hash||'#home').slice(1);
+  var p=location.pathname.replace(/\/+$/,''),h=location.hash.slice(1);
+  if(!p&&h&&(document.getElementById('v-'+h)||h.indexOf('notice-')===0)){history.replaceState(null,'',R(h));p=location.pathname} // 옛 #주소
+  return p?p.slice(1).replace('/','-'):'home';
+}
 function show(){
-  var h=(location.hash||'#home').slice(1),open=null;
+  var h=cur(),open=null;
   if(h.indexOf('notice-')===0){open=h;h='notice'}
   var v=document.getElementById('v-'+h)||document.getElementById('v-home');
   [].forEach.call(document.querySelectorAll('.view'),function(x){x.classList.toggle('on',x===v)});
-  var cur=v.getAttribute('data-nav');
-  [].forEach.call(document.querySelectorAll('.nv'),function(a){var on=a.getAttribute('data-v')===cur;a.classList.toggle('on',on);
+  var nav=v.getAttribute('data-nav');
+  [].forEach.call(document.querySelectorAll('.nv'),function(a){var on=a.getAttribute('data-v')===nav;a.classList.toggle('on',on);
     if(on){a.setAttribute('aria-current','page');var n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});
+  if(D.T[v.id.slice(2)])document.title=D.T[v.id.slice(2)];
   if(open){var d=document.getElementById(open);if(d){d.open=true;d.scrollIntoView({block:'start'});return}}
   scrollTo(0,0);
 }
-addEventListener('hashchange',show);if(location.hash)show();
+if(PATH){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="/"]');
+    if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();if(a.getAttribute('href')!==location.pathname)history.pushState(null,'',a.getAttribute('href'));show();
+  });
+  addEventListener('popstate',show);
+}else addEventListener('hashchange',show);
+show();
 
 // 글 안 「이 글의 요점」 — 누르면 그 소제목으로
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var t=document.getElementById(b.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -263,7 +282,7 @@ document.getElementById('grades').addEventListener('click',function(e){
     c.times.map(function(t){return '<li><b>'+esc(t[0])+'</b><span>'+esc(t[1])+(t[2]?'<small>'+esc(t[2])+'</small>':'')+'</span></li>'}).join('')+'</ul>'+
     (c.next?'<p class="next">'+esc(c.next)+'</p>':'')+
     '<a class="call" href="{{TELH}}">'+svg('{{ICTELP}}')+'전화로 상담하기</a>'+
-    '<a class="more" href="#post-'+g[1]+'">이 반 안내 글 읽기'+svg('{{ICGO}}')+'</a>';
+    '<a class="more" href="'+R('post-'+g[1])+'">이 반 안내 글 읽기'+svg('{{ICGO}}')+'</a>';
   ans.hidden=false;hint.hidden=true;
   if(ans.getBoundingClientRect().top>innerHeight*0.6)ans.scrollIntoView({behavior:'smooth',block:'nearest'});
 });

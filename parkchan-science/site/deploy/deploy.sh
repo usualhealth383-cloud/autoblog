@@ -8,6 +8,8 @@ set -e; cd "$(dirname "$0")/.."
 IMGS=$(for f in dist/img/*.jpg; do n=$(basename "$f"); printf -- "-F %s=@%s;type=application/octet-stream " "$n" "$f"; done)
 curl -s -m 90 -X PUT "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/scripts/chanscience" -H 'Authorization: Bearer dummy' \
   -F 'metadata={"main_module":"worker.js","compatibility_date":"2026-01-01"};type=application/json' \
-  -F 'worker.js=@deploy/worker.js;type=application/javascript+module' -F 'index.html=@dist/index.html;type=text/plain' $IMGS \
+  -F 'worker.js=@deploy/worker.js;type=application/javascript+module' -F 'render.mjs=@deploy/render.mjs;type=application/javascript+module' \
+  -F 'index.html=@dist/index.html;type=text/plain' -F 'routes.json.txt=@dist/routes.json;filename=routes.json.txt;type=text/plain' -F 'sitemap.xml=@dist/sitemap.xml;type=text/plain' -F 'icon.svg=@dist/icon.svg;type=text/plain' \
+  -F 'touch.png=@dist/touch.png;type=application/octet-stream' -F 'og.jpg=@dist/og.jpg;type=application/octet-stream' $IMGS \
   | python3 -c "import sys,json; d=json.load(sys.stdin); print('올리기', d.get('success'), d.get('errors'))"
-sleep 5; curl -s -m 30 -o /tmp/chan_live.html https://chanscience.com/ && cmp -s /tmp/chan_live.html dist/index.html && echo "확인: chanscience.com 이 방금 지은 판과 같습니다" || echo "⚠ 아직 다릅니다 — 1분 뒤 다시 확인"
+sleep 6; for u in / /classes /post/mid /notice/fee /sitemap.xml /og.jpg /img/graph-1.jpg /robots.txt; do printf '%s ' "$u"; curl -s -m 30 -o /dev/null -w '%{http_code} %{content_type}\n' "https://chanscience.com$u"; done
