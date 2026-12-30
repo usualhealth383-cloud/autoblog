@@ -139,7 +139,7 @@ R = [
 concepts = {c['id']: c for c in json.loads((ROOT / 'data' / 'concepts.json').read_text(encoding='utf-8'))}
 e = html.escape
 RAT = {'16:9': '가로로 긴 16:9', '4:3': '가로 4:3', '1:1': '정사각형 1:1', '3:4': '세로로 긴 3:4'}
-REDO = {'1202-01-nebula'}   # 받았지만 다시 부탁한 것
+REDO = set()   # 받았지만 다시 부탁한 것
 got = {f.stem for f in (ROOT / 'content' / 'illust').glob('*.*')} - REDO   # 이미 받은 그림(파일 이름 꼬리 없이)
 cards, names, todo = [], set(), []
 for n, (cid, slug, bg, ratio, desc, must) in enumerate(R, 1):
