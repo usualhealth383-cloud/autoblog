@@ -172,7 +172,7 @@ E_ = page('실험으로 확인하기', '플라스크에 얼어붙는 나무판',
 
 # ── F. B + E 섞기: 위는 큰 그림과 수업 질문, 아래는 실험(예상·관찰·설명). 소단원마다 한 쪽만 ──
 ovF = arrow(330, 215, 282, 205, 'b') + arrow(70, 215, 120, 205, 'b') + label(350, 240, '열', 'b', 26) + label(52, 240, '열', 'b', 26)
-F = page('그림으로 수업하기', '열은 어디에서 어디로 가는가', f"""<div class="fill"><div class="hero" style="grid-template-columns:78mm 1fr; align-items:center;"><figure class="pic">{fig(IMG['lunch'], ovB, 78, '0 18 400 272')}</figure>
+F = page('그림으로 수업하기', '열은 어디에서 어디로 가는가', f"""<div class="fill"><div class="hero" style="grid-template-columns:88mm 1fr; align-items:center;"><figure class="pic">{fig(IMG['lunch'], ovB, 88, '0 18 400 272')}</figure>
 <div><h3 class="sh">{tagk('lunch')}발열 도시락 — 번호 순서대로 보자</h3><ol class="steps">
 <li><span class="n">1</span><span>끈을 당기면 아래 칸의 <b>물주머니가 터진다</b>.</span></li>
 <li><span class="n">2</span><span>물이 흰 가루인 <b>산화 칼슘</b>에 닿으면 새 물질이 생기는 <b>화학 변화</b>가 일어난다.</span></li>
@@ -183,7 +183,7 @@ F = page('그림으로 수업하기', '열은 어디에서 어디로 가는가',
 <div><span class="lv">여는 질문</span><span class="q">불이 없는데 왜 뜨거워질까?</span>열은 불에서만 나오는 것이 아니다. 물질이 다른 물질로 바뀌는 화학 변화에서도 열이 드나든다.</div>
 <div><span class="lv">핵심 질문</span><span class="q">열은 어디에서 어디로 갔을까?</span>반응이 일어난 아래 칸에서 <b>주위</b>(둘레에 있는 음식)로 갔다. 주위의 온도를 높이면 발열 반응이다.</div>
 <div><span class="lv">더 생각하기</span><span class="q">손난로와 무엇이 같고 다를까?</span>둘 다 발열 반응이다. 손난로는 철이 산소와 결합하는 <b>산화</b>(녹스는 것과 같은 반응)가 천천히 일어나 오래 따뜻하다.</div></div>
-<div style="border-top:0.2mm solid var(--line); padding-top:4mm;"><h3 class="sh" style="margin:0 0 3mm;"><span class="k" style="background:{BLUE}">흡열</span>교과서 실험 읽기 — 플라스크에 얼어붙는 나무판</h3>
+<div style="border-top:0.2mm solid var(--line); height:0;"></div><div><h3 class="sh" style="margin:0 0 3mm;"><span class="k" style="background:{BLUE}">흡열</span>교과서 실험 읽기 — 플라스크에 얼어붙는 나무판</h3>
 <div class="poe" style="grid-template-columns:1fr 64mm; align-items:center;"><div>
 <div class="st"><span class="t">과정</span><span>나무판에 물을 몇 방울 떨어뜨리고 그 위에 삼각 플라스크를 올린다. 플라스크에 두 가지 가루(<b>수산화 바륨</b>, <b>염화 암모늄</b>)를 넣고 섞는다.</span></div>
 <div class="st"><span class="t">결과</span><span>플라스크 겉이 하얗게 얼고, 플라스크를 들면 <b>나무판이 붙어서 같이 들린다</b>.</span></div>
