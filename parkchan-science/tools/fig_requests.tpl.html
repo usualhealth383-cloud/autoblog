@@ -25,7 +25,8 @@ h1{font-size:30px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
 .tools input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid #CBD3DE;border-radius:12px;font:inherit;font-size:16px}
 .tools span{flex:none;font-size:14px;color:var(--sub)}
 .card{padding:26px 0;border-bottom:1px solid var(--line)}
-.card.done{opacity:.45}
+.card.done>:not(.hd){display:none}
+.card.done{padding:14px 0}
 .hd{display:flex;gap:14px;align-items:flex-start}
 .no{flex:none;display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:var(--ink);color:#fff;font-size:17px;font-weight:800}
 .fn{font-size:18px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -43,6 +44,21 @@ textarea{display:block;width:100%;margin-top:12px;padding:12px 14px;border:1px s
 button{font:inherit;cursor:pointer;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:700}
 button.g{background:#fff;color:var(--ink);border:1px solid #CBD3DE}
 button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
+.rcv{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#E4F5EC;color:#0A7A4B;font-size:13px;font-weight:700;vertical-align:2px}
+.bats{margin-top:8px;border-top:2px solid var(--ink)}
+.bat{border-bottom:1px solid var(--line)}
+.bat summary{display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;list-style:none}
+.bat summary::-webkit-details-marker{display:none}
+.bat summary b{font-size:18px;font-weight:800}
+.bat summary span{font-size:15px;color:var(--sub)}
+.bat summary::after{content:"";margin-left:auto;margin-right:6px;width:10px;height:10px;border-right:2px solid #9AA5B8;border-bottom:2px solid #9AA5B8;transform:rotate(45deg)}
+.bat[open] summary::after{transform:rotate(-135deg)}
+.bat textarea{margin-top:0}
+.fl{margin:14px 0 20px;list-style:none}
+.fl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.fl b{flex:none;min-width:34px;font-weight:800;color:var(--blue)}
+.fl span{flex:1;min-width:0;overflow-wrap:anywhere}
+button.s{min-height:40px;padding:0 12px;font-size:14px}
 .sec{margin-top:36px;font-size:14px;font-weight:700;color:var(--blue)}
 </style>
 </head>
@@ -50,11 +66,13 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 <h1>그림 요청 {{N}}장</h1>
 <p class="lead">박찬 통합과학 교재와 앱에 넣을 그림입니다. 이름표와 화살표, 숫자는 제가 나중에 얹으니 그림에는 글자가 없어야 합니다.</p>
 <div class="how"><h2>만드는 순서</h2><ul>
-<li><i>1</i><span><b>1 ~ 5번만 먼저</b> 만들어 이 대화에 올려 주세요. 화풍이 마음에 드는지 같이 보고 나머지를 이어 갑니다. (1 ~ 5번을 받았고 화풍은 이대로 좋습니다. 4번 성운만 은하처럼 보여 요청 글을 고쳤으니 한 번 더 부탁드립니다)</span></li>
-<li><i>2</i><span>카드의 <b>「그림 도구에 붙일 글 복사」</b>를 눌러 Gemini(또는 쓰시는 그림 도구)에 붙여 넣습니다. 그림 한 장에 대화 한 번입니다. 구석에 찍히는 작은 별 표시는 제가 지웁니다.</span></li>
-<li><i>3</i><span>받은 그림은 <b>「파일 이름 복사」</b>로 복사한 이름으로 저장합니다. 이름이 맞아야 제가 자리를 찾습니다.</span></li>
-<li><i>4</i><span>열 장쯤 모일 때마다 이 대화에 올려 주세요. 제가 과학 사실을 확인하고, 다시 만들 것은 번호로 알려 드립니다.</span></li>
+<li><i>1</i><span>아래 <b>「열 장씩 한 번에」</b>에서 묶음을 열고 <b>「이 묶음 요청 글 복사」</b>를 눌러 Gemini 에 붙여 넣습니다. 한 번에 열 장을 차례로 만들어 줍니다.</span></li>
+<li><i>2</i><span>받은 그림은 묶음 아래 목록의 <b>번호 순서대로</b> 「이름 복사」한 이름으로 저장합니다. 이름 붙이기가 번거로우면 <b>순서만 지켜서</b> 올려 주셔도 제가 이름을 붙입니다.</span></li>
+<li><i>3</i><span>한 묶음이 끝나면 이 대화에 올려 주세요. 과학 사실을 확인하고, 다시 만들 것은 번호로 알려 드립니다. 구석의 작은 별 표시는 제가 지웁니다.</span></li>
+<li><i>4</i><span>도구가 한 번에 열 장을 다 주지 않으면 「계속」이라고 하거나, 아래 카드에서 한 장씩 복사해 쓰시면 됩니다.</span></li>
 </ul></div>
+<p class="sec">열 장씩 한 번에 · 받은 그림 {{GOT}}장 · 남은 그림 {{LEFT}}장</p>
+<div class="bats">{{BATCHES}}</div>
 <dl class="rule">
 <div><dt>코드로 그리는 것</dt><dd>그래프, 원자 모형, 구조식, 주기율표, 지층·판 단면, 세계 지도처럼 수치와 위치가 정확해야 하는 그림은 지금처럼 코드로 그립니다. 요청 목록에 없습니다.</dd></div>
 <div><dt>받는 그림</dt><dd>장면, 사물, 생물처럼 손으로 그리기 어려웠던 그림 조각입니다. 지금 그림의 버스, 기린, 화산 같은 자리에 들어갑니다.</dd></div>
@@ -62,6 +80,7 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 <div><dt>넣지 말 것</dt><dd>{{NO}}</dd></div>
 </dl>
 <div class="tools"><input id="q" type="search" placeholder="번호, 파일 이름, 낱말로 찾기 (예: 화산)" aria-label="찾기"><span id="cnt"></span></div>
+<p class="sec">한 장씩 보기</p>
 {{CARDS}}
 </div>
 <script>
@@ -69,8 +88,8 @@ function copy(t,b,label){function ok(){b.classList.add('ok');b.textContent='복�
   try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
   function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='길게 눌러 직접 복사해 주세요'}a.remove()}}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c)copy(document.getElementById(b.dataset.c).value,b,'그림 도구에 붙일 글 복사');
-  else if(b.dataset.f)copy(b.dataset.f,b,'파일 이름 복사')});
+  if(b.dataset.c)copy(document.getElementById(b.dataset.c).value,b,b.dataset.c.charAt(0)==='b'?'이 묶음 요청 글 복사':'그림 도구에 붙일 글 복사');
+  else if(b.dataset.f)copy(b.dataset.f,b,b.classList.contains('s')?'이름 복사':'파일 이름 복사')});
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),cnt=document.getElementById('cnt');
 function filt(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var s=!v||c.textContent.toLowerCase().indexOf(v)>=0||c.querySelector('.no').textContent===v;c.hidden=!s;if(s)n++});cnt.textContent=n+'장'}
 q.addEventListener('input',filt);filt();

@@ -139,7 +139,9 @@ R = [
 concepts = {c['id']: c for c in json.loads((ROOT / 'data' / 'concepts.json').read_text(encoding='utf-8'))}
 e = html.escape
 RAT = {'16:9': '가로로 긴 16:9', '4:3': '가로 4:3', '1:1': '정사각형 1:1', '3:4': '세로로 긴 3:4'}
-cards, names = [], set()
+REDO = {'1202-01-nebula'}   # 받았지만 다시 부탁한 것
+got = {f.stem for f in (ROOT / 'content' / 'illust').glob('*.*')} - REDO   # 이미 받은 그림(파일 이름 꼬리 없이)
+cards, names, todo = [], set(), []
 for n, (cid, slug, bg, ratio, desc, must) in enumerate(R, 1):
     fn = f'{cid + "-" if cid else "x-"}{slug}.png'; assert fn not in names, fn; names.add(fn)
     c = concepts.get(cid)
@@ -149,10 +151,22 @@ for n, (cid, slug, bg, ratio, desc, must) in enumerate(R, 1):
         svg = re.sub(r'<\?xml[^>]*\?>', '', (ROOT / 'data' / 'figures' / f'{cid}.svg').read_text(encoding='utf-8'))
         cur = f'<details class="cur"><summary>지금 그림 보기</summary><div class="svg">{svg}</div></details>'
     prompt = (f'[공통 화풍]\n{STYLE}\n\n[그릴 것]\n{desc}\n\n[꼭 지킬 것]\n{must}\n\n[넣지 말 것]\n{NO}\n\n[형식]\n{RAT[ratio]} 비율. {BG[bg]}')
-    cards.append(f'''<article class="card" id="r{n}"><div class="hd"><b class="no">{n}</b><div><p class="fn">{fn}</p><p class="wh">{e(where)}</p></div></div>
+    done = fn[:-4] in got
+    if not done: todo.append((n, fn, desc, must, RAT[ratio], BG[bg]))
+    cards.append(f'''<article class="card{" done" if done else ""}" id="r{n}"><div class="hd"><b class="no">{n}</b><div><p class="fn">{fn}{' <span class="rcv">받음</span>' if done else ''}</p><p class="wh">{e(where)}</p></div></div>
 <p class="ds">{e(desc)}</p><p class="mu"><b>꼭 지킬 것</b> {e(must)}</p><p class="fm">{RAT[ratio]} · {e(BG[bg].split('.')[0])}</p>{cur}
 <textarea readonly rows="6" id="p{n}">{e(prompt)}</textarea><div class="bt"><button type="button" data-c="p{n}">그림 도구에 붙일 글 복사</button><button type="button" class="g" data-f="{fn}">파일 이름 복사</button></div></article>''')
-page = (ROOT / 'tools' / 'fig_requests.tpl.html').read_text(encoding='utf-8').replace('{{N}}', str(len(R))).replace('{{STYLE}}', e(STYLE)).replace('{{NO}}', e(NO)).replace('{{CARDS}}', '\n'.join(cards))
+# 열 장씩 한 번에 — 아직 안 받은 것만 차례로 묶는다
+batches = []
+for k in range(0, len(todo), 10):
+    grp = todo[k:k + 10]
+    txt = (f'아래 {len(grp)}개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.\n\n'
+           f'[모든 그림의 공통 화풍]\n{STYLE}\n\n[모든 그림에 넣지 말 것]\n{NO}\n\n' +
+           '\n\n'.join(f'■ {n}번\n그릴 것: {d}\n꼭 지킬 것: {m}\n형식: {r} 비율. {b}' for n, _f, d, m, r, b in grp))
+    files = ''.join(f'<li><b>{n}</b><span>{f}</span><button type="button" class="g s" data-f="{f}">이름 복사</button></li>' for n, f, *_ in grp)
+    batches.append(f'''<details class="bat"><summary><b>묶음 {k // 10 + 1}</b><span>{grp[0][0]} ~ {grp[-1][0]}번 · {len(grp)}장</span></summary>
+<textarea readonly rows="5" id="b{k}">{e(txt)}</textarea><div class="bt"><button type="button" data-c="b{k}">이 묶음 요청 글 복사</button></div><ol class="fl">{files}</ol></details>''')
+page = (ROOT / 'tools' / 'fig_requests.tpl.html').read_text(encoding='utf-8').replace('{{N}}', str(len(R))).replace('{{STYLE}}', e(STYLE)).replace('{{NO}}', e(NO)).replace('{{CARDS}}', '\n'.join(cards)).replace('{{BATCHES}}', '\n'.join(batches)).replace('{{GOT}}', str(len(R) - len(todo))).replace('{{LEFT}}', str(len(todo)))
 OUT.mkdir(parents=True, exist_ok=True); (OUT / 'index.html').write_text(page, encoding='utf-8')
 (OUT / '목록.tsv').write_text('번호\t파일 이름\t들어갈 곳\t그릴 것\t꼭 지킬 것\n' + '\n'.join(f'{n}\t{(cid + "-" if cid else "x-") + slug}.png\t{cid}\t{d}\t{m}' for n, (cid, slug, _b, _r, d, m) in enumerate(R, 1)) + '\n', encoding='utf-8')
 print('ok', len(R), '장', len(page))

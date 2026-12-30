@@ -25,7 +25,8 @@ h1{font-size:30px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
 .tools input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid #CBD3DE;border-radius:12px;font:inherit;font-size:16px}
 .tools span{flex:none;font-size:14px;color:var(--sub)}
 .card{padding:26px 0;border-bottom:1px solid var(--line)}
-.card.done{opacity:.45}
+.card.done>:not(.hd){display:none}
+.card.done{padding:14px 0}
 .hd{display:flex;gap:14px;align-items:flex-start}
 .no{flex:none;display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:var(--ink);color:#fff;font-size:17px;font-weight:800}
 .fn{font-size:18px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -43,6 +44,21 @@ textarea{display:block;width:100%;margin-top:12px;padding:12px 14px;border:1px s
 button{font:inherit;cursor:pointer;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:700}
 button.g{background:#fff;color:var(--ink);border:1px solid #CBD3DE}
 button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
+.rcv{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#E4F5EC;color:#0A7A4B;font-size:13px;font-weight:700;vertical-align:2px}
+.bats{margin-top:8px;border-top:2px solid var(--ink)}
+.bat{border-bottom:1px solid var(--line)}
+.bat summary{display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;list-style:none}
+.bat summary::-webkit-details-marker{display:none}
+.bat summary b{font-size:18px;font-weight:800}
+.bat summary span{font-size:15px;color:var(--sub)}
+.bat summary::after{content:"";margin-left:auto;margin-right:6px;width:10px;height:10px;border-right:2px solid #9AA5B8;border-bottom:2px solid #9AA5B8;transform:rotate(45deg)}
+.bat[open] summary::after{transform:rotate(-135deg)}
+.bat textarea{margin-top:0}
+.fl{margin:14px 0 20px;list-style:none}
+.fl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.fl b{flex:none;min-width:34px;font-weight:800;color:var(--blue)}
+.fl span{flex:1;min-width:0;overflow-wrap:anywhere}
+button.s{min-height:40px;padding:0 12px;font-size:14px}
 .sec{margin-top:36px;font-size:14px;font-weight:700;color:var(--blue)}
 </style>
 </head>
@@ -50,11 +66,625 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 <h1>그림 요청 111장</h1>
 <p class="lead">박찬 통합과학 교재와 앱에 넣을 그림입니다. 이름표와 화살표, 숫자는 제가 나중에 얹으니 그림에는 글자가 없어야 합니다.</p>
 <div class="how"><h2>만드는 순서</h2><ul>
-<li><i>1</i><span><b>1 ~ 5번만 먼저</b> 만들어 이 대화에 올려 주세요. 화풍이 마음에 드는지 같이 보고 나머지를 이어 갑니다. (1 ~ 5번을 받았고 화풍은 이대로 좋습니다. 4번 성운만 은하처럼 보여 요청 글을 고쳤으니 한 번 더 부탁드립니다)</span></li>
-<li><i>2</i><span>카드의 <b>「그림 도구에 붙일 글 복사」</b>를 눌러 Gemini(또는 쓰시는 그림 도구)에 붙여 넣습니다. 그림 한 장에 대화 한 번입니다. 구석에 찍히는 작은 별 표시는 제가 지웁니다.</span></li>
-<li><i>3</i><span>받은 그림은 <b>「파일 이름 복사」</b>로 복사한 이름으로 저장합니다. 이름이 맞아야 제가 자리를 찾습니다.</span></li>
-<li><i>4</i><span>열 장쯤 모일 때마다 이 대화에 올려 주세요. 제가 과학 사실을 확인하고, 다시 만들 것은 번호로 알려 드립니다.</span></li>
+<li><i>1</i><span>아래 <b>「열 장씩 한 번에」</b>에서 묶음을 열고 <b>「이 묶음 요청 글 복사」</b>를 눌러 Gemini 에 붙여 넣습니다. 한 번에 열 장을 차례로 만들어 줍니다.</span></li>
+<li><i>2</i><span>받은 그림은 묶음 아래 목록의 <b>번호 순서대로</b> 「이름 복사」한 이름으로 저장합니다. 이름 붙이기가 번거로우면 <b>순서만 지켜서</b> 올려 주셔도 제가 이름을 붙입니다.</span></li>
+<li><i>3</i><span>한 묶음이 끝나면 이 대화에 올려 주세요. 과학 사실을 확인하고, 다시 만들 것은 번호로 알려 드립니다. 구석의 작은 별 표시는 제가 지웁니다.</span></li>
+<li><i>4</i><span>도구가 한 번에 열 장을 다 주지 않으면 「계속」이라고 하거나, 아래 카드에서 한 장씩 복사해 쓰시면 됩니다.</span></li>
 </ul></div>
+<p class="sec">열 장씩 한 번에 · 받은 그림 6장 · 남은 그림 105장</p>
+<div class="bats"><details class="bat"><summary><b>묶음 1</b><span>4 ~ 16번 · 10장</span></summary>
+<textarea readonly rows="5" id="b0">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 4번
+그릴 것: 우주 공간의 성운. 뭉게구름처럼 불규칙하게 퍼진 가스와 먼지 구름이 가운데로 모여들고, 중심 한 곳이 밝게 빛나기 시작합니다.
+꼭 지킬 것: 소용돌이나 나선 팔 모양이 아님(은하처럼 보이면 안 됨) · 구름 덩어리는 울퉁불퉁 불규칙 · 중심 한 곳만 밝음 · 행성이나 우주선은 넣지 않음
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 8번
+그릴 것: 밤의 지구 곡면 위 도로를 달리는 자동차 한 대와, 그 위 하늘에 떠 있는 인공위성 세 기.
+꼭 지킬 것: 위성은 태양 전지판 두 장씩 · 서로 떨어져 있음
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 9번
+그릴 것: 붉은 화성에 다가가는 무인 탐사선.
+꼭 지킬 것: 화성은 붉은 갈색 · 탐사선에 태양 전지판과 접시 안테나 · 사람 없음
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 10번
+그릴 것: 측정 도구 일곱 가지: 자, 양팔저울, 초시계, 전류계(바늘 계기), 알코올 온도계, 물이 담긴 비커, 전구.
+꼭 지킬 것: 일곱 개 모두 같은 크기 느낌 · 눈금은 선으로만(숫자 없음)
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 11번
+그릴 것: 생활 속 물건 여섯 가지: 둥근 속도 제한 표지판(가운데 빈 원), 약 봉투, 과자 봉지, 팔에 감는 혈압계, 전기 계량기, 우량계.
+꼭 지킬 것: 표지판·봉지·화면의 글자 자리는 빈 면으로 둠
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 12번
+그릴 것: 책상 위 나무 막대 옆에 자가 놓여 있고, 학생 세 명이 서로 다른 눈높이(위에서, 정면에서, 비스듬히)로 눈금을 읽고 있습니다.
+꼭 지킬 것: 세 사람의 눈 위치가 분명히 다름 · 자와 막대는 나란히
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 13번
+그릴 것: 물이 가득 찬 실내 수영장(레인 줄이 보임) 가장자리에 작은 생수병 하나가 놓여 있습니다.
+꼭 지킬 것: 수영장은 직사각형 · 생수병은 아주 작게 보임(크기 대비)
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 14번
+그릴 것: 유리 종 두 겹 안에 놓인 작은 금속 원기둥(국제 킬로그램 원기).
+꼭 지킬 것: 원기둥은 은회색, 높이와 지름이 비슷함 · 유리 종은 두 겹
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 15번
+그릴 것: 표준이 쓰이는 물건 다섯 가지: 벽 콘센트, 시력 검사표(한쪽이 트인 고리 무늬), 혈압계, 흰 종이 한 장, 전원 플러그.
+꼭 지킬 것: 시력 검사표는 글자 대신 트인 고리만
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 16번
+그릴 것: 손목에 찬 스마트워치. 화면에는 심장 박동을 나타내는 물결선 하나만 있습니다.
+꼭 지킬 것: 화면에 숫자·글자 없음
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.</textarea><div class="bt"><button type="button" data-c="b0">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>4</b><span>1202-01-nebula.png</span><button type="button" class="g s" data-f="1202-01-nebula.png">이름 복사</button></li><li><b>8</b><span>1101-05-gps.png</span><button type="button" class="g s" data-f="1101-05-gps.png">이름 복사</button></li><li><b>9</b><span>1102-01-mars-orbiter.png</span><button type="button" class="g s" data-f="1102-01-mars-orbiter.png">이름 복사</button></li><li><b>10</b><span>1102-02-tools7.png</span><button type="button" class="g s" data-f="1102-02-tools7.png">이름 복사</button></li><li><b>11</b><span>1102-05-daily-units.png</span><button type="button" class="g s" data-f="1102-05-daily-units.png">이름 복사</button></li><li><b>12</b><span>1103-01-ruler-three.png</span><button type="button" class="g s" data-f="1103-01-ruler-three.png">이름 복사</button></li><li><b>13</b><span>1103-02-pool-bottle.png</span><button type="button" class="g s" data-f="1103-02-pool-bottle.png">이름 복사</button></li><li><b>14</b><span>1103-04-kilogram.png</span><button type="button" class="g s" data-f="1103-04-kilogram.png">이름 복사</button></li><li><b>15</b><span>1103-05-standards.png</span><button type="button" class="g s" data-f="1103-05-standards.png">이름 복사</button></li><li><b>16</b><span>1104-01-smartwatch.png</span><button type="button" class="g s" data-f="1104-01-smartwatch.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 2</b><span>17 ~ 26번 · 10장</span></summary>
+<textarea readonly rows="5" id="b10">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 17번
+그릴 것: 위 줄에 바늘 시계, 알코올 온도계, 레코드판. 아래 줄에 숫자판이 비어 있는 전자시계, 전자 체온계, 메모리 칩.
+꼭 지킬 것: 위 줄은 아날로그, 아래 줄은 디지털 물건 · 화면은 빈 면
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 18번
+그릴 것: 카세트테이프 하나와 그 옆의 작은 메모리 카드.
+꼭 지킬 것: 카세트 라벨은 빈 면
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 19번
+그릴 것: 같은 풍선의 세 단계: 작게 분 풍선, 중간, 크게 분 풍선. 풍선 겉에는 작은 은하 모양 스티커가 여러 개 붙어 있고, 풍선이 커질수록 스티커 사이가 벌어집니다.
+꼭 지킬 것: 세 풍선 모두 스티커 개수 같음 · 스티커 크기는 변하지 않음 · 간격만 넓어짐
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 20번
+그릴 것: 왼쪽부터 노란 별(지금의 태양), 훨씬 크게 부푼 붉은 별(적색 거성), 고리 모양으로 퍼진 가스 가운데 작은 흰 별(행성상 성운과 백색 왜성).
+꼭 지킬 것: 가운데 붉은 별이 가장 큼 · 마지막 흰 별은 아주 작음
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 21번
+그릴 것: 무거운 별이 터지는 초신성 폭발. 가운데서 밝은 빛이 사방으로 퍼집니다.
+꼭 지킬 것: 행성·우주선 없음
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 22번
+그릴 것: 갓 태어난 태양 둘레에 납작한 먼지와 가스 원반이 돌고, 원반 안에 작은 덩어리들이 뭉치고 있습니다.
+꼭 지킬 것: 원반은 납작함 · 가운데 별은 밝은 노랑
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 23번
+그릴 것: 물이 담긴 수조 물 위에서 작은 금속 조각이 불꽃과 기체를 내며 떠다니고, 옆에는 기름이 담긴 병 속에 금속 조각이 보관되어 있습니다.
+꼭 지킬 것: 금속 조각은 물 위에 떠 있음(가라앉지 않음) · 보관 병은 뚜껑이 닫힘
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 24번
+그릴 것: 생활 속 물건 세 가지: 수영장 소독약 통, 치약, 갈색 소독약 병과 면봉.
+꼭 지킬 것: 라벨은 빈 면
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 25번
+그릴 것: 책상 위에 조립 블록 몇 개와 그 블록으로 만든 집. 창밖으로 나무 한 그루와 바위가 보입니다.
+꼭 지킬 것: 블록은 서너 가지 색, 같은 모양이 반복됨
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 26번
+그릴 것: 반도체 소자 네 가지: 발광 다이오드(LED) 전구, 다리 세 개 달린 트랜지스터, 검은 집적 회로 칩, 태양 전지판.
+꼭 지킬 것: 칩 위 글자 없음
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).</textarea><div class="bt"><button type="button" data-c="b10">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>17</b><span>1104-02-analog-digital.png</span><button type="button" class="g s" data-f="1104-02-analog-digital.png">이름 복사</button></li><li><b>18</b><span>1104-04-cassette.png</span><button type="button" class="g s" data-f="1104-04-cassette.png">이름 복사</button></li><li><b>19</b><span>1201-01-balloon.png</span><button type="button" class="g s" data-f="1201-01-balloon.png">이름 복사</button></li><li><b>20</b><span>1202-02-sun-life.png</span><button type="button" class="g s" data-f="1202-02-sun-life.png">이름 복사</button></li><li><b>21</b><span>1202-03-supernova.png</span><button type="button" class="g s" data-f="1202-03-supernova.png">이름 복사</button></li><li><b>22</b><span>1202-04-disk.png</span><button type="button" class="g s" data-f="1202-04-disk.png">이름 복사</button></li><li><b>23</b><span>1203-01-alkali.png</span><button type="button" class="g s" data-f="1203-01-alkali.png">이름 복사</button></li><li><b>24</b><span>1203-01-halogen.png</span><button type="button" class="g s" data-f="1203-01-halogen.png">이름 복사</button></li><li><b>25</b><span>1204-01-blocks.png</span><button type="button" class="g s" data-f="1204-01-blocks.png">이름 복사</button></li><li><b>26</b><span>1205-03-semiconductor.png</span><button type="button" class="g s" data-f="1205-03-semiconductor.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 3</b><span>27 ~ 36번 · 10장</span></summary>
+<textarea readonly rows="5" id="b20">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 27번
+그릴 것: 세 가지 장치: 병원의 원통형 자기 공명 영상(MRI) 장치, 선로 위에 살짝 떠 있는 자기 부상 열차, 얇은 액정 화면 모니터.
+꼭 지킬 것: 열차는 선로에 닿지 않고 떠 있음 · 화면은 빈 면
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 28번
+그릴 것: 우주에서 본 지구 전체. 바다, 대륙, 흰 구름이 보입니다.
+꼭 지킬 것: 아시아와 태평양이 보이는 쪽 · 구름은 얇게 · 글자 없는 깨끗한 구
+형식: 정사각형 1:1 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 29번
+그릴 것: 태양. 둥근 노란 주황 구에 표면의 얼룩과 가장자리의 작은 홍염.
+꼭 지킬 것: 얼굴·광선 줄무늬 없음
+형식: 정사각형 1:1 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 30번
+그릴 것: 보름달. 회색 표면에 크레이터와 어두운 바다 무늬.
+꼭 지킬 것: 얼굴 없음
+형식: 정사각형 1:1 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 31번
+그릴 것: 바닷가 풍경 한 장면. 하늘에 태양, 바다에는 밀물로 잠긴 갯바위와 낮달, 멀리 연기를 내는 화산.
+꼭 지킬 것: 태양·달·화산이 한 화면에 모두 보임
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 32번
+그릴 것: 산, 숲, 강, 바다가 한 화면에 이어진 풍경. 산 위에는 비구름과 비, 강은 바다로 흐르고, 멀리 굴뚝 있는 작은 공장이 있습니다.
+꼭 지킬 것: 강이 산에서 바다로 이어짐 · 왼쪽 바다, 오른쪽 산
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 33번
+그릴 것: 화산이 분출하는 장면. 화산재 기둥이 하늘로 솟고, 산기슭에 작은 마을과 밭, 한쪽에 바다가 있습니다.
+꼭 지킬 것: 화산재 구름은 회색 · 용암은 산비탈로 흐름 · 사람은 작게
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 34번
+그릴 것: 달 표면에서 가볍게 높이 뛰어오른 우주인. 멀리 지평선 위에 지구가 떠 있습니다.
+꼭 지킬 것: 우주복 착용 · 달 표면은 회색 · 하늘은 검음(대기 없음)
+형식: 가로 4:3 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 35번
+그릴 것: 세워 둔 긴 유리관 두 개. 각 관 안에 깃털 하나와 쇠구슬 하나가 들어 있습니다. 왼쪽 관에서는 구슬이 먼저 바닥에 닿았고, 오른쪽 관에서는 깃털과 구슬이 같은 높이에 있습니다.
+꼭 지킬 것: 왼쪽 = 공기 있음(깃털이 위에 남음) · 오른쪽 = 진공(둘이 나란함)
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 36번
+그릴 것: 둥근 지구의 아주 높은 산꼭대기에 놓인 대포 하나. 대포는 수평 방향을 향합니다.
+꼭 지킬 것: 지구는 화면 아래쪽 절반에 크게 · 포탄 궤적은 그리지 않음
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.</textarea><div class="bt"><button type="button" data-c="b20">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>27</b><span>1205-05-superconductor.png</span><button type="button" class="g s" data-f="1205-05-superconductor.png">이름 복사</button></li><li><b>28</b><span>x-earth.png</span><button type="button" class="g s" data-f="x-earth.png">이름 복사</button></li><li><b>29</b><span>x-sun.png</span><button type="button" class="g s" data-f="x-sun.png">이름 복사</button></li><li><b>30</b><span>x-moon.png</span><button type="button" class="g s" data-f="x-moon.png">이름 복사</button></li><li><b>31</b><span>1301-04-three-energy.png</span><button type="button" class="g s" data-f="1301-04-three-energy.png">이름 복사</button></li><li><b>32</b><span>1301-05-cycle-land.png</span><button type="button" class="g s" data-f="1301-05-cycle-land.png">이름 복사</button></li><li><b>33</b><span>1302-05-eruption.png</span><button type="button" class="g s" data-f="1302-05-eruption.png">이름 복사</button></li><li><b>34</b><span>1303-01-moon-jump.png</span><button type="button" class="g s" data-f="1303-01-moon-jump.png">이름 복사</button></li><li><b>35</b><span>1303-02-feather-ball.png</span><button type="button" class="g s" data-f="1303-02-feather-ball.png">이름 복사</button></li><li><b>36</b><span>1303-04-cannon.png</span><button type="button" class="g s" data-f="1303-04-cannon.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 4</b><span>37 ~ 46번 · 10장</span></summary>
+<textarea readonly rows="5" id="b30">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 37번
+그릴 것: 사과나무에서 사과 하나가 떨어지고 있고, 나무 아래 땅속으로 뿌리가 뻗어 있습니다. 한쪽에는 비가 내립니다.
+꼭 지킬 것: 사과는 공중에 떠 있는 순간 · 뿌리는 아래로
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 38번
+그릴 것: 서 있던 시내버스가 갑자기 출발하는 순간. 창 안에 서 있는 승객 두 명의 몸이 버스 뒤쪽(왼쪽)으로 쏠려 있습니다.
+꼭 지킬 것: 버스는 오른쪽을 향함 · 승객 몸은 왼쪽(뒤)으로 기울어짐
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 39번
+그릴 것: 같은 도로에서 왼쪽에는 천천히 가는 큰 화물 트럭, 오른쪽에는 빠르게 달리는 자전거 탄 사람.
+꼭 지킬 것: 둘 다 오른쪽으로 달림 · 트럭이 훨씬 큼
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 40번
+그릴 것: 왼쪽에는 단단한 바닥에 떨어져 깨진 달걀, 오른쪽에는 푹신한 방석 위에 떨어져 멀쩡한 달걀.
+꼭 지킬 것: 왼쪽 달걀만 깨짐 · 방석은 눌려 있음
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 41번
+그릴 것: 충격을 줄이는 네 장면: 자동차 운전석에서 부푼 에어백, 야구 글러브로 공을 받는 손, 무릎을 굽히며 착지하는 사람, 긴 줄에 매달린 번지 점프.
+꼭 지킬 것: 네 장면을 가로로 나란히 · 사람 얼굴은 단순하게
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 42번
+그릴 것: 두 장면: 골프채를 끝까지 휘두른 자세(팔로 스루), 태권도 도복을 입고 송판을 손날로 격파하는 순간.
+꼭 지킬 것: 골프공은 이미 날아감 · 송판은 가운데가 갈라짐
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 43번
+그릴 것: 왼쪽에 활활 타는 모닥불, 오른쪽에 물이 계단을 따라 층층이 흘러내리는 작은 계단 폭포.
+꼭 지킬 것: 모닥불은 한 번에 큰 불꽃 · 계단은 네다섯 단
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 44번
+그릴 것: 식탁 위 세 가지: 김치가 담긴 옹기 항아리, 밥알이 뜬 식혜 한 그릇, 파인애플 조각을 올린 생고기 접시.
+꼭 지킬 것: 항아리는 갈색 옹기
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 45번
+그릴 것: 시험관 대에 꽂힌 시험관 세 개. 첫째는 생감자 조각이 들어 있고 거품이 많이 올라오며, 둘째는 삶은 감자 조각에 거품이 거의 없고, 셋째는 액체만 있습니다.
+꼭 지킬 것: 거품은 첫째 시험관에만 많음
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 46번
+그릴 것: 선캄브리아 시대 얕은 바다. 물가에 둥근 돌무더기 같은 스트로마톨라이트가 줄지어 있고, 육지는 식물 없이 맨바위입니다.
+꼭 지킬 것: 육지에 식물·동물 없음 · 물고기 없음
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="b30">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>37</b><span>1303-05-apple.png</span><button type="button" class="g s" data-f="1303-05-apple.png">이름 복사</button></li><li><b>38</b><span>1304-01-bus-start.png</span><button type="button" class="g s" data-f="1304-01-bus-start.png">이름 복사</button></li><li><b>39</b><span>1304-02-truck-bike.png</span><button type="button" class="g s" data-f="1304-02-truck-bike.png">이름 복사</button></li><li><b>40</b><span>1304-03-egg.png</span><button type="button" class="g s" data-f="1304-03-egg.png">이름 복사</button></li><li><b>41</b><span>1304-04-safety4.png</span><button type="button" class="g s" data-f="1304-04-safety4.png">이름 복사</button></li><li><b>42</b><span>1304-05-follow-through.png</span><button type="button" class="g s" data-f="1304-05-follow-through.png">이름 복사</button></li><li><b>43</b><span>1305-02-fire-stairs.png</span><button type="button" class="g s" data-f="1305-02-fire-stairs.png">이름 복사</button></li><li><b>44</b><span>1305-05-ferment.png</span><button type="button" class="g s" data-f="1305-05-ferment.png">이름 복사</button></li><li><b>45</b><span>1305-05-catalase.png</span><button type="button" class="g s" data-f="1305-05-catalase.png">이름 복사</button></li><li><b>46</b><span>2101-03-precambrian.png</span><button type="button" class="g s" data-f="2101-03-precambrian.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 5</b><span>47 ~ 56번 · 10장</span></summary>
+<textarea readonly rows="5" id="b40">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 47번
+그릴 것: 고생대 풍경. 바다 바닥에 삼엽충 두 마리와 원시 어류 한 마리, 물가에는 키 큰 양치식물 숲이 있습니다.
+꼭 지킬 것: 공룡·새·꽃 없음 · 삼엽충은 몸이 세로 세 부분으로 나뉨
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 48번
+그릴 것: 신생대 풍경. 풀밭과 꽃 피는 나무가 있는 들판에 털 많은 매머드 한 마리, 멀리 눈 덮인 산.
+꼭 지킬 것: 공룡 없음 · 매머드는 긴 엄니와 긴 털
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 49번
+그릴 것: 화석 생물 여섯 가지: 삼엽충, 원시 어류, 고사리 잎, 목 긴 공룡, 암모나이트, 매머드.
+꼭 지킬 것: 삼엽충은 세 부분으로 나뉜 몸 · 암모나이트는 나선 껍데기
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 50번
+그릴 것: 따뜻하고 얕은 바다의 산호초. 햇빛이 물속까지 비칩니다.
+꼭 지킬 것: 물이 얕고 맑음 · 산호는 여러 색
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 51번
+그릴 것: 끝없이 넓은 땅 여러 곳의 갈라진 틈에서 용암과 가스가 뿜어져 나오고 하늘이 재로 어두워진 장면(고생대 말 대규모 화산 활동).
+꼭 지킬 것: 화산이 하나가 아니라 여러 틈에서 분출 · 공룡 없음
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 52번
+그릴 것: 불타는 소행성이 하늘을 가로질러 바다 쪽으로 떨어지는 순간. 앞쪽 땅에는 공룡 두 마리가 서 있습니다.
+꼭 지킬 것: 소행성은 하나 · 아직 충돌 전
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 53번
+그릴 것: 같은 종 무당벌레 네 마리. 딱지날개의 바탕색과 점 개수, 점 무늬가 서로 다릅니다.
+꼭 지킬 것: 몸 모양과 크기는 넷이 같음 · 무늬만 다름
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 54번
+그릴 것: 초원에 기린 일곱 마리가 서 있습니다. 목 길이가 조금씩 서로 다르고, 가운데 높은 아카시아 나무의 잎은 목이 긴 기린만 닿습니다.
+꼭 지킬 것: 한 무리 안에 목 길이가 처음부터 다양함 · 목이 늘어나는 듯한 표현 없음
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 55번
+그릴 것: 한 화면에 다섯 가지 환경이 이어진 풍경: 숲, 강, 모래 사막, 갯벌, 바다.
+꼭 지킬 것: 다섯 환경이 왼쪽에서 오른쪽으로 차례로
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 56번
+그릴 것: 화면을 반으로 나눈 두 바나나 밭. 왼쪽은 똑같은 바나나 나무만 줄지어 있고 모두 잎이 누렇게 시들었습니다. 오른쪽은 생김새가 다른 여러 품종이 섞여 있고 일부만 시들었습니다.
+꼭 지킬 것: 왼쪽은 전부 시듦 · 오른쪽은 대부분 건강
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="b40">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>47</b><span>2101-03-paleozoic.png</span><button type="button" class="g s" data-f="2101-03-paleozoic.png">이름 복사</button></li><li><b>48</b><span>2101-03-cenozoic.png</span><button type="button" class="g s" data-f="2101-03-cenozoic.png">이름 복사</button></li><li><b>49</b><span>2101-01-fossils6.png</span><button type="button" class="g s" data-f="2101-01-fossils6.png">이름 복사</button></li><li><b>50</b><span>2101-02-coral.png</span><button type="button" class="g s" data-f="2101-02-coral.png">이름 복사</button></li><li><b>51</b><span>2101-04-volcano-mass.png</span><button type="button" class="g s" data-f="2101-04-volcano-mass.png">이름 복사</button></li><li><b>52</b><span>2101-04-asteroid.png</span><button type="button" class="g s" data-f="2101-04-asteroid.png">이름 복사</button></li><li><b>53</b><span>2102-01-ladybugs.png</span><button type="button" class="g s" data-f="2102-01-ladybugs.png">이름 복사</button></li><li><b>54</b><span>2102-02-giraffes.png</span><button type="button" class="g s" data-f="2102-02-giraffes.png">이름 복사</button></li><li><b>55</b><span>2102-04-ecosystems.png</span><button type="button" class="g s" data-f="2102-04-ecosystems.png">이름 복사</button></li><li><b>56</b><span>2102-05-banana.png</span><button type="button" class="g s" data-f="2102-05-banana.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 6</b><span>57 ~ 66번 · 10장</span></summary>
+<textarea readonly rows="5" id="b50">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 57번
+그릴 것: 반짝이는 새 쇠못 하나와 붉은 갈색으로 녹슨 쇠못 하나가 나란히 놓여 있습니다.
+꼭 지킬 것: 모양은 같고 색과 표면만 다름
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 58번
+그릴 것: 제철소 용광로의 단면 느낌. 높은 탑 모양 가마 안에 붉은 덩어리와 검은 덩어리가 쌓여 있고, 아래로 쇳물이 흘러나옵니다.
+꼭 지킬 것: 쇳물은 맨 아래에서 나옴 · 위에서 재료를 넣음
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 59번
+그릴 것: 반으로 자른 사과 두 쪽. 하나는 방금 잘라 하얗고, 하나는 시간이 지나 자른 면이 갈색으로 변했습니다.
+꼭 지킬 것: 갈색은 자른 면에만
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 60번
+그릴 것: 겨울 장갑 낀 손이 주머니 난로(일회용 손난로)를 쥐고 있습니다.
+꼭 지킬 것: 손난로는 작은 직사각형 주머니 · 겉면 빈 면
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 61번
+그릴 것: 신맛 나는 것 네 가지: 자른 레몬, 식초 병, 탄산음료 한 잔, 귤.
+꼭 지킬 것: 라벨은 빈 면
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 62번
+그릴 것: 묽은 산이 담긴 비커 안의 금속 리본 조각에서 기포가 활발히 올라옵니다.
+꼭 지킬 것: 기포는 금속 표면에서 생김 · 용액은 무색
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 63번
+그릴 것: 미끈거리는 것 세 가지: 비누, 베이킹 소다 상자와 숟가락, 하수구 세정제 통.
+꼭 지킬 것: 라벨은 빈 면
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 64번
+그릴 것: 접시에 놓인 생선 한 토막 위로 레몬즙을 짜는 손.
+꼭 지킬 것: 레몬은 노랑 · 즙 방울이 떨어짐
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 65번
+그릴 것: 농부가 밭에 흰 가루(석회)를 뿌리고 있습니다. 멀리 굴뚝 있는 공장이 보입니다.
+꼭 지킬 것: 가루는 흰색
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 66번
+그릴 것: 속이 쓰려 배를 잡은 사람 옆에 물 한 컵과 알약 두 알.
+꼭 지킬 것: 약 포장 빈 면
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.</textarea><div class="bt"><button type="button" data-c="b50">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>57</b><span>2103-01-nails.png</span><button type="button" class="g s" data-f="2103-01-nails.png">이름 복사</button></li><li><b>58</b><span>2103-01-furnace.png</span><button type="button" class="g s" data-f="2103-01-furnace.png">이름 복사</button></li><li><b>59</b><span>2103-04-apple-brown.png</span><button type="button" class="g s" data-f="2103-04-apple-brown.png">이름 복사</button></li><li><b>60</b><span>2103-04-handwarmer.png</span><button type="button" class="g s" data-f="2103-04-handwarmer.png">이름 복사</button></li><li><b>61</b><span>2104-01-acids.png</span><button type="button" class="g s" data-f="2104-01-acids.png">이름 복사</button></li><li><b>62</b><span>2104-01-mg-acid.png</span><button type="button" class="g s" data-f="2104-01-mg-acid.png">이름 복사</button></li><li><b>63</b><span>2104-02-bases.png</span><button type="button" class="g s" data-f="2104-02-bases.png">이름 복사</button></li><li><b>64</b><span>2104-05-fish-lemon.png</span><button type="button" class="g s" data-f="2104-05-fish-lemon.png">이름 복사</button></li><li><b>65</b><span>2104-05-lime-field.png</span><button type="button" class="g s" data-f="2104-05-lime-field.png">이름 복사</button></li><li><b>66</b><span>2104-05-antacid.png</span><button type="button" class="g s" data-f="2104-05-antacid.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 7</b><span>67 ~ 76번 · 10장</span></summary>
+<textarea readonly rows="5" id="b60">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 67번
+그릴 것: 젖은 나무판 위에 놓인 삼각 플라스크. 플라스크를 들어 올리자 나무판이 얼어붙어 함께 딸려 올라옵니다. 플라스크 겉에 성에가 꼈습니다.
+꼭 지킬 것: 나무판이 플라스크 바닥에 붙어 있음 · 손은 플라스크 목을 잡음
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 68번
+그릴 것: 김이 모락모락 나는 발열 도시락. 용기 아래 칸에서 김이 올라옵니다.
+꼭 지킬 것: 불은 없음 · 김만 있음
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 69번
+그릴 것: 발목에 냉찜질 팩을 대고 있는 운동선수의 다리.
+꼭 지킬 것: 팩 겉면 빈 면 · 팩에 성에
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 70번
+그릴 것: 오븐 안에서 부풀어 오른 빵. 오븐 문 유리 너머로 보입니다.
+꼭 지킬 것: 빵 반죽이 틀 위로 부풀어 있음
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 71번
+그릴 것: 연못의 물속 단면. 붕어 여러 마리, 수초, 작은 물벼룩 떼, 바닥의 흙, 위에서 비치는 햇빛.
+꼭 지킬 것: 붕어는 같은 종 여러 마리 · 수초는 바닥에 뿌리내림
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 72번
+그릴 것: 풀밭 장면. 왼쪽부터 풀, 풀잎 위의 메뚜기, 메뚜기를 노리는 개구리, 오른쪽 땅에는 버섯 몇 개.
+꼭 지킬 것: 왼쪽에서 오른쪽으로 풀 → 메뚜기 → 개구리 → 버섯 순서
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 73번
+그릴 것: 눈 덮인 들판의 북극여우 한 마리. 귀가 작고 둥글며 털이 풍성합니다.
+꼭 지킬 것: 귀가 작음 · 털은 흰색 · 몸이 둥글둥글
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 74번
+그릴 것: 땅의 단면. 위에는 풀과 낙엽, 흙 속에는 굴을 판 지렁이 두 마리와 식물 뿌리.
+꼭 지킬 것: 굴이 흙 속에 길게 남 · 지렁이는 분홍 갈색
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 75번
+그릴 것: 논 주변 생물 일곱 가지: 벼, 메뚜기, 개구리, 뱀, 매, 들쥐, 올빼미.
+꼭 지킬 것: 일곱 개를 같은 크기 느낌으로 · 모두 옆모습
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 76번
+그릴 것: 숲 한가운데를 넓은 도로가 가르고, 한쪽에는 굴뚝 연기가 나는 공장과 탁해진 강, 강에는 그물을 끄는 어선이 있습니다.
+꼭 지킬 것: 도로가 숲을 둘로 나눔 · 도로 양쪽에 사슴이 따로 서 있음
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="b60">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>67</b><span>2105-02-frozen-flask.png</span><button type="button" class="g s" data-f="2105-02-frozen-flask.png">이름 복사</button></li><li><b>68</b><span>2105-03-heat-lunch.png</span><button type="button" class="g s" data-f="2105-03-heat-lunch.png">이름 복사</button></li><li><b>69</b><span>2105-04-cold-pack.png</span><button type="button" class="g s" data-f="2105-04-cold-pack.png">이름 복사</button></li><li><b>70</b><span>2105-04-bread-oven.png</span><button type="button" class="g s" data-f="2105-04-bread-oven.png">이름 복사</button></li><li><b>71</b><span>2201-01-pond.png</span><button type="button" class="g s" data-f="2201-01-pond.png">이름 복사</button></li><li><b>72</b><span>2201-02-food-chain.png</span><button type="button" class="g s" data-f="2201-02-food-chain.png">이름 복사</button></li><li><b>73</b><span>2201-04-arctic-fox.png</span><button type="button" class="g s" data-f="2201-04-arctic-fox.png">이름 복사</button></li><li><b>74</b><span>2201-05-earthworm.png</span><button type="button" class="g s" data-f="2201-05-earthworm.png">이름 복사</button></li><li><b>75</b><span>2202-01-web7.png</span><button type="button" class="g s" data-f="2202-01-web7.png">이름 복사</button></li><li><b>76</b><span>2202-04-broken-eco.png</span><button type="button" class="g s" data-f="2202-04-broken-eco.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 8</b><span>77 ~ 86번 · 10장</span></summary>
+<textarea readonly rows="5" id="b70">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 77번
+그릴 것: 도로 위를 가로지르는 풀과 나무로 덮인 생태 통로 다리. 사슴 한 마리가 다리를 건너고, 숲 가장자리에 반달가슴곰이 보입니다.
+꼭 지킬 것: 다리 위가 흙과 풀로 덮임 · 도로에는 자동차 한 대
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 78번
+그릴 것: 바닷물이 차올라 집 문턱까지 잠긴 작은 섬마을.
+꼭 지킬 것: 집은 서너 채 · 물은 잔잔함
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 79번
+그릴 것: 뜨거운 해 아래 거북 등처럼 갈라진 마른 땅과 말라 죽은 농작물.
+꼭 지킬 것: 하늘에 구름 없음
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 80번
+그릴 것: 짙은 먹구름 아래 세찬 비가 쏟아져 물이 불어난 도시의 도로.
+꼭 지킬 것: 빗줄기가 굵음 · 사람은 우산을 씀
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 81번
+그릴 것: 바닷속 산호초. 한쪽은 색이 선명하고, 다른 쪽은 하얗게 색이 빠졌습니다.
+꼭 지킬 것: 하얀 쪽과 선명한 쪽이 한 화면에
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 82번
+그릴 것: 같은 땅이 변해 가는 네 칸: 풀과 나무가 있는 초원, 가축이 많아 풀이 듬성듬성한 땅, 풀이 사라진 메마른 땅, 모래 언덕뿐인 사막.
+꼭 지킬 것: 네 칸을 왼쪽에서 오른쪽으로 · 지평선 높이를 같게
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 83번
+그릴 것: 바다에서 수증기가 올라 구름이 되고, 산에 비가 내려 강이 흐르며, 강의 댐과 언덕 위 풍력 발전기가 보이는 풍경.
+꼭 지킬 것: 왼쪽 바다, 오른쪽 산 · 댐은 강 중간에 · 풍력 발전기 날개는 세 개
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 84번
+그릴 것: 지붕에 태양광 패널을 얹은 집의 단면. 방 안에는 선풍기, 켜진 전등, 전기밥솥이 있습니다.
+꼭 지킬 것: 패널은 지붕에 · 가전 세 가지가 모두 보임
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 85번
+그릴 것: 발전소 세 가지 겉모습: 댐이 있는 수력 발전소, 굴뚝에서 연기가 나는 화력 발전소, 둥근 지붕 건물과 냉각탑이 있는 원자력 발전소.
+꼭 지킬 것: 화력만 굴뚝 연기 · 원자력 냉각탑은 수증기(흰색)
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 86번
+그릴 것: 증기를 받아 도는 터빈 날개와 그 축에 이어진 발전기 원통.
+꼭 지킬 것: 터빈과 발전기가 한 축으로 이어짐
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.</textarea><div class="bt"><button type="button" data-c="b70">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>77</b><span>2202-05-eco-bridge.png</span><button type="button" class="g s" data-f="2202-05-eco-bridge.png">이름 복사</button></li><li><b>78</b><span>2203-03-sea-rise.png</span><button type="button" class="g s" data-f="2203-03-sea-rise.png">이름 복사</button></li><li><b>79</b><span>2203-03-drought.png</span><button type="button" class="g s" data-f="2203-03-drought.png">이름 복사</button></li><li><b>80</b><span>2203-03-downpour.png</span><button type="button" class="g s" data-f="2203-03-downpour.png">이름 복사</button></li><li><b>81</b><span>2203-03-bleaching.png</span><button type="button" class="g s" data-f="2203-03-bleaching.png">이름 복사</button></li><li><b>82</b><span>2203-05-desert4.png</span><button type="button" class="g s" data-f="2203-05-desert4.png">이름 복사</button></li><li><b>83</b><span>2204-04-water-wind.png</span><button type="button" class="g s" data-f="2204-04-water-wind.png">이름 복사</button></li><li><b>84</b><span>2204-05-solar-home.png</span><button type="button" class="g s" data-f="2204-05-solar-home.png">이름 복사</button></li><li><b>85</b><span>2205-02-plants3.png</span><button type="button" class="g s" data-f="2205-02-plants3.png">이름 복사</button></li><li><b>86</b><span>2205-02-turbine.png</span><button type="button" class="g s" data-f="2205-02-turbine.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 9</b><span>87 ~ 96번 · 10장</span></summary>
+<textarea readonly rows="5" id="b80">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 87번
+그릴 것: 켜져 있는 백열전구 하나와 발광 다이오드(LED) 전구 하나.
+꼭 지킬 것: 백열전구는 필라멘트가 보임 · LED 는 아래쪽이 불투명
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 88번
+그릴 것: 신재생 에너지 여덟 가지: 태양광 패널, 태양열 집열기, 풍력 발전기, 수력 댐, 지열 발전소(땅에서 김이 오름), 조력 발전 둑, 바이오 연료(옥수수와 연료 통), 수소 연료 전지 자동차.
+꼭 지킬 것: 여덟 개를 두 줄로 · 같은 크기 느낌
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 89번
+그릴 것: 신속 항원 검사 키트 하나와 면봉, 작은 용액 통. 키트의 결과 창은 비어 있습니다.
+꼭 지킬 것: 결과 창에 줄 없음(줄은 나중에 얹음) · 글자 없음
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 90번
+그릴 것: 의료진이 소매를 걷은 사람의 위팔에 예방 주사를 놓고 있습니다.
+꼭 지킬 것: 주사 부위는 위팔 바깥쪽 · 얼굴은 단순하게
+형식: 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.
+
+■ 91번
+그릴 것: 도시의 일상. 버스 정류장에서 카드를 찍고 타는 사람, 스마트폰을 보는 사람, 가게에서 카드로 결제하는 사람, 멀리 큰 건물(데이터 센터).
+꼭 지킬 것: 사람은 서너 명 · 화면과 간판은 빈 면
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 92번
+그릴 것: 위에서 내려다본 도시 도로망. 한 길은 자동차로 꽉 막혀 있고, 다른 길은 한산합니다. 출발점에 자동차 한 대.
+꼭 지킬 것: 막힌 길과 한산한 길이 분명히 구분됨
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 93번
+그릴 것: 거리의 기둥에 달린 감시 카메라가 지나가는 사람들을 내려다보고 있습니다.
+꼭 지킬 것: 사람 얼굴은 보이지 않게 뒷모습
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 94번
+그릴 것: 서로 다르게 생긴 고양이 세 마리와 개 세 마리의 얼굴 사진 느낌 그림 여섯 장.
+꼭 지킬 것: 여섯 마리 모두 생김새가 다름 · 정면 얼굴
+형식: 가로로 긴 16:9 비율. 배경은 순수한 흰색. 각 대상을 서로 겹치지 않게 넉넉히 띄워 격자로 늘어놓습니다(나중에 하나씩 잘라 씁니다).
+
+■ 95번
+그릴 것: 집 안에서 스마트폰을 든 사람. 전등, 에어컨, 로봇 청소기가 있는 거실.
+꼭 지킬 것: 화면은 빈 면
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 96번
+그릴 것: 유리온실 안에서 줄지어 자라는 채소. 천장의 물 뿌리개와 기둥의 작은 감지기, 태블릿을 든 농부.
+꼭 지킬 것: 온실 지붕은 투명
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="b80">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>87</b><span>2205-04-bulbs.png</span><button type="button" class="g s" data-f="2205-04-bulbs.png">이름 복사</button></li><li><b>88</b><span>2205-05-renewables8.png</span><button type="button" class="g s" data-f="2205-05-renewables8.png">이름 복사</button></li><li><b>89</b><span>2301-02-rapid-test.png</span><button type="button" class="g s" data-f="2301-02-rapid-test.png">이름 복사</button></li><li><b>90</b><span>2301-04-vaccine.png</span><button type="button" class="g s" data-f="2301-04-vaccine.png">이름 복사</button></li><li><b>91</b><span>2302-01-data-city.png</span><button type="button" class="g s" data-f="2302-01-data-city.png">이름 복사</button></li><li><b>92</b><span>2302-02-navigation.png</span><button type="button" class="g s" data-f="2302-02-navigation.png">이름 복사</button></li><li><b>93</b><span>2302-03-cctv.png</span><button type="button" class="g s" data-f="2302-03-cctv.png">이름 복사</button></li><li><b>94</b><span>2302-04-cats-dogs.png</span><button type="button" class="g s" data-f="2302-04-cats-dogs.png">이름 복사</button></li><li><b>95</b><span>2302-05-smart-home.png</span><button type="button" class="g s" data-f="2302-05-smart-home.png">이름 복사</button></li><li><b>96</b><span>2302-05-smart-farm.png</span><button type="button" class="g s" data-f="2302-05-smart-farm.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 10</b><span>97 ~ 106번 · 10장</span></summary>
+<textarea readonly rows="5" id="b90">아래 10개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 97번
+그릴 것: 잘 익은 넓은 밀밭과 그 앞의 비료 포대. 멀리 굴뚝 있는 화학 공장.
+꼭 지킬 것: 포대는 빈 면
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 98번
+그릴 것: 둥근 탁자에 둘러앉아 이야기하는 여러 사람(주민, 연구자, 기업인, 청소년).
+꼭 지킬 것: 나이와 옷차림이 서로 다름 · 누구도 화내지 않음
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 99번
+그릴 것: 실험실 책상에서 연구 노트에 기록하는 연구자. 옆에 현미경과 시험관 대.
+꼭 지킬 것: 보안경과 실험복 착용 · 노트는 빈 면
+형식: 가로 4:3 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 100번
+그릴 것: 교실 앞에서 자료를 가리키며 발표하는 학생과 손을 들고 질문하는 다른 학생.
+꼭 지킬 것: 칠판과 자료는 빈 면
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 101번
+그릴 것: 통합과학 1 책의 문을 여는 그림. 밤하늘의 별과 은하 아래, 지구의 산과 바다, 그 앞에 책을 펴고 하늘을 올려다보는 학생의 뒷모습.
+꼭 지킬 것: 위쪽 3분의 1은 제목 자리로 비워 둠 · 차분한 남색 톤
+형식: 세로로 긴 3:4 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 102번
+그릴 것: 통합과학 2 책의 문을 여는 그림. 숲과 강, 풍력 발전기와 태양광 지붕이 있는 마을, 그 앞에 태블릿을 든 학생의 뒷모습.
+꼭 지킬 것: 위쪽 3분의 1은 제목 자리로 비워 둠 · 밝은 연두와 하늘색 톤
+형식: 세로로 긴 3:4 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 103번
+그릴 것: 대단원 「과학의 기초」 문 그림. 책상 위에 자, 초시계, 저울, 그리고 창밖의 별.
+꼭 지킬 것: 오른쪽 절반은 제목 자리로 비워 둠
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 104번
+그릴 것: 대단원 「물질과 규칙성」 문 그림. 우주의 별에서 시작해 원자, 분자로 이어지는 느낌을 별빛과 작은 구슬 무리로.
+꼭 지킬 것: 오른쪽 절반은 제목 자리로 비워 둠
+형식: 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.
+
+■ 105번
+그릴 것: 대단원 「시스템과 상호작용」 문 그림. 우주에서 본 지구 가장자리와 그 위 대기, 바다, 화산섬.
+꼭 지킬 것: 오른쪽 절반은 제목 자리로 비워 둠
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 106번
+그릴 것: 대단원 「변화와 다양성」 문 그림. 지층 절벽에 박힌 화석들과 그 위 숲의 여러 생물.
+꼭 지킬 것: 오른쪽 절반은 제목 자리로 비워 둠
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="b90">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>97</b><span>2303-01-wheat-fertilizer.png</span><button type="button" class="g s" data-f="2303-01-wheat-fertilizer.png">이름 복사</button></li><li><b>98</b><span>2303-02-roundtable.png</span><button type="button" class="g s" data-f="2303-02-roundtable.png">이름 복사</button></li><li><b>99</b><span>2303-03-lab-notes.png</span><button type="button" class="g s" data-f="2303-03-lab-notes.png">이름 복사</button></li><li><b>100</b><span>2303-05-debate.png</span><button type="button" class="g s" data-f="2303-05-debate.png">이름 복사</button></li><li><b>101</b><span>x-cover-1.png</span><button type="button" class="g s" data-f="x-cover-1.png">이름 복사</button></li><li><b>102</b><span>x-cover-2.png</span><button type="button" class="g s" data-f="x-cover-2.png">이름 복사</button></li><li><b>103</b><span>x-unit-1-1.png</span><button type="button" class="g s" data-f="x-unit-1-1.png">이름 복사</button></li><li><b>104</b><span>x-unit-1-2.png</span><button type="button" class="g s" data-f="x-unit-1-2.png">이름 복사</button></li><li><b>105</b><span>x-unit-1-3.png</span><button type="button" class="g s" data-f="x-unit-1-3.png">이름 복사</button></li><li><b>106</b><span>x-unit-2-1.png</span><button type="button" class="g s" data-f="x-unit-2-1.png">이름 복사</button></li></ol></details>
+<details class="bat"><summary><b>묶음 11</b><span>107 ~ 111번 · 5장</span></summary>
+<textarea readonly rows="5" id="b100">아래 5개의 그림을 차례로 만들어 주세요. 그림마다 따로 한 장씩입니다(한 장에 여러 그림을 합치지 마세요). 그림마다 번호를 먼저 말해 주세요.
+
+[모든 그림의 공통 화풍]
+고등학교 과학 교재와 학습 앱에 넣을 삽화입니다. 깔끔한 세미 플랫 일러스트(벡터 느낌)로, 부드러운 단색 면과 아주 옅은 그림자만 씁니다. 색은 차분한 파스텔(크림, 연한 하늘, 연두, 살구)에 짙은 남색(#1B2A4A)과 파랑(#2F5BEA)을 포인트로 씁니다. 외곽선은 없거나 가는 남색 선입니다. 사람은 얼굴이 단순한 한국 중고등학생이나 어른, 평상복 차림입니다. 한 장에 주제 하나만 크게 그리고 여백을 넉넉히 둡니다. 사진풍, 3D 렌더, 과장된 만화 표정, 반짝이 효과, 복잡한 그라데이션은 쓰지 않습니다.
+
+[모든 그림에 넣지 말 것]
+글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).
+
+■ 107번
+그릴 것: 대단원 「환경과 에너지」 문 그림. 숲과 강, 바람에 도는 풍력 발전기, 떠오르는 해.
+꼭 지킬 것: 오른쪽 절반은 제목 자리로 비워 둠
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 108번
+그릴 것: 대단원 「과학과 미래 사회」 문 그림. 미래 도시의 스마트 온실, 로봇 팔, 데이터가 흐르는 느낌의 빛 띠.
+꼭 지킬 것: 오른쪽 절반은 제목 자리로 비워 둠
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 109번
+그릴 것: 고등학교 1학년 교실. 학생들이 과학 수업을 듣고 있고, 창밖으로 봄 햇살이 들어옵니다.
+꼭 지킬 것: 칠판은 빈 면 · 학생은 대여섯 명
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 110번
+그릴 것: 시험장 책상 위의 시험지와 컴퓨터용 사인펜, 수험표, 아날로그 손목시계.
+꼭 지킬 것: 시험지와 수험표는 빈 면
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.
+
+■ 111번
+그릴 것: 한 학생의 뒤로 여러 갈래 길이 펼쳐지고, 각 길 끝에 병원, 연구소, 공장, 법원, 방송국 같은 건물이 작게 보입니다.
+꼭 지킬 것: 문과와 이과를 가리지 않는 여러 길이라는 느낌 · 건물 간판은 빈 면
+형식: 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="b100">이 묶음 요청 글 복사</button></div><ol class="fl"><li><b>107</b><span>x-unit-2-2.png</span><button type="button" class="g s" data-f="x-unit-2-2.png">이름 복사</button></li><li><b>108</b><span>x-unit-2-3.png</span><button type="button" class="g s" data-f="x-unit-2-3.png">이름 복사</button></li><li><b>109</b><span>x-why-class.png</span><button type="button" class="g s" data-f="x-why-class.png">이름 복사</button></li><li><b>110</b><span>x-why-exam.png</span><button type="button" class="g s" data-f="x-why-exam.png">이름 복사</button></li><li><b>111</b><span>x-why-future.png</span><button type="button" class="g s" data-f="x-why-future.png">이름 복사</button></li></ol></details></div>
 <dl class="rule">
 <div><dt>코드로 그리는 것</dt><dd>그래프, 원자 모형, 구조식, 주기율표, 지층·판 단면, 세계 지도처럼 수치와 위치가 정확해야 하는 그림은 지금처럼 코드로 그립니다. 요청 목록에 없습니다.</dd></div>
 <div><dt>받는 그림</dt><dd>장면, 사물, 생물처럼 손으로 그리기 어려웠던 그림 조각입니다. 지금 그림의 버스, 기린, 화산 같은 자리에 들어갑니다.</dd></div>
@@ -62,7 +692,8 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 <div><dt>넣지 말 것</dt><dd>글자, 숫자, 기호, 화살표, 말풍선, 로고, 워터마크, 테두리, 액자는 절대 넣지 않습니다(이름표와 화살표는 나중에 따로 얹습니다).</dd></div>
 </dl>
 <div class="tools"><input id="q" type="search" placeholder="번호, 파일 이름, 낱말로 찾기 (예: 화산)" aria-label="찾기"><span id="cnt"></span></div>
-<article class="card" id="r1"><div class="hd"><b class="no">1</b><div><p class="fn">1304-01-bus-stop.png</p><p class="wh">통합과학 1 · 운동량과 충격량 · 관성</p></div></div>
+<p class="sec">한 장씩 보기</p>
+<article class="card done" id="r1"><div class="hd"><b class="no">1</b><div><p class="fn">1304-01-bus-stop.png <span class="rcv">받음</span></p><p class="wh">통합과학 1 · 운동량과 충격량 · 관성</p></div></div>
 <p class="ds">달리던 시내버스가 갑자기 멈추는 순간. 버스 옆면이 보이고, 창 안에 서 있는 승객 두 명의 몸이 버스가 가던 방향(오른쪽)으로 쏠려 있습니다. 손잡이를 잡고 있습니다.</p><p class="mu"><b>꼭 지킬 것</b> 버스는 오른쪽을 향함 · 승객 몸은 오른쪽(앞)으로 기울어짐 · 바퀴 아래 급정거 느낌은 선 없이 자세로만</p><p class="fm">가로로 긴 16:9 · 배경까지 그린 한 장면</p><details class="cur"><summary>지금 그림 보기</summary><div class="svg"><svg width="600" height="256" viewBox="0 0 600 256" font-family="PC Sans"><defs><marker id="arrB-1304-01" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto"><path d="M0,0 L13,5.5 L0,11 Z" fill="#4053B8"/></marker><marker id="arrY-1304-01" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 Z" fill="#D9930D"/></marker><marker id="axP-1304-01" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="9" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#5B6B77"/></marker></defs>
       <rect width="600" height="256" rx="10" fill="#EAF3FB"/>
       <rect x="0" y="192" width="600" height="64" fill="#8A949E"/>
@@ -122,7 +753,7 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 
 [형식]
 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="p1">그림 도구에 붙일 글 복사</button><button type="button" class="g" data-f="1304-01-bus-stop.png">파일 이름 복사</button></div></article>
-<article class="card" id="r2"><div class="hd"><b class="no">2</b><div><p class="fn">2101-03-mesozoic.png</p><p class="wh">통합과학 2 · 지질시대와 생물의 변천 · 지질시대의 생물</p></div></div>
+<article class="card done" id="r2"><div class="hd"><b class="no">2</b><div><p class="fn">2101-03-mesozoic.png <span class="rcv">받음</span></p><p class="wh">통합과학 2 · 지질시대와 생물의 변천 · 지질시대의 생물</p></div></div>
 <p class="ds">중생대 풍경. 소철과 침엽수가 있는 물가에 목이 긴 초식 공룡 한 마리와 작은 익룡 한 마리, 얕은 바다에는 암모나이트가 보입니다.</p><p class="mu"><b>꼭 지킬 것</b> 꽃 피는 식물(속씨식물)·풀밭·포유류 큰 동물은 그리지 않음 · 암모나이트는 나선형 껍데기</p><p class="fm">가로로 긴 16:9 · 배경까지 그린 한 장면</p><details class="cur"><summary>지금 그림 보기</summary><div class="svg"><svg width="600" height="280" viewBox="0 0 600 280" font-family="PC Sans">
       <defs>
         <linearGradient id="f3sky-2101-03" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6F4"/><stop offset="1" stop-color="#F0F6F9"/></linearGradient>
@@ -253,7 +884,7 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 
 [형식]
 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="p2">그림 도구에 붙일 글 복사</button><button type="button" class="g" data-f="2101-03-mesozoic.png">파일 이름 복사</button></div></article>
-<article class="card" id="r3"><div class="hd"><b class="no">3</b><div><p class="fn">2201-04-fennec.png</p><p class="wh">통합과학 2 · 생태계의 구성과 상호 관계 · 환경이 생물에 미치는 영향</p></div></div>
+<article class="card done" id="r3"><div class="hd"><b class="no">3</b><div><p class="fn">2201-04-fennec.png <span class="rcv">받음</span></p><p class="wh">통합과학 2 · 생태계의 구성과 상호 관계 · 환경이 생물에 미치는 영향</p></div></div>
 <p class="ds">더운 사막 모래 언덕 위의 사막여우 한 마리. 몸에 견주어 귀가 아주 큽니다.</p><p class="mu"><b>꼭 지킬 것</b> 귀가 크고 얇음 · 몸집 작음 · 털은 모래색</p><p class="fm">가로 4:3 · 배경까지 그린 한 장면</p><details class="cur"><summary>지금 그림 보기</summary><div class="svg"><svg width="600" height="232" viewBox="0 0 620 240" font-family="PC Sans">
       <defs>
         <clipPath id="f4clip-2201-04"><rect width="620" height="240" rx="10"/></clipPath>
@@ -405,7 +1036,7 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 
 [형식]
 가로로 긴 16:9 비율. 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만.</textarea><div class="bt"><button type="button" data-c="p4">그림 도구에 붙일 글 복사</button><button type="button" class="g" data-f="1202-01-nebula.png">파일 이름 복사</button></div></article>
-<article class="card" id="r5"><div class="hd"><b class="no">5</b><div><p class="fn">2103-03-silver-tree.png</p><p class="wh">통합과학 2 · 산화와 환원 · 전자의 이동으로 본 산화와 환원</p></div></div>
+<article class="card done" id="r5"><div class="hd"><b class="no">5</b><div><p class="fn">2103-03-silver-tree.png <span class="rcv">받음</span></p><p class="wh">통합과학 2 · 산화와 환원 · 전자의 이동으로 본 산화와 환원</p></div></div>
 <p class="ds">투명한 비커에 담긴 용액에 구리선이 잠겨 있고, 구리선 겉에 은빛 결정이 나뭇가지처럼 자라 있습니다. 용액은 옅은 푸른색입니다.</p><p class="mu"><b>꼭 지킬 것</b> 구리선은 붉은 갈색 · 결정은 은색 · 용액은 옅은 파랑(구리 이온) · 기포 없음</p><p class="fm">가로 4:3 · 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게</p><details class="cur"><summary>지금 그림 보기</summary><div class="svg"><svg width="600" height="242" viewBox="0 0 620 250" font-family="PC Sans"><defs><marker id="arrBG-2103-03" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#2E7A54"/></marker><marker id="arrBK-2103-03" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#5B6B77"/></marker><marker id="arrBO-2103-03" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#C1521E"/></marker><marker id="arrBY-2103-03" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#B4830A"/></marker></defs>
       <defs>
         <linearGradient id="f3bench-2103-03" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8946F"/><stop offset="1" stop-color="#9C7A57"/></linearGradient>
@@ -483,7 +1114,7 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 
 [형식]
 가로 4:3 비율. 배경은 순수한 흰색(#FFFFFF) 한 가지, 바닥 그림자만 옅게.</textarea><div class="bt"><button type="button" data-c="p5">그림 도구에 붙일 글 복사</button><button type="button" class="g" data-f="2103-03-silver-tree.png">파일 이름 복사</button></div></article>
-<article class="card" id="r6"><div class="hd"><b class="no">6</b><div><p class="fn">1101-01-kick.png</p><p class="wh">통합과학 1 · 자연을 재는 눈 — 시간과 공간 · 시간과 공간</p></div></div>
+<article class="card done" id="r6"><div class="hd"><b class="no">6</b><div><p class="fn">1101-01-kick.png <span class="rcv">받음</span></p><p class="wh">통합과학 1 · 자연을 재는 눈 — 시간과 공간 · 시간과 공간</p></div></div>
 <p class="ds">학교 운동장에서 학생이 축구공을 차는 옆모습. 공은 발을 떠나 공중에 떠 있고, 멀리 오른쪽에 골대가 있습니다.</p><p class="mu"><b>꼭 지킬 것</b> 사람은 왼쪽, 골대는 오른쪽 · 공은 하나</p><p class="fm">가로로 긴 16:9 · 배경까지 그린 한 장면</p><details class="cur"><summary>지금 그림 보기</summary><div class="svg"><svg width="600" height="250" viewBox="0 0 600 250" font-family="PC Sans"><defs><marker id="axP-1101-01" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="9" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#5B6B77"/></marker></defs>
       <defs>
         <linearGradient id="g1sky-1101-01" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6ECF8"/><stop offset="1" stop-color="#F3F8FB"/></linearGradient>
@@ -542,7 +1173,7 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 
 [형식]
 가로로 긴 16:9 비율. 배경까지 그린 한 장면. 하늘과 땅은 단순한 면으로.</textarea><div class="bt"><button type="button" data-c="p6">그림 도구에 붙일 글 복사</button><button type="button" class="g" data-f="1101-01-kick.png">파일 이름 복사</button></div></article>
-<article class="card" id="r7"><div class="hd"><b class="no">7</b><div><p class="fn">1101-04-earth-moon.png</p><p class="wh">통합과학 1 · 자연을 재는 눈 — 시간과 공간 · 1 m의 현대적 정의</p></div></div>
+<article class="card done" id="r7"><div class="hd"><b class="no">7</b><div><p class="fn">1101-04-earth-moon.png <span class="rcv">받음</span></p><p class="wh">통합과학 1 · 자연을 재는 눈 — 시간과 공간 · 1 m의 현대적 정의</p></div></div>
 <p class="ds">왼쪽에 지구, 오른쪽에 달. 둘 사이에 넓은 빈 우주가 있습니다.</p><p class="mu"><b>꼭 지킬 것</b> 지구가 달보다 뚜렷이 큼(지름 약 4배) · 달은 회색, 표면에 크레이터</p><p class="fm">가로로 긴 16:9 · 배경은 짙은 남색 우주(#0E1A38), 작은 별 몇 개만</p><details class="cur"><summary>지금 그림 보기</summary><div class="svg"><svg width="600" height="258" viewBox="0 0 600 258" font-family="PC Sans">
       <defs>
         <linearGradient id="g4sky-1101-04" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1430"/><stop offset="1" stop-color="#25406A"/></linearGradient>
@@ -7671,8 +8302,8 @@ function copy(t,b,label){function ok(){b.classList.add('ok');b.textContent='복�
   try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
   function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='길게 눌러 직접 복사해 주세요'}a.remove()}}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c)copy(document.getElementById(b.dataset.c).value,b,'그림 도구에 붙일 글 복사');
-  else if(b.dataset.f)copy(b.dataset.f,b,'파일 이름 복사')});
+  if(b.dataset.c)copy(document.getElementById(b.dataset.c).value,b,b.dataset.c.charAt(0)==='b'?'이 묶음 요청 글 복사':'그림 도구에 붙일 글 복사');
+  else if(b.dataset.f)copy(b.dataset.f,b,b.classList.contains('s')?'이름 복사':'파일 이름 복사')});
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),cnt=document.getElementById('cnt');
 function filt(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var s=!v||c.textContent.toLowerCase().indexOf(v)>=0||c.querySelector('.no').textContent===v;c.hidden=!s;if(s)n++});cnt.textContent=n+'장'}
 q.addEventListener('input',filt);filt();
