@@ -183,14 +183,14 @@ F = page('그림으로 수업하기', '열은 어디에서 어디로 가는가',
 <div><span class="lv">여는 질문</span><span class="q">불이 없는데 왜 뜨거워질까?</span>열은 불에서만 나오는 것이 아니다. 물질이 다른 물질로 바뀌는 화학 변화에서도 열이 드나든다.</div>
 <div><span class="lv">핵심 질문</span><span class="q">열은 어디에서 어디로 갔을까?</span>반응이 일어난 아래 칸에서 <b>주위</b>(둘레에 있는 음식)로 갔다. 주위의 온도를 높이면 발열 반응이다.</div>
 <div><span class="lv">더 생각하기</span><span class="q">손난로와 무엇이 같고 다를까?</span>둘 다 발열 반응이다. 손난로는 철이 산소와 결합하는 <b>산화</b>(녹스는 것과 같은 반응)가 천천히 일어나 오래 따뜻하다.</div></div>
-<div style="border-top:0.2mm solid var(--line); padding-top:4mm;"><h3 class="sh" style="margin:0 0 3mm;"><span class="k" style="background:{BLUE}">흡열</span>실험으로 확인하기 — 플라스크에 얼어붙는 나무판</h3>
+<div style="border-top:0.2mm solid var(--line); padding-top:4mm;"><h3 class="sh" style="margin:0 0 3mm;"><span class="k" style="background:{BLUE}">흡열</span>교과서 실험 읽기 — 플라스크에 얼어붙는 나무판</h3>
 <div class="poe" style="grid-template-columns:1fr 64mm; align-items:center;"><div>
-<div class="st"><span class="t">준비</span><span>나무판에 물을 몇 방울 떨어뜨리고 그 위에 삼각 플라스크를 올린다. 플라스크에 두 가지 가루(<b>수산화 바륨</b>, <b>염화 암모늄</b>)를 넣고 섞는다.</span></div>
-<div class="st"><span class="t">예상</span><span>플라스크를 들면 나무판은 어떻게 될까? 내 생각을 먼저 적어 보자.<div class="wl"></div><div class="wl"></div></span></div>
-<div class="st"><span class="t">관찰</span><span>플라스크 겉이 하얗게 얼고, <b>나무판이 플라스크에 붙어서 같이 들린다</b>.</span></div>
-<div class="st" style="margin-bottom:0;"><span class="t">설명</span><span>두 가루가 반응하면서 <b>주위의 열을 흡수</b>했다(빨아들였다). 플라스크 밑의 물이 열을 빼앗겨 얼어붙은 것이다. 주위의 온도를 낮추는 이런 반응이 <b>흡열 반응</b>이다.</span></div>
+<div class="st"><span class="t">과정</span><span>나무판에 물을 몇 방울 떨어뜨리고 그 위에 삼각 플라스크를 올린다. 플라스크에 두 가지 가루(<b>수산화 바륨</b>, <b>염화 암모늄</b>)를 넣고 섞는다.</span></div>
+<div class="st"><span class="t">결과</span><span>플라스크 겉이 하얗게 얼고, 플라스크를 들면 <b>나무판이 붙어서 같이 들린다</b>.</span></div>
+<div class="st"><span class="t">해석</span><span>두 가루가 반응하면서 <b>주위의 열을 흡수</b>했다(빨아들였다). 플라스크 밑의 물이 열을 빼앗겨 얼어붙은 것이다. 주위의 온도를 낮추는 이런 반응이 <b>흡열 반응</b>이다.</span></div>
+<div class="st" style="margin-bottom:0;"><span class="t" style="background:var(--point)">시험</span><span>「나무판이 얼어붙은 까닭」을 묻는다. <b>반응이 주위의 열을 흡수</b>하여 <b>주위의 온도가 내려갔다</b>는 두 가지를 모두 써야 한다. 「반응이 열을 방출했다」로 바꾼 선지는 틀린 것이다.</span></div>
 </div><div><figure class="pic">{fig(IMG['flask'], ovF, 64, '0 10 400 270')}</figure>
-<p style="font-size:8pt; color:var(--sub); margin-top:1.4mm; line-height:1.45; word-break:keep-all;">코를 찌르는 기체(암모니아)가 나오니 창문을 열고 선생님과 함께 한다.</p></div></div></div>
+<p style="font-size:8pt; color:var(--sub); margin-top:1.4mm; line-height:1.45; word-break:keep-all; text-align:center;">교과서에 실린 시범 실험의 한 장면</p></div></div></div>
 <div class="two"><div class="box"><b class="h">판서 한 줄</b>열을 방출하면 발열, 열을 흡수하면 흡열. <b>주위의 온도</b>가 올라갔는지 내려갔는지로 판정한다.</div>
 <div class="box"><b class="h">빈칸으로 정리</b>발열 도시락은 열을 (　　　)하는 발열 반응이고, 나무판 실험은 열을 (　　　)하는 흡열 반응이다.<br><span class="ans">정답 방출, 흡수</span></div></div></div>""")
 
