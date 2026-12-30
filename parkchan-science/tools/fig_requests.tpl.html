@@ -50,8 +50,8 @@ button.ok{background:#0A7A4B;color:#fff;border-color:#0A7A4B}
 <h1>그림 요청 {{N}}장</h1>
 <p class="lead">박찬 통합과학 교재와 앱에 넣을 그림입니다. 이름표와 화살표, 숫자는 제가 나중에 얹으니 그림에는 글자가 없어야 합니다.</p>
 <div class="how"><h2>만드는 순서</h2><ul>
-<li><i>1</i><span><b>1 ~ 5번만 먼저</b> 만들어 이 대화에 올려 주세요. 화풍이 마음에 드는지 같이 보고 나머지를 이어 갑니다.</span></li>
-<li><i>2</i><span>카드의 <b>「GPT 에 붙일 글 복사」</b>를 눌러 ChatGPT 에 붙여 넣습니다. 그림 한 장에 대화 한 번입니다.</span></li>
+<li><i>1</i><span><b>1 ~ 5번만 먼저</b> 만들어 이 대화에 올려 주세요. 화풍이 마음에 드는지 같이 보고 나머지를 이어 갑니다. (1 ~ 3번은 받았습니다)</span></li>
+<li><i>2</i><span>카드의 <b>「그림 도구에 붙일 글 복사」</b>를 눌러 Gemini(또는 쓰시는 그림 도구)에 붙여 넣습니다. 그림 한 장에 대화 한 번입니다. 구석에 찍히는 작은 별 표시는 제가 지웁니다.</span></li>
 <li><i>3</i><span>받은 그림은 <b>「파일 이름 복사」</b>로 복사한 이름으로 저장합니다. 이름이 맞아야 제가 자리를 찾습니다.</span></li>
 <li><i>4</i><span>열 장쯤 모일 때마다 이 대화에 올려 주세요. 제가 과학 사실을 확인하고, 다시 만들 것은 번호로 알려 드립니다.</span></li>
 </ul></div>
@@ -69,7 +69,7 @@ function copy(t,b,label){function ok(){b.classList.add('ok');b.textContent='복�
   try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
   function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='길게 눌러 직접 복사해 주세요'}a.remove()}}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c)copy(document.getElementById(b.dataset.c).value,b,'GPT 에 붙일 글 복사');
+  if(b.dataset.c)copy(document.getElementById(b.dataset.c).value,b,'그림 도구에 붙일 글 복사');
   else if(b.dataset.f)copy(b.dataset.f,b,'파일 이름 복사')});
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),cnt=document.getElementById('cnt');
 function filt(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var s=!v||c.textContent.toLowerCase().indexOf(v)>=0||c.querySelector('.no').textContent===v;c.hidden=!s;if(s)n++});cnt.textContent=n+'장'}

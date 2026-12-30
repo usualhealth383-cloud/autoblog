@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const path = require('path');
 const out = process.argv[2] || '/tmp';
 const BASE = process.env.BASE || '';  // 예: BASE=http://127.0.0.1:8799 (node deploy/serve.mjs) — 공개 판과 같은 주소 방식으로 검사. 없으면 미리보기 판(dist-preview, #주소)
 const R = v => v === 'home' ? '/' : '/' + v.replace(/^(post|notice)-/, '$1/');
-const VIEWS = ['home', 'classes', 'timetable', 'notice', 'stories', 'about', 'map', 'post-mid', 'post-h1p', 'post-h3', 'post-graph', 'post-diff'];
+const VIEWS = ['home', 'classes', 'timetable', 'guide', 'notice', 'stories', 'about', 'map', 'post-mid', 'post-h1p', 'post-h3', 'post-graph', 'post-diff'];
 (async () => {
   const b = await chromium.launch(); let fail = 0; const bad = m => { fail++; console.log('  ✗', m); };
   for (const w of [1280, 768, 390, 360]) {
@@ -24,7 +24,7 @@ const VIEWS = ['home', 'classes', 'timetable', 'notice', 'stories', 'about', 'ma
           if (q.width && (q.right > W + 1 || q.left < -1)) over.push(el.tagName + '.' + el.className);
           if (el.children.length === 0 && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline') clip.push(el.textContent.slice(0, 16)); });
         document.querySelectorAll('.main a, .main button, .main summary, .nv, .tel').forEach(el => { if (!vis(el)) return; const q = el.getBoundingClientRect();
-          if (q.height && q.height < 40 && !el.closest('.post p, .post td, .row h2, .info')) small.push(el.textContent.trim().slice(0, 12) + ':' + Math.round(q.height)); });
+          if (q.height && q.height < 40 && !el.closest('.post p, .post td, .row h2, .info, .srcs li')) small.push(el.textContent.trim().slice(0, 12) + ':' + Math.round(q.height)); });
         document.querySelectorAll('.view.on img').forEach(i => { if (!i.naturalWidth) img.push(i.getAttribute('src')); });
         const on = document.querySelectorAll('.view.on'), nv = document.querySelectorAll('.nv.on');
         return { sw: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight, over, clip, small, img, views: on.length, id: on[0] && on[0].id, nav: nv.length,

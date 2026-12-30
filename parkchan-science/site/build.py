@@ -30,7 +30,8 @@ WEEK = [('월', []), ('화', [('오후 5시 30분', '고1 예비반', '기존 �
 MENU = [('', [('home', 'home', '홈', '')]),
         ('수업', [('classes', 'list', '반 안내', '학년별 반과 수업 시간입니다. 반 이름을 누르면 안내 글이 열립니다.'),
                   ('timetable', 'cal', '강의 시간표', '요일별 수업 시간입니다.')]),
-        ('소식', [('notice', 'bell', '공지사항', '개강 · 모집 · 휴강 소식을 알려 드립니다.'),
+        ('소식', [('guide', 'compass', '통합과학 안내', '누가 공부하고, 어느 시험에 쓰이고, 왜 중요한지 정리했습니다.'),
+                  ('notice', 'bell', '공지사항', '개강 · 모집 · 휴강 소식을 알려 드립니다.'),
                   ('stories', 'book', '통합과학 이야기', '학부모님들이 자주 물으시는 것을 글로 풀었습니다.')]),
         ('학원', [('about', 'user', '원장 인사말', ''), ('map', 'pin', '오시는 길 · 상담', '')])]
 ICON = {'home': '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
@@ -38,6 +39,7 @@ ICON = {'home': '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1
         'cal': '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
         'bell': '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
         'book': '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+        'compass': '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
         'user': '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 3.6-6 7-6s6 2 7 6"/>',
         'pin': '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
         'tel': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
@@ -78,6 +80,7 @@ def v_home():
 <p class="hint" id="hint">학년을 누르면 맞는 반과 수업 시간이 나옵니다. 한 번 더 누르면 닫힙니다.</p>
 <div class="answer" id="answer" hidden aria-live="polite"></div>
 <a class="jump" href="#classes">모든 반 한눈에 보기{ic("go")}</a>
+<a class="why" href="#guide"><span><b>통합과학, 누가 · 언제 · 왜</b><small>2028학년도 수능부터 모든 수험생이 치르는 과목입니다</small></span>{ic("go")}</a>
 <div class="blk"><div class="bh"><h2>공지사항</h2><a href="#notice">모두 보기</a></div>{nl}</div>
 </section>'''
 
@@ -107,6 +110,32 @@ def v_notice():
     top = ''.join(f'<article class="feat" id="notice-{n["id"]}"><p class="chips"><span class="chip hot">중요</span><span class="chip">{e(n.get("tag", "공지"))}</span><time>{dot(n["date"])}</time></p><h2>{e(n["title"])}</h2>{nbody(n)}</article>' for n in pins)
     rows = ''.join(f'<details class="ntc" id="notice-{n["id"]}"><summary><span><span class="chip">{e(n.get("tag", "공지"))}</span><b>{e(n["title"])}</b><small>{dot(n["date"])}</small></span><i aria-hidden="true"></i></summary><div class="nb">{nbody(n)}</div></details>' for n in notices if not n.get('pin'))
     return vopen('notice') + top + f'<div class="ntcs">{rows}</div>{CALL}</section>'
+
+# 통합과학 안내 — 사실은 parkchan-science/docs/19(공식 고지 점검)에서 확인된 것만. 숫자를 고치면 SRC 도 같이 본다.
+GUIDE_WHO = [('고등학교 1학년', '모든 학생이 배웁니다', '통합과학 1 · 2 는 2022 개정 교육과정의 공통 과목입니다.'),
+             ('수능을 보는 학생', '문과 · 이과 구분 없이 모두 치릅니다', '2028학년도 수능부터 선택 과목이 없어지고, 탐구 영역은 통합사회 · 통합과학을 함께 봅니다. 2025년에 고1이 된 학생부터입니다.'),
+             ('지금 중학교 3학년', '고1이 되면 바로 만나는 과목입니다', '지금 발표된 기준으로는 이 학생들이 치를 수능도 같은 체제입니다.')]
+GUIDE_WHEN = [('고1 내신', '중간고사 · 기말고사', '원점수, 성취도(A ~ E), 석차 5등급이 함께 기록됩니다. 2025년 고1부터 5등급제입니다.'),
+              ('전국연합학력평가', '고1 6 · 9 · 10월, 고2 3 · 6 · 9 · 10월', '고2 학력평가에는 2026년 3월에 처음 나왔습니다. 통합과학 1 · 2 전 범위, 25문항 40분입니다.'),
+              ('대학수학능력시험', '2028학년도부터 (첫 시험 2027년 11월 18일)', '통합과학 1 · 2 전 범위, 25문항 40분, 배점 1.5 · 2 · 2.5점, 상대평가 9등급입니다.')]
+GUIDE_WHY = [('고1 첫 내신의 큰 과목입니다', '통합과학 1 · 2 는 각각 4학점인 공통 과목이고, 석차 등급이 나옵니다.'),
+             ('고1에 배운 내용이 그대로 수능 범위입니다', '수능 범위가 통합과학 1 · 2 전부입니다. 고1 때 제대로 공부해 두면 고3 준비가 한결 수월합니다.'),
+             ('외워서는 풀기 어렵습니다', '평가원 예시 문항에는 물리, 화학, 생명과학, 지구과학을 엮은 문제와 실험 · 자료를 해석하는 문제가 많습니다.'),
+             ('고2 선택 과목의 바탕입니다', '통합과학이 탄탄하면 고2에 배우는 과학 선택 과목도 수월합니다.')]
+GUIDE_SRC = [('교육부 2028 대입 개편 확정안 (2023. 12. 27.)', 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=97380&lev=0&m=020402'),
+             ('교육부 · 평가원 2028 수능 시험 체제 발표 (2025. 1. 20.)', 'https://www.korea.kr/news/policyNewsView.do?newsId=148938778'),
+             ('평가원 2028학년도 수능 예시 문항 안내 (2025. 4.)', ''), ('2022 개정 과학과 교육과정 (교육부 고시 제2022-33호)', '')]
+def v_guide():
+    def rows(items): return '<dl class="gd">' + ''.join(f'<div><dt>{e(a)}</dt><dd><b>{e(b)}</b><span>{e(c)}</span></dd></div>' for a, b, c in items) + '</dl>'
+    why = '<ol class="pts">' + ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in GUIDE_WHY) + '</ol>'
+    src = ''.join(f'<li>{f"""<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>""" if u else e(t)}</li>' for t, u in GUIDE_SRC)
+    return (vopen('guide') + '<p class="glead">통합과학은 이제 고1 한 해로 끝나지 않고 <b>고3 수능까지 이어지는 과목</b>입니다.</p>'
+            '<div class="nums"><div><b>25<small>문항</small></b><span>수능 문항 수</span></div><div><b>40<small>분</small></b><span>수능 시험 시간</span></div><div><b>50<small>점</small></b><span>만점</span></div></div>'
+            f'<h2 class="gh" id="g-who">누가 공부하나요</h2>{rows(GUIDE_WHO)}'
+            f'<h2 class="gh" id="g-when">어느 시험에 쓰이나요</h2>{rows(GUIDE_WHEN)}'
+            f'<h2 class="gh" id="g-why">왜 중요한가요</h2>{why}'
+            f'<details class="srcs"><summary>근거 자료</summary><ul>{src}</ul><p>2026년 12월에 확인한 내용입니다. 수능 시행 기본 계획은 2027년 3월에 다시 공고됩니다.</p></details>'
+            f'<div class="btns">{CALL}<a class="ghost" href="#classes">학년별 반 보기</a></div></section>')
 
 def v_stories():
     cards = ''.join(f'<a class="story" href="#post-{p["id"]}"><span><b>{e(p["title"])}</b><em>{e(p["lead"])}</em><small>{dot(p["date"])}</small></span>{ic("go")}</a>' for p in posts if p['kind'] == 'story')
@@ -175,7 +204,7 @@ def v_map():
 <dl class="info"><div><dt>주소</dt><dd>대구 달서구 조암로 25 그루타워 501호</dd></div><div><dt>상담 전화</dt><dd><a href="{TELH}">{TEL}</a></dd></div><div><dt>상담 시간</dt><dd>매일 오후 2시 ~ 오후 10시</dd></div></dl>
 <div class="btns">{CALL}<a class="ghost" href="{NMAP}" target="_blank" rel="noopener">네이버 지도로 보기</a></div></section>'''
 
-views = v_home() + v_classes() + v_timetable() + v_notice() + v_stories() + v_about() + v_map() + ''.join(v_post(p) for p in posts if p['kind'] != 'about')
+views = v_home() + v_classes() + v_timetable() + v_guide() + v_notice() + v_stories() + v_about() + v_map() + ''.join(v_post(p) for p in posts if p['kind'] != 'about')
 
 # ── 주소 · 검색 정보 ───────────────────────────────────────────────
 # 공개 판(dist)은 화면마다 진짜 주소(/classes, /post/mid)를 갖고, 미리보기 판(--hash → dist-preview)은 #이름 을 쓴다.
@@ -193,6 +222,7 @@ BASE_DESC = '대구 월성동 박찬 통합과학 학원. 원장이 모든 반�
 META = {'home': (f'{NAME} · 대구 월성동 과학학원', BASE_DESC),
         'classes': (f'반 안내 · {NAME}', '학년별 반과 수업 시간. 중등부 겨울 특강반, 고1 예비반(현 중3), 고3 수능 준비반(현 고2).'),
         'timetable': (f'강의 시간표 · {NAME}', '요일별 수업 시간표. 중등부 겨울 특강반, 고1 예비반, 고3 수능 준비반.'),
+        'guide': (f'통합과학, 누가 · 언제 · 왜 · {NAME}', '통합과학은 고1 모든 학생이 배우고, 2028학년도 수능부터 문과 · 이과 구분 없이 모두 치르는 과목입니다. 내신 · 학력평가 · 수능에서 어떻게 쓰이는지 정리했습니다.'),
         'notice': (f'공지사항 · {NAME}', '개강 · 모집 · 예정강의 · 교습비 안내.'),
         'stories': (f'통합과학 이야기 · {NAME}', '학부모님들이 자주 물으시는 것을 글로 풀었습니다. 통합과학과 중학교 과학의 차이, 그래프 문제 읽는 법.'),
         'about': (f'원장 인사말 · {NAME}', cut(plain(P['about']['body'][0]['h']) + ' ' + plain(P['about']['body'][2]['h']))),

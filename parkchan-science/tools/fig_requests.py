@@ -151,7 +151,7 @@ for n, (cid, slug, bg, ratio, desc, must) in enumerate(R, 1):
     prompt = (f'[공통 화풍]\n{STYLE}\n\n[그릴 것]\n{desc}\n\n[꼭 지킬 것]\n{must}\n\n[넣지 말 것]\n{NO}\n\n[형식]\n{RAT[ratio]} 비율. {BG[bg]}')
     cards.append(f'''<article class="card" id="r{n}"><div class="hd"><b class="no">{n}</b><div><p class="fn">{fn}</p><p class="wh">{e(where)}</p></div></div>
 <p class="ds">{e(desc)}</p><p class="mu"><b>꼭 지킬 것</b> {e(must)}</p><p class="fm">{RAT[ratio]} · {e(BG[bg].split('.')[0])}</p>{cur}
-<textarea readonly rows="6" id="p{n}">{e(prompt)}</textarea><div class="bt"><button type="button" data-c="p{n}">GPT 에 붙일 글 복사</button><button type="button" class="g" data-f="{fn}">파일 이름 복사</button></div></article>''')
+<textarea readonly rows="6" id="p{n}">{e(prompt)}</textarea><div class="bt"><button type="button" data-c="p{n}">그림 도구에 붙일 글 복사</button><button type="button" class="g" data-f="{fn}">파일 이름 복사</button></div></article>''')
 page = (ROOT / 'tools' / 'fig_requests.tpl.html').read_text(encoding='utf-8').replace('{{N}}', str(len(R))).replace('{{STYLE}}', e(STYLE)).replace('{{NO}}', e(NO)).replace('{{CARDS}}', '\n'.join(cards))
 OUT.mkdir(parents=True, exist_ok=True); (OUT / 'index.html').write_text(page, encoding='utf-8')
 (OUT / '목록.tsv').write_text('번호\t파일 이름\t들어갈 곳\t그릴 것\t꼭 지킬 것\n' + '\n'.join(f'{n}\t{(cid + "-" if cid else "x-") + slug}.png\t{cid}\t{d}\t{m}' for n, (cid, slug, _b, _r, d, m) in enumerate(R, 1)) + '\n', encoding='utf-8')

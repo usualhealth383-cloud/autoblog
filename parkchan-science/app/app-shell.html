@@ -1332,6 +1332,11 @@ button.pill::before,.notice button::before,.mini::before,.chipbar button::before
 .sheet .grab{width:38px;height:4px;border-radius:var(--r-pill);background:var(--line);margin:0 auto 16px}
 .sheet h3{font-size:var(--t-h2);font-weight:900;margin-bottom:6px}
 .sheet p{font-size:var(--t-small);color:var(--body);line-height:1.7;margin-bottom:14px}
+.sheet p.whyh{margin:18px 0 2px;font-size:var(--t-cap);font-weight:700;color:var(--brand-dark)}
+.whyb{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.whyb .k{display:block;font-size:var(--t-cap);font-weight:700;color:var(--muted)}
+.whyb b{display:block;font-size:var(--t-body);font-weight:700;color:var(--ink);line-height:1.5}
+.whyb .d{display:block;font-size:var(--t-small);color:var(--body);line-height:1.6}
 .sheet .f{display:flex;gap:8px;margin-bottom:12px}
 .sheet input.big{flex:1;border:1.5px solid var(--line);border-radius:var(--r-m);padding:13px 14px;font-size:var(--t-h1);font-weight:900;letter-spacing:.3em;text-align:center;font-family:inherit;background:var(--paper);color:var(--ink);min-width:0}
 .sheet input:focus{outline:2px solid var(--u);outline-offset:-2px}
@@ -3062,6 +3067,7 @@ function renderAuth(){
       <div class="or">또는</div>
       <button class="btn ghost" id="goGuest">가입 없이 둘러보기 · 최근 ${FREE_DAYS}일치 무료</button>
       <p class="fine">학원 코드를 넣으면 전 범위와 출석·공지가 열려요.</p>
+      <p class="fine legalrow"><button class="linkbtn" id="openWhy">통합과학은 누가, 언제, 왜 공부하나요?</button></p>
       <p class="fine legalrow"><button class="linkbtn" data-legal="terms">이용약관</button> · <button class="linkbtn" data-legal="privacy">개인정보처리방침</button></p>
     </div>`;
   if (authMode==='login') v.innerHTML = `
@@ -3916,6 +3922,21 @@ function careAsk(){ return new Promise(res => { askDone && askDone(false);
   el.onclick = e => { if (e.target.closest('a.hc')) return; e.stopPropagation(); const id = e.target.closest('button')?.id || e.target.id;
     if (id === 'carePost') askDone(true); else if (id === 'careWait' || id === 'askBg') askDone(false); };
   setTimeout(() => document.getElementById('careWait')?.focus(), 30); }); }
+/* 통합과학, 누가 · 언제 · 왜 (2026-12-30 현욱님) — 사실은 docs/19(공식 고지 점검)에서 확인된 것만. 숫자를 고치면 교재 첫머리(front.html p.3)·홈페이지(site/build.py GUIDE_*)도 같이 고친다 */
+function openWhy(){ const r = (k, t, d) => `<div class="whyb"><span class="k">${k}</span><b>${t}</b><span class="d">${d}</span></div>`;
+  openSheet(`<h3>통합과학, 누가 · 언제 · 왜</h3><p>통합과학은 고1 한 해로 끝나지 않아요. 고3 수능까지 이어지는 과목이에요.</p>
+  <p class="whyh">누가 공부하나요</p>
+  ${r('고등학교 1학년', '모든 학생이 배워요', '통합과학 1 · 2 는 공통 과목이에요.')}
+  ${r('수능을 보는 학생', '문과 · 이과 구분 없이 모두 치러요', '2028학년도 수능부터 선택 과목이 없어져요. 2025년에 고1이 된 학생부터예요.')}
+  <p class="whyh">어느 시험에 쓰이나요</p>
+  ${r('고1 내신', '중간고사 · 기말고사', '원점수, 성취도, 석차 5등급이 함께 기록돼요.')}
+  ${r('학력평가', '고1 6 · 9 · 10월, 고2 3 · 6 · 9 · 10월', '고2 학력평가는 통합과학 1 · 2 전 범위예요.')}
+  ${r('수능', '2028학년도부터', '첫 시험은 2027년 11월 18일이에요. 25문항 · 40분 · 50점 만점이에요.')}
+  <p class="whyh">왜 중요한가요</p>
+  ${r('범위', '고1에 배운 내용이 그대로 수능 범위예요', '지금 한 개념씩 쌓아 두면 고3 준비가 한결 수월해요.')}
+  ${r('문제', '외워서는 풀기 어려워요', '과목을 엮은 문제와 실험 · 자료를 해석하는 문제가 많아요.')}
+  <p class="fine" style="text-align:left;padding:8px 0 12px">근거: 교육부 2028 대입 개편 확정안(2023. 12. 27.) · 교육부와 한국교육과정평가원 발표(2025. 1. 20.) · 2028학년도 수능 예시 문항 안내(2025. 4.)</p>
+  <button class="btn ghost" id="sheetClose">닫기</button>`); }
 function openHelp(){ openSheet(`<h3>마음이 힘들 때</h3><p>공부가 버겁거나, 사람 때문에 힘들거나, 그냥 다 싫은 날이 있습니다. 그럴 때 기댈 수 있는 곳입니다. 전화하면 바로 연결되고, 비밀은 지켜집니다.</p>
   ${helpCards()}<p class="fine" style="text-align:left;padding:4px 0 12px">원장님께 직접 이야기해도 좋습니다.</p><button class="btn ghost" id="sheetClose">닫기</button>`); }
 function piiCheck(text){
@@ -5286,6 +5307,7 @@ function renderMe(){
     ${ACC && ACC.role!=='owner' && !a ? `<button class="setrow go" id="goPlans"><span class="l">이용권<small>${hasPass()?`${kdate(ACC.passUntil)}까지 · 연장하기`:'전 범위 열기 · 이용권 코드 등록'}</small></span><span class="v"></span></button>` : ''}
     ${ACC && ACC.role !== 'parent' ? `<button class="setrow go" id="nickOpen"><span class="l">이야기 닉네임<small>${ACC.nick ? esc(ACC.nick) : '아직 정하지 않았어요 · 글을 쓰려면 필요해요'}</small></span><span class="v"></span></button>` : ''}
     ${ACC && !isOwner() ? `<button class="setrow go" id="blockOpen"><span class="l">차단한 사용자<small>${(S.blocked||[]).length}명 · 이야기에서 보이지 않아요</small></span><span class="v"></span></button>` : ''}
+    <button class="setrow go" id="goWhy"><span class="l">통합과학, 누가 · 언제 · 왜<small>고1 내신부터 2028학년도 수능까지</small></span><span class="v"></span></button>
     <button class="setrow go" id="goHelp"><span class="l">마음이 힘들 때<small>24시간 상담 109 · 청소년 상담 1388</small></span><span class="v"></span></button>
     ${ACC && ACC.role === 'parent' ? `<button class="setrow go" data-go="parent"><span class="l">자녀 화면<small>출석·진도·공지·이번 주 요약</small></span><span class="v"></span></button>` : `<button class="setrow go" id="goNoteMe"><span class="l">공부 노트 · 달력<small>${liveNotes().length ? `노트 ${liveNotes().length}개 · 나만 봐요` : '오늘 공부한 내용을 정리하는 나만의 메모장'}</small></span><span class="v"></span></button>
     <button class="setrow go" id="goStats"><span class="l">학습 통계<small>이번 주 ${weekCount(S.days)}일 · 공부한 개념 ${S.done.length}/${CONCEPTS.length} · 정답률 ${S.stats.a?Math.round(S.stats.c/S.stats.a*100):0}%(모든 답 기준)</small></span><span class="v"></span></button>`}
@@ -6295,6 +6317,7 @@ document.addEventListener('click', async e => {
   const T = sel => e.target.closest(sel);
   if (T('#sheetBg') && !T('.sheet')){ closeSheet(); return; }
   if (T('#sheetClose')){ closeSheet(); return; }
+  if (T('#openWhy') || T('#goWhy')){ openWhy(); return; }
   if (T('#openHelp') || T('#goHelp')){ openHelp(); return; }
   if (T('#enResume')){ maybeEnroll(); return; }
   if (T('#enLater')){ closeSheet(); toast('내 정보에서 이어서 신청할 수 있어요'); if (view === 'me') renderMe(); return; }
