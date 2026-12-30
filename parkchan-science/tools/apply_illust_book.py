@@ -14,11 +14,26 @@ D = {
     '발열의 기술 — 손난로와 발열 도시락은 모두 열을 방출하는 반응을 이용한다'),
  ('book2/chapter-2105', '4'): (43, [('2105-04-cold-pack', '냉각 팩은 질산 암모늄이 녹으며 열을 흡수한다'), ('2105-04-bread-oven', '빵 반죽 속 탄산수소 나트륨이 열을 흡수하며 분해된다')],
     '흡열의 기술 — 냉각 팩(용해)과 빵 굽기(열분해)는 모두 열을 흡수하는 변화를 이용한다'),
+ ('book2/chapter-2101', '4'): (57, [('2101-04-volcano-mass', '고생대 말의 대규모 화산 활동', '대규모 화산 활동으로 기후가 급격히 변하고 바다의 산소가 부족해져, 지질시대에서 가장 큰 규모의 멸종이 일어났다.'), ('2101-04-asteroid', '중생대 말의 소행성 충돌', '소행성 충돌로 먼지가 햇빛을 가려 광합성이 멈추고 먹이 사슬이 무너져, 공룡을 비롯한 많은 생물이 멸종하였다.')],
+    '두 번의 대멸종 — 고생대 말에는 대규모 화산 활동이, 중생대 말에는 소행성 충돌이 환경을 급격히 바꾸었다'),
+ ('book2/chapter-2102', '2'): (59, [('2102-02-giraffes', '목 길이가 서로 다른 기린 무리', '기린 무리에는 처음부터 목 길이가 서로 다른 변이가 있다. 목이 긴 기린이 높은 곳의 잎을 먹기에 유리하여 더 많이 살아남고 자손을 남긴다. 이 과정이 여러 세대에 걸쳐 되풀이되어 집단이 변한다.')],
+    '다윈의 설명으로 본 기린의 목 — 변이가 있는 집단에서 환경에 유리한 개체가 선택되어 집단이 진화한다'),
+ ('book2/chapter-2102', '4'): (61, [('2102-01-ladybugs', '유전적 다양성', '같은 종의 무당벌레라도 개체마다 유전자가 달라 색과 무늬가 다양하다.'), ('2201-01-pond', '종 다양성', '한 생태계 안에 여러 종의 생물이 고르게 함께 산다.'), ('2102-04-ecosystems', '생태계 다양성', '숲, 강, 사막, 바다처럼 환경이 서로 다른 여러 생태계가 있다.')],
+    "생물다양성의 세 층 — 층마다 '무엇의 다양함'인지가 다르다"),
+ ('book2/chapter-2103', '1'): (52, [('2103-01-nails', '철의 산화', '철못이 공기 중의 산소를 얻어 붉게 녹슨다. 물질이 산소를 얻는 반응이 산화이다.'), ('2103-01-furnace', '산화 철의 환원', '용광로에서 산화 철이 산소를 잃고 철이 된다. 물질이 산소를 잃는 반응이 환원이다.')],
+    '산소의 이동으로 본 산화와 환원 — 산소를 얻으면 산화, 산소를 잃으면 환원이다'),
+ ('book2/chapter-2104', '1'): (52, [('2104-01-acids', '신맛이 나는 것', '신맛이 나는 과일과 식초에는 산이 들어 있다.'), ('2104-01-mg-acid', '금속과 묽은 산', '묽은 산에 마그네슘 같은 금속을 넣으면 수소 기체가 발생한다.')],
+    '산의 공통 성질 — 서로 다른 산이 같은 성질을 보이는 것은 모두 수소 이온(H⁺)을 내놓기 때문이다'),
+ ('book2/chapter-2201', '2'): (52, [('2201-02-food-chain', '풀밭의 생물', '풀은 양분을 스스로 만드는 생산자이고, 풀을 먹는 메뚜기와 메뚜기를 먹는 개구리는 소비자이다. 버섯은 죽은 생물을 분해하는 분해자이며, 분해된 물질은 생산자가 다시 이용한다.')],
+    '생물적 요인의 세 역할 — 생산자, 소비자, 분해자'),
+ ('book2/chapter-2202', '4'): (55, [('2202-04-broken-eco', '사람의 활동이 바꾼 생태계', '도로가 숲을 둘로 갈라 서식지가 나뉘고, 공장의 폐수가 강을 오염시키며, 지나친 고기잡이로 물고기가 줄어든다.')],
+    '평형을 깨는 인간 활동 — 서식지 파괴, 환경 오염, 남획, 외래종 유입'),
 }
 CSS = '''
   /* 삽화 그림(2026-12-30): 옛 그림과 같은 높이 · 그림 안에 글 없음 · 그림은 제 비율 그대로(흰 띠 없음) */
   figure.ill .irow{ display:flex; gap:5mm; align-items:center; justify-content:center; margin:0 auto; }
   figure.ill .irow.multi{ gap:4mm; align-items:flex-start; }
+  figure.ill .ilist{ display:grid; gap:3mm; margin:0 auto; } figure.ill .ilist .irow{ margin:0; justify-content:flex-start; }
   figure.ill img{ width:100%; height:auto; display:block; border-radius:2mm; }
   figure.ill .it{ font-size:8pt; font-weight:700; line-height:1.4; text-align:center; margin-top:1.6mm; word-break:keep-all; }
   figure.ill .icap{ font-size:8.8pt; line-height:1.6; word-break:keep-all; text-align:left; flex:1; } figure.ill .icap b{ display:block; font-size:9.4pt; color:var(--unit); margin-bottom:0.8mm; }
@@ -28,13 +43,19 @@ def ar(f):
     w, h = Image.open(ROOT / 'content/illust' / f'{f}.webp').size; return w / h
 W = 130.0
 def block(H, items, cap, no):
-    if len(items[0]) == 3:
-        f, t, s = items[0]; w = min(H * ar(f), 78.0)
-        row = f'<div class="irow" style="width:{W:.0f}mm; min-height:{H}mm;"><div style="flex:0 0 {w:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div><div class="icap"><b>{t}</b>{s}</div></div>'
+    """옛 그림 높이 H 를 넘지 않으면서 가장 꽉 차는 배치를 고른다. 높이를 억지로 맞추지 않는다(남는 높이는 단 끝으로 간다)."""
+    n = len(items); rs = [ar(it[0]) for it in items]; img = lambda f, t: f'<img src="../../content/illust/{f}.webp" alt="{html.escape(t)}">'
+    if n == 1:
+        f, t, s = items[0]; w = min(H * rs[0], 84.0)
+        row = f'<div class="irow" style="width:{W:.0f}mm;"><div style="flex:0 0 {w:.1f}mm;">{img(f, t)}</div><div class="icap"><b>{t}</b>{s}</div></div>'
     else:
-        n = len(items); rs = [ar(it[0]) for it in items]; ph = min(H - 7.0, (W - 4.0 * (n - 1)) / sum(rs))
-        row = f'<div class="irow multi" style="min-height:{H}mm;">' + ''.join(
-            f'<div style="flex:0 0 {ph * r:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"><div class="it">{t}</div></div>' for (f, t), r in zip(items, rs)) + '</div>'
+        ph = min(H - 7.0, (W - 4.0 * (n - 1)) / sum(rs))               # 한 줄로 놓을 때 그림 높이
+        hr = (H - 3.0 * (n - 1)) / n                                    # 세로로 쌓을 때 한 줄 높이
+        if (ph + 7.0) / H >= 0.8 or len(items[0]) == 2:
+            row = '<div class="irow multi">' + ''.join(f'<div style="flex:0 0 {ph * r:.1f}mm;">{img(it[0], it[1])}<div class="it">{it[1]}</div></div>' for it, r in zip(items, rs)) + '</div>'
+        else:
+            row = f'<div class="ilist" style="width:{W:.0f}mm;">' + ''.join(
+                f'<div class="irow"><div style="flex:0 0 {min(hr * r, 62.0):.1f}mm;">{img(it[0], it[1])}</div><div class="icap"><b>{it[1]}</b>{it[2]}</div></div>' for it, r in zip(items, rs)) + '</div>'
     return f'<figure class="ill">\n{row}\n<figcaption>그림 {no} | {cap}</figcaption>\n</figure>'
 
 done = []
