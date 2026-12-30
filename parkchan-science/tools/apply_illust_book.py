@@ -16,28 +16,33 @@ D = {
     '흡열의 기술 — 냉각 팩(용해)과 빵 굽기(열분해)는 모두 열을 흡수하는 변화를 이용한다'),
 }
 CSS = '''
-  /* 삽화 그림(2026-12-30): 옛 그림과 같은 높이 · 그림 안에 글 없음 */
-  figure.ill .irow{ display:grid; gap:4mm; width:130mm; margin:0 auto; align-items:center; }
-  figure.ill .ipic{ background:#fff; border-radius:2mm; overflow:hidden; line-height:0; border:0.2mm solid var(--line); }
-  figure.ill .ipic img{ width:100%; height:100%; object-fit:contain; display:block; }
-  figure.ill .it{ font-size:8pt; font-weight:700; line-height:1.4; text-align:center; margin-top:1.2mm; word-break:keep-all; height:5.6mm; overflow:visible; }
-  figure.ill .icap{ font-size:8.8pt; line-height:1.6; word-break:keep-all; text-align:left; } figure.ill .icap b{ display:block; font-size:9.4pt; color:var(--unit); margin-bottom:0.8mm; }
+  /* 삽화 그림(2026-12-30): 옛 그림과 같은 높이 · 그림 안에 글 없음 · 그림은 제 비율 그대로(흰 띠 없음) */
+  figure.ill .irow{ display:flex; gap:5mm; align-items:center; justify-content:center; margin:0 auto; }
+  figure.ill .irow.multi{ gap:4mm; align-items:flex-start; }
+  figure.ill img{ width:100%; height:auto; display:block; border-radius:2mm; }
+  figure.ill .it{ font-size:8pt; font-weight:700; line-height:1.4; text-align:center; margin-top:1.6mm; word-break:keep-all; }
+  figure.ill .icap{ font-size:8.8pt; line-height:1.6; word-break:keep-all; text-align:left; flex:1; } figure.ill .icap b{ display:block; font-size:9.4pt; color:var(--unit); margin-bottom:0.8mm; }
 '''
+from PIL import Image
+def ar(f):
+    w, h = Image.open(ROOT / 'content/illust' / f'{f}.webp').size; return w / h
+W = 130.0
 def block(H, items, cap, no):
     if len(items[0]) == 3:
-        f, t, s = items[0]
-        row = f'<div class="irow" style="grid-template-columns:{H*4/3:.0f}mm 1fr; height:{H}mm;"><div class="ipic" style="height:{H}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div><div class="icap"><b>{t}</b>{s}</div></div>'
+        f, t, s = items[0]; w = min(H * ar(f), 78.0)
+        row = f'<div class="irow" style="width:{W:.0f}mm; min-height:{H}mm;"><div style="flex:0 0 {w:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div><div class="icap"><b>{t}</b>{s}</div></div>'
     else:
-        n = len(items); ph = H - 6.8
-        row = f'<div class="irow" style="grid-template-columns:repeat({n},1fr); height:{H}mm; align-items:start;">' + ''.join(
-            f'<div><div class="ipic" style="height:{ph:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div><div class="it">{t}</div></div>' for f, t in items) + '</div>'
+        n = len(items); rs = [ar(it[0]) for it in items]; ph = min(H - 7.0, (W - 4.0 * (n - 1)) / sum(rs))
+        row = f'<div class="irow multi" style="min-height:{H}mm;">' + ''.join(
+            f'<div style="flex:0 0 {ph * r:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"><div class="it">{t}</div></div>' for (f, t), r in zip(items, rs)) + '</div>'
     return f'<figure class="ill">\n{row}\n<figcaption>그림 {no} | {cap}</figcaption>\n</figure>'
 
 done = []
 for (ch, no), (H, items, cap) in D.items():
     for it in items: assert (ROOT / 'content/illust' / f'{it[0]}.webp').exists(), it[0]
     p = ROOT / ch / 'chapter.html'; s = p.read_text()
-    if 'figure.ill' not in s: i = s.index('</style>'); s = s[:i] + CSS + s[i:]
+    k = s.find('\n  /* 삽화 그림(2026-12-30)'); e = s.index('</style>')
+    s = (s[:k] if k >= 0 else s[:e].rstrip()) + CSS + s[e:]
     m = None
     for mm in re.finditer(r'<figure[^>]*>(?:(?!</figure>).)*?<figcaption>그림 ' + no + r' \|.*?</figcaption>\s*</figure>', s, re.S): m = mm
     assert m, (ch, no)

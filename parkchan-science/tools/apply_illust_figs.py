@@ -114,29 +114,37 @@ D = {
              '생활 속 효소와 카탈레이스 실험 — 삶은 감자는 효소가 변성되어 거품이 생기지 않는다'),
 }
 CSS = '''
-/* ── 삽화 그림(2026-12-30): 그림이 주인공, 글은 그림 밖에 온전한 문장으로 ── */
-.a-fig.ill{ padding:4mm 4mm 3mm; text-align:left; }
-.a-fig.ill .irow{ display:grid; gap:4mm; align-items:start; }
-.a-fig.ill .n1{ grid-template-columns:92mm 1fr; align-items:center; } .a-fig.ill .n2{ grid-template-columns:1fr 1fr; } .a-fig.ill .n3{ grid-template-columns:1fr 1fr 1fr; } .a-fig.ill .n4{ grid-template-columns:1fr 1fr 1fr 1fr; gap:3mm; }
-.a-fig.ill .ipic{ background:#fff; border-radius:2mm; overflow:hidden; line-height:0; border:0.2mm solid rgba(0,0,0,.08); }
-.a-fig.ill .ipic img{ width:100%; height:100%; object-fit:contain; display:block; }
-.a-fig.ill .n1 .ipic{ height:60mm; } .a-fig.ill .n2 .ipic{ height:52mm; } .a-fig.ill .n3 .ipic{ height:38mm; } .a-fig.ill .n4 .ipic{ height:29mm; }
-.a-fig.ill .icap{ font-size:9pt; line-height:1.6; word-break:keep-all; color:var(--ink, #22303A); margin-top:1.8mm; } .a-fig.ill .n1 .icap{ margin-top:0; font-size:9.6pt; line-height:1.7; }
-.a-fig.ill .icap b{ display:block; font-size:10pt; margin-bottom:0.6mm; color:var(--lb-dark); } .a-fig.ill .n4 .icap{ font-size:8.6pt; }
-.a-fig.ill figcaption{ text-align:center; margin-top:2.6mm; word-break:keep-all; }
+/* ── 삽화 그림(2026-12-30): 그림이 주인공, 글은 그림 밖에 온전한 문장으로. 그림은 제 비율 그대로(흰 띠 없음) ── */
+.a-fig.ill{ background:#fff; border:0.3mm solid var(--lb-pale); padding:4mm; text-align:left; }
+.a-fig.ill .irow{ display:flex; gap:5mm; align-items:center; margin:0 auto; }
+.a-fig.ill .irow.multi{ align-items:flex-start; gap:4mm; }
+.a-fig.ill .irow > div{ min-width:0; }
+.a-fig.ill img{ width:100%; height:auto; display:block; border-radius:2mm; }
+.a-fig.ill .icap{ font-size:9pt; line-height:1.6; word-break:keep-all; color:var(--ink, #22303A); }
+.a-fig.ill .multi .icap{ margin-top:2mm; } .a-fig.ill .one .icap{ font-size:9.6pt; line-height:1.7; flex:1; }
+.a-fig.ill .icap b{ display:block; font-size:10pt; margin-bottom:0.8mm; color:var(--lb-dark); }
+.a-fig.ill figcaption{ text-align:center; margin-top:3mm; word-break:keep-all; }
 '''
+from PIL import Image
+def ar(f):
+    w, h = Image.open(ROOT / 'content/illust' / f'{f}.webp').size; return w / h
+W, GAP, HMAX = 164.0, 4.0, 56.0     # 그림 상자 안쪽 폭(mm) · 그림 사이 · 그림 높이 한도
 def block(items, cap):
     n = len(items)
     if n == 1:
-        f, t, s = items[0]
-        inner = f'<div class="ipic"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div><div class="icap"><b>{t}</b>{s}</div>'
+        f, t, s = items[0]; w = min(92.0, 60.0 * ar(f))
+        inner = (f'<div class="irow one"><div style="flex:0 0 {w:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div>'
+                 f'<div class="icap"><b>{t}</b>{s}</div></div>')
     else:
-        inner = ''.join(f'<div><div class="ipic"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div><div class="icap"><b>{t}</b>{s}</div></div>' for f, t, s in items)
-    return f'<div class="a-fig ill">\n<div class="irow n{n}">{inner}</div>\n<figcaption>그림 {{no}} | {cap}</figcaption>\n</div>'
+        rs = [ar(f) for f, _, _ in items]; h = min(HMAX, (W - GAP * (n - 1)) / sum(rs)); tot = h * sum(rs) + GAP * (n - 1)
+        inner = f'<div class="irow multi" style="width:{tot:.1f}mm;">' + ''.join(
+            f'<div style="flex:0 0 {h * r:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"><div class="icap"><b>{t}</b>{s}</div></div>'
+            for (f, t, s), r in zip(items, rs)) + '</div>'
+    return f'<div class="a-fig ill">\n{inner}\n<figcaption>그림 {{no}} | {cap}</figcaption>\n</div>'
 
 for bk in ('book', 'book2'):
     css = ROOT / bk / 'lecture-edition/lecture.css'; t = css.read_text()
-    if '.a-fig.ill' not in t: css.write_text(t.rstrip() + '\n' + CSS)
+    k = t.find('\n/* ── 삽화 그림(2026-12-30)'); css.write_text((t[:k] if k >= 0 else t).rstrip() + '\n' + CSS)
 done = []
 for cid, (items, cap) in D.items():
     for f, _, _ in items: assert (ROOT / 'content/illust' / f'{f}.webp').exists(), f
