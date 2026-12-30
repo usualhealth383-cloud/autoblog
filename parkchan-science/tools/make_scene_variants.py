@@ -167,7 +167,32 @@ E_ = page('실험으로 확인하기', '플라스크에 얼어붙는 나무판',
 <div class="two">''' + ''.join(f'<div class="vs"><div style="grid-column:1/3;" class="card"><figure class="pic">{fig(IMG[k], O3[k], 40)}</figure><div><b>{T[k][1]}</b>{T[k][6]}.<br><span style="color:{BLUE}; font-weight:700;">{T[k][5]}.</span></div></div></div>' for k in ('cold', 'bread')) + '''</div>
 <div class="box" style="margin-top:3mm;"><b class="h">빈칸으로 정리</b>수산화 바륨과 염화 암모늄의 반응은 주위의 열을 (　　　)하므로 주위의 온도가 (　　　)간다. 이런 반응을 (　　　) 반응이라고 한다.<br><span class="ans">정답 흡수, 내려, 흡열</span></div>''')
 
+
+# ── F. B + E 섞기: 위는 큰 그림과 수업 질문, 아래는 실험(예상·관찰·설명). 소단원마다 한 쪽만 ──
+ovF = arrow(330, 215, 282, 205, 'b') + arrow(70, 215, 120, 205, 'b') + label(350, 240, '열', 'b', 26) + label(52, 240, '열', 'b', 26)
+F = page('그림으로 수업하기', '열은 어디에서 어디로 가는가', f"""<div class="hero" style="grid-template-columns:84mm 1fr;"><figure class="pic">{fig(IMG['lunch'], ovB, 84)}</figure>
+<div><h3 class="sh">{tagk('lunch')}발열 도시락 — 번호대로 읽는다</h3><ol class="steps">
+<li><span class="n">1</span><span>끈을 당기면 아래 칸의 <b>물주머니가 터진다</b>.</span></li>
+<li><span class="n">2</span><span>물이 <b>산화 칼슘</b>에 닿아 반응이 시작된다(화학 변화).</span></li>
+<li><span class="n">3</span><span>반응이 내놓은 <b>열</b>이 위 칸의 음식으로 옮겨 간다.</span></li>
+<li><span class="n">4</span><span>음식이 데워져 <b>김</b>이 오른다. 불도 전기도 쓰지 않았다.</span></li></ol>
+<div class="pkey" style="margin:0;">주위(음식)의 온도가 올라갔으므로 발열 반응이다</div></div></div>
+<div class="ask" style="margin-top:3mm;">
+<div><span class="lv">여는 질문</span><span class="q">불이 없는데 왜 뜨거워질까?</span>열은 불에서만 나오지 않는다. 물질이 변할 때 열이 함께 드나든다.</div>
+<div><span class="lv">핵심 질문</span><span class="q">열은 어디에서 어디로 갔을까?</span>반응(아래 칸)에서 주위(음식)로 갔다. 주위가 뜨거워지면 발열이다.</div>
+<div><span class="lv">넓히는 질문</span><span class="q">손난로와 무엇이 같고 다를까?</span>둘 다 발열이다. 손난로는 철의 산화라 천천히 오래 열을 낸다.</div></div>
+<h3 class="sh" style="margin:5mm 0 2.4mm; padding-top:3.4mm; border-top:0.2mm solid var(--line);"><span class="k" style="background:{BLUE}">흡열</span>실험으로 확인하기 — 플라스크에 얼어붙는 나무판</h3>
+<div class="poe" style="grid-template-columns:1fr 58mm;"><div>
+<div class="st"><span class="t">준비</span><span>물을 몇 방울 떨어뜨린 나무판 위에 삼각 플라스크를 올리고, <b>수산화 바륨</b>과 <b>염화 암모늄</b>을 넣어 섞는다.</span></div>
+<div class="st"><span class="t">예상</span><span>플라스크를 들어 올리면 나무판은 어떻게 될까?<div class="wl"></div></span></div>
+<div class="st"><span class="t">관찰</span><span>플라스크 겉에 성에가 끼고, <b>나무판이 붙어서 함께 올라온다</b>.</span></div>
+<div class="st" style="margin-bottom:0;"><span class="t">설명</span><span>반응이 <b>주위의 열을 흡수</b>해 플라스크 바닥의 물이 얼었다. 주위의 온도가 내려갔으므로 <b>흡열 반응</b>이다.</span></div>
+</div><div><figure class="pic">{fig(IMG['flask'], ovF, 58)}</figure>
+<p style="font-size:8pt; color:var(--sub); margin-top:1.4mm; line-height:1.45; word-break:keep-all;">자극성 기체(암모니아)가 나오므로 환기가 되는 곳에서 선생님과 함께 한다.</p></div></div>
+<div class="two" style="margin-top:3.4mm;"><div class="box"><b class="h">판서 한 줄</b>변화에서 주위로 열이 나가면 발열, 주위에서 변화 쪽으로 열이 들어가면 흡열. 판정은 <b>주위의 온도</b>로 한다.</div>
+<div class="box"><b class="h">빈칸으로 정리</b>발열 도시락은 열을 (　　　)하고, 수산화 바륨과 염화 암모늄의 반응은 열을 (　　　)한다.<br><span class="ans">정답 방출, 흡수</span></div></div>""")
+
 out = ROOT / 'review/보충-시범'
-for n, h in zip('ABCDE', (A, B, C, D, E_)):
+for n, h in zip('ABCDEF', (A, B, C, D, E_, F)):
     (out / f'2105-{n}.html').write_text(h)
 print('ok')
