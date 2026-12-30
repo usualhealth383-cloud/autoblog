@@ -203,7 +203,13 @@ ul,ol{list-style:none}
 
 /* 오시는 길 */
 .mh{margin-top:20px;font-size:22px;font-weight:800;letter-spacing:-.02em}
-.info{margin-top:14px;border-top:2px solid var(--ink)}
+.photos{display:grid;gap:10px;margin-top:16px}
+.photos figure{position:relative;border-radius:16px;overflow:hidden;background:var(--tint)}
+.photos img{display:block;width:100%;height:100%;object-fit:cover}
+.photos figure:first-child img{aspect-ratio:16/10}
+.photos figure:last-child img{aspect-ratio:16/10;object-position:50% 12%}
+.photos figcaption{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:999px;background:rgba(11,27,51,.82);color:#fff;font-size:14px;font-weight:600}
+.info{margin-top:20px;border-top:2px solid var(--ink)}
 .info div{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px}
 .info dt{flex:none;width:5em;font-weight:700}
 .info dd a{color:var(--blue);font-weight:700}
@@ -246,6 +252,8 @@ footer a{display:inline-flex;align-items:center;min-height:40px;text-decoration:
   .gd dt{font-size:15px}.gd dd b{margin-top:0}
   .nums{max-width:520px}.why{max-width:520px}
   .day{grid-template-columns:72px 1fr}
+  .photos{grid-template-columns:8fr 5fr}
+  .photos figure:first-child img,.photos figure:last-child img{aspect-ratio:auto;height:340px}
   .pt{font-size:34px}
   .post p.lead{font-size:22px}.post h2{font-size:24px}
   .post img{max-width:560px}

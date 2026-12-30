@@ -201,6 +201,8 @@ def v_post(p):
 
 def v_map():
     return vopen('map') + f'''<h2 class="mh">월성 CGV 옆 건물 5층</h2>
+<div class="photos"><figure><img src="img/building.jpg" alt="그루타워 건물 정면. 5층에 파란 글씨 박찬 통합과학 학원 간판과 주황색 현수막이 걸려 있습니다." width="1200" height="750"><figcaption>건물 정면 · 5층 파란 간판</figcaption></figure>
+<figure><img src="img/entrance.jpg" alt="5층 학원 입구. 문 위에 박찬통합과학학원 간판이 있습니다." width="800" height="1000" loading="lazy"><figcaption>5층 입구</figcaption></figure></div>
 <dl class="info"><div><dt>주소</dt><dd>대구 달서구 조암로 25 그루타워 501호</dd></div><div><dt>상담 전화</dt><dd><a href="{TELH}">{TEL}</a></dd></div><div><dt>상담 시간</dt><dd>매일 오후 2시 ~ 오후 10시</dd></div></dl>
 <div class="btns">{CALL}<a class="ghost" href="{NMAP}" target="_blank" rel="noopener">네이버 지도로 보기</a></div></section>'''
 
