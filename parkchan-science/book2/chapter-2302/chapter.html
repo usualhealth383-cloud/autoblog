@@ -263,6 +263,14 @@
   /* 2026-10-13 개념 쪽 비교표(그림과 글의 배합) */
   table.ctab{ width:100%; border-collapse:collapse; font-size:8.8pt; line-height:1.55; margin:2.5mm 0 3mm; break-inside:avoid; } table.ctab th{ background:var(--unit); color:#fff; font-weight:800; padding:1.2mm 2mm; text-align:center; } table.ctab td{ border-bottom:0.25mm solid var(--line); padding:1.2mm 2mm; vertical-align:top; word-break:keep-all; } table.ctab td:first-child{ font-weight:800; color:var(--unit); white-space:nowrap; } table.ctab .cap{ caption-side:bottom; font-size:7.8pt; color:#6B7780; text-align:left; padding-top:1mm; }
   table.ctab td.c{ text-align:center; } table.ctab .an{ color:var(--sub); font-size:8pt; }   /* 가운데 칸(○·× 등) · 덧말(비유) */
+  /* 빠듯한 쪽 간격 조임(tools/fit_pages.js) */
+  .cols.t1 .main figure{ margin:2.6mm 0; } .cols.t1 .expoint, .cols.t1 .saem{ margin:2.8mm 0; } .cols.t1 .gist{ margin:3mm 0; }
+  .cols.t2 .main figure{ margin:2mm 0; } .cols.t2 .expoint, .cols.t2 .saem{ margin:2mm 0; } .cols.t2 .gist{ margin:2.4mm 0; } .cols.t2 p.body{ line-height:1.84; margin-bottom:2.8mm; }
+  .cols.t3 .main figure{ margin:1.6mm 0; } .cols.t3 .expoint, .cols.t3 .saem{ margin:1.6mm 0; } .cols.t3 .gist{ margin:2mm 0; padding:2.2mm 1.8mm 2mm; } .cols.t3 p.body{ line-height:1.76; margin-bottom:2.2mm; }
+
+  .runhead.t1 ~ .plus-sec .pkey{ margin:1.2mm 0 2mm; } .runhead.t1 ~ .plus-sec h3.psec{ margin:3.4mm 0 1.8mm; } .runhead.t1 ~ .plus-sec p.body{ margin-bottom:2.6mm; line-height:1.86; }
+  .runhead.t2 ~ .plus-sec .pkey{ margin:1mm 0 1.4mm; } .runhead.t2 ~ .plus-sec h3.psec{ margin:2.8mm 0 1.4mm; } .runhead.t2 ~ .plus-sec p.body{ margin-bottom:2mm; line-height:1.78; }
+  .runhead.t3 ~ .plus-sec .pkey{ margin:0.8mm 0 1mm; line-height:1.42; } .runhead.t3 ~ .plus-sec h3.psec{ margin:2.2mm 0 1.2mm; } .runhead.t3 ~ .plus-sec p.body{ margin-bottom:1.6mm; line-height:1.68; }
 </style>
 </head>
 <body>
@@ -1064,13 +1072,13 @@
 <!-- 근거: 공공 데이터 — 공공데이터포털(data.go.kr, 행정안전부)·기상자료개방포털(기상청) · 기계 학습의 갈래(지도·비지도·강화 학습)와 학습용·평가용 데이터 나누기(교과서 공통)
      라이다: 거리 = 빛의 속력 × 왕복 시간 ÷ 2, 빛의 속력 약 3 × 10⁸ m/s — 본문 예 2 × 10⁻⁷ s → 30 m, 문항 4 예 4 × 10⁻⁷ s → 60 m -->
 <div class="page plus">
-  <div class="runhead"><span class="unit-tag">III. 과학과 미래 사회</span><span class="lesson-tag">02. 빅데이터와 인공지능·로봇</span></div>
+  <div class="runhead t1"><span class="unit-tag">III. 과학과 미래 사회</span><span class="lesson-tag">02. 빅데이터와 인공지능·로봇</span></div>
   <div class="plus-h"><span class="tag">시험에 나오는 보강</span><span class="tt">데이터셋과 공공 데이터 · 기계 학습 · 라이다와 스마트 홈</span></div>
 
   <section class="plus-sec" data-concept="1">
     <h3 class="psec" style="margin-top:0;">데이터셋과 공공 데이터</h3>
     <p class="body">분석이나 학습에 쓰려고 같은 형식으로 모아 정리한 데이터 묶음이 <span class="kw">데이터셋</span>이다. 표로 보면 한 줄이 한 사례, 한 칸이 한 항목(날짜·기온 등)이다. 공공 기관이 만들거나 모은 데이터를 누구나 쓰게 공개한 것이 <span class="kw">공공 데이터</span>로, 공공데이터포털·기상자료개방포털에서 내려받는다. 쓰기 전에는 <b>출처·단위·빠진 값</b>을 확인한다.</p>
-    <div class="pkey">한 줄 정리: 데이터셋 = 같은 형식으로 정리한 데이터 묶음 · 공공 데이터 = 공공 기관이 공개한 데이터 — 출처·단위·빠진 값부터 확인한다.</div>
+    <div class="pkey">한 줄 정리: 데이터셋은 같은 형식으로 정리한 데이터 묶음이고, 공공 데이터는 공공 기관이 공개한 데이터이다. 출처, 단위, 빠진 값부터 확인한다.</div>
   </section>
 
   <section class="plus-sec" data-concept="4">
@@ -1097,7 +1105,7 @@
       </svg>
       <figcaption>그림 보강 1 | 기계 학습 — (가) 정답을 보고 나누는 기준을 배운다 (나) 정답 없이 비슷한 데이터끼리 묶는다</figcaption>
     </figure>
-    <div class="pkey">한 줄 정리: 지도 학습 = 정답 있음 · 비지도 학습 = 정답 없이 묶기 · 강화 학습 = 보상으로 배우기 — 성능은 평가용 데이터로 확인한다.</div>
+    <div class="pkey">한 줄 정리: 지도 학습은 정답이 있는 데이터로, 비지도 학습은 정답 없이 묶어 가며, 강화 학습은 보상으로 배운다. 성능은 평가용 데이터로 확인한다.</div>
   </section>
 
   <section class="plus-sec" data-concept="5">
