@@ -159,7 +159,7 @@ CSS = '''
 .a-fig.ill .wide .icap{ margin-top:2.6mm; }
 .a-fig.ill .cmp{ display:grid; grid-template-columns:9mm 70mm 1fr; gap:3mm; align-items:center; } .a-fig.ill .cmp + .cmp{ margin-top:3mm; padding-top:3mm; border-top:0.2mm solid var(--lb-pale); }
 .a-fig.ill .cmp .rl{ font-size:9.6pt; font-weight:900; color:var(--lb-dark); } .a-fig.ill .cmp .cell{ display:flex; gap:3mm; align-items:center; } .a-fig.ill .cmp .icap{ flex:1; font-size:8.8pt; line-height:1.5; }
-.a-fig.ill figcaption{ text-align:center; margin-top:3mm; word-break:keep-all; }
+.a-fig.ill figcaption{ text-align:center; text-wrap:balance; margin-top:3mm; word-break:keep-all; }
 '''
 from PIL import Image
 def ar(f):
@@ -172,6 +172,7 @@ import json
 LABEL = json.loads((ROOT / 'content/illust/labels.json').read_text())      # 본책 도구와 같이 쓴다
 W, GAP, HMAX = 164.0, 4.0, 56.0     # 그림 상자 안쪽 폭(mm) · 그림 사이 · 그림 높이 한도
 def block(items, cap):
+    if isinstance(items, str): return f'<div class="a-fig ill">\n{items}\n<figcaption>그림 {{no}} | {cap}</figcaption>\n</div>'
     n = len(items)
     if n == 1 and len(items[0]) == 4:
         f, t, s, _ = items[0]
@@ -193,12 +194,82 @@ def block(items, cap):
             for (f, t, s), r in zip(items, rs)) + '</div>'
     return f'<div class="a-fig ill">\n{inner}\n<figcaption>그림 {{no}} | {cap}</figcaption>\n</div>'
 
+# ── 삽화와 시험 자료(그래프·구조·코돈표)를 함께 싣는 그림: 자료는 코드로 그린다 ──
+def cell(w, f, t, s, extra=''):
+    return f'<div style="flex:0 0 {w}mm;">{pic(f, t) if f else ""}{extra}<div class="icap"><b>{t}</b>{s}</div></div>'
+def row(*cells): return '<div class="irow multi" style="justify-content:space-between;">' + ''.join(cells) + '</div>'
+def tri(kind):
+    """규산염 사면체의 이음 꼴. 세모 하나가 사면체 하나, 맞닿은 꼭짓점이 함께 쓰는 산소."""
+    import math
+    r3 = math.sqrt(3); a = 13.0 if kind in ('one', 'chain') else 9.0; h = a * r3 / 2; P = []
+    up = lambda x, y, c='#C9772B': P.append(f'<path d="M{x:.1f} {y:.1f}h{a}l{-a/2} {-h:.1f}z" fill="{c}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>')
+    dn = lambda x, y, c='#C9772B': P.append(f'<path d="M{x:.1f} {y:.1f}l{-a/2} {-h:.1f}h{a}z" fill="{c}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>')
+    if kind == 'one':
+        for x, y in ((14, 20), (43, 20), (72, 20), (28, 40), (58, 40)): up(x, y)
+    elif kind == 'chain':
+        for i in range(6): (up(11 + a * i, 31))
+    else:
+        def sheet(ox, oy, c):                                             # 꼭짓점 셋을 모두 이웃과 맞댄 판(카고메 무늬)
+            for j in range(3):
+                for i in range(5):
+                    x = ox + 2 * a * i + a * (j % 2); y = oy - 2 * h * j
+                    if x + a > 100: continue
+                    up(x, y, c); y > 20 and dn(x + a / 2, y - h, c)
+        if kind == 'net': sheet(7, 41, '#EBC79E')
+        sheet(2, 47, '#C9772B')
+    return f'<svg viewBox="0 0 100 50" style="display:block; width:100%; margin:1.5mm 0 0;">{"".join(P)}</svg>'
+def bar(name, pct, w, c): return (f'<div style="display:grid; grid-template-columns:16mm 1fr; gap:2.5mm; align-items:center; margin:1.6mm 0;"><span style="font-weight:800;">{name}</span>'
+    f'<span style="display:flex; align-items:center; gap:2mm;"><i style="display:block; height:5mm; width:{w}mm; background:{c}; border-radius:0.8mm;"></i>약 {pct} %</span></div>')
+AX = 'fill="none" stroke="#4A5A66" stroke-width="1.2"'; TX = 'font-family="Noto Sans KR" font-weight="700" fill="#22303A"'
+TEMP = f"""<svg viewBox="0 0 150 200" style="display:block; width:100%;">
+<g stroke="#C9D3DA" stroke-width=".8" stroke-dasharray="3 3"><path d="M16 42H146M16 84H146M16 145H146"/></g>
+<path d="M16 2V186H146" {AX}/><path d="M118 184L56 145L104 84L38 42Q44 16 140 6" fill="none" stroke="#C0392B" stroke-width="3" stroke-linejoin="round"/>
+<g {TX} font-size="11"><text x="21" y="32">열권</text><text x="21" y="75">중간권</text><text x="118" y="122">성층권</text><text x="21" y="176">대류권</text><text x="81" y="198" text-anchor="middle">기온</text></g>
+<text {TX} font-size="11" transform="translate(11 100) rotate(-90)" text-anchor="middle">높이</text></svg>"""
+WATER = """<svg viewBox="0 0 170 86" style="display:block; width:100%; margin:1mm 0 2mm;"><g font-family="Noto Sans KR" font-weight="700" font-size="11">
+<rect x="0" y="0" width="164.9" height="22" fill="#2F6FB3"/><rect x="164.9" y="0" width="5.1" height="22" fill="#8CC6E8"/><text x="82" y="15" fill="#fff" text-anchor="middle">바닷물 약 97 %</text>
+<path d="M164.9 22L0 46M170 22L170 46" stroke="#9FB3C0" stroke-width=".8"/>
+<rect x="0" y="46" width="117.3" height="22" fill="#BFE0F2"/><rect x="117.3" y="46" width="51" height="22" fill="#7FB98A"/><rect x="168.3" y="46" width="1.7" height="22" fill="#1F5E8C"/>
+<text x="58" y="61" fill="#22303A" text-anchor="middle">빙하 약 69 %</text><text x="168" y="81" fill="#22303A" text-anchor="end">지하수 약 30 %</text></g></svg>"""
+ENERGY = f"""<svg viewBox="0 0 210 150" style="display:block; width:100%;"><path d="M20 6V130H204" {AX}/>
+<path d="M28 78H56C78 78 82 18 104 18C128 18 132 106 156 106H198" fill="none" stroke="#C0392B" stroke-width="2.8"/>
+<path d="M28 78H56C78 78 86 50 104 50C126 50 134 106 156 106H198" fill="none" stroke="#2F6FB3" stroke-width="2.8"/>
+<g {TX} font-size="11"><text x="28" y="94">반응물</text><text x="164" y="122">생성물</text><text x="128" y="26" fill="#C0392B">효소가 없을 때</text><text x="134" y="62" fill="#2F6FB3">효소가 있을 때</text><text x="112" y="146" text-anchor="middle">반응의 진행</text></g>
+<text {TX} font-size="11" transform="translate(13 68) rotate(-90)" text-anchor="middle">에너지</text></svg>"""
+CODON = '<table style="width:100%; border-collapse:collapse; font-size:9pt; text-align:center; margin:1.5mm 0 2mm;"><tr style="color:var(--lb-dark); font-weight:800;"><td style="padding:1.2mm;">RNA의 코돈</td><td>아미노산</td></tr>' + ''.join(
+    f'<tr style="border-top:0.2mm solid var(--lb-pale);"><td style="padding:1.5mm; font-weight:800; letter-spacing:.8mm;">{a}</td><td>{b}</td></tr>' for a, b in (('AUG', '메싸이오닌'), ('GUG', '발린'), ('CAU', '히스티딘'))) + '</table>'
+D.update({
+ '1201-02': ([('1201-02-particle-steps', '우주가 식으면서 만들어진 입자', '빅뱅 직후에는 쿼크와 전자 같은 기본 입자가 있었다. 쿼크 세 개가 결합하여 양성자와 중성자가 되었고, 약 3분 뒤에는 양성자 두 개와 중성자 두 개가 결합하여 헬륨 원자핵이 되었다. 약 38만 년 뒤에는 원자핵이 전자와 결합하여 원자가 되었다. 양성자 한 개는 그대로 수소 원자핵이다.', 'wide')],
+             '빅뱅 이후 입자가 생성된 순서 — 기본 입자, 양성자와 중성자, 헬륨 원자핵(약 3분), 원자(약 38만 년)의 차례이다'),
+ '1202-05': ('<div class="irow one">' + f'<div style="flex:0 0 27mm; padding-left:6mm;">{pic("1202-05-body-silhouette", "사람의 몸")}</div>' + '<div class="icap"><b>사람 몸을 이루는 원소의 질량비</b>'
+             + bar('산소', 65, 65, '#2F6FB3') + bar('탄소', 18, 18, '#2F6FB3') + bar('수소', 10, 10, '#D98A2B') + bar('질소', 3, 3, '#2F6FB3')
+             + '수소(주황)는 빅뱅 직후에 만들어졌다. 산소, 탄소, 질소(파랑)는 별 내부의 핵융합으로 만들어졌다. 나머지 약 4 %에는 칼슘과 철 등이 있다.</div></div>',
+             '몸속 원소가 태어난 곳 — 수소는 빅뱅에서, 산소와 탄소와 질소는 별 내부에서 만들어졌다'),
+ '1204-02': (row(cell(38, '1204-02-olivine', '감람석', '사면체가 하나씩 따로 떨어져 있다(독립형).', tri('one')), cell(38, '1204-02-pyroxene', '휘석', '사면체가 한 줄로 이어져 있다(단사슬).', tri('chain')),
+                 cell(38, '1204-02-biotite', '흑운모', '사면체가 넓은 판으로 이어져 얇게 벗겨진다(판상).', tri('sheet')), cell(38, '1204-02-quartz', '석영', '사면체가 사방으로 이어져 단단하다(망상).', tri('net'))),
+             '규산염 광물과 결합 방식 — 세모 하나가 사면체(규소 1개와 산소 4개) 하나이고, 맞닿은 꼭짓점은 함께 쓰는 산소이다'),
+ '1301-02': (row(cell(45, '1301-02-sky-layers', '기권의 네 층', '층의 두께는 실제 비율과 다르다.'), cell(45, None, '높이에 따른 기온', '기온이 바뀌는 방향이 달라지는 곳이 층의 경계이다.', TEMP),
+                 cell(64, None, '지구에 있는 물', '윗줄은 지구의 모든 물이고, 아랫줄은 그 가운데 약 3 %인 담수를 늘려 그린 것이다. 강과 호수의 물은 담수의 약 1 %뿐이다.', WATER)),
+             '기권의 층상 구조와 수권의 구성 — 비와 구름은 대류권에서, 유성은 중간권에서, 오로라는 열권에서 나타난다'),
+ '1301-03': ([('1301-03-earth-cutaway', '지구의 속', '겉의 지각은 매우 얇다. 그 아래의 맨틀은 지권 부피의 약 80 %를 차지하며, 고체이지만 서서히 대류한다. 외핵은 액체이고, 철이 많은 외핵의 흐름이 지구 자기장을 만든다. 중심의 내핵은 고체이다.')],
+             '지권의 층상 구조 — 지각, 맨틀, 외핵, 내핵 가운데 액체는 외핵뿐이다'),
+ '1305-03': (row(cell(62, None, '활성화 에너지', '효소가 있으면 넘어야 할 언덕이 낮아져 반응이 빨라진다.', ENERGY), cell(97, '1305-03-enzyme-fit', '효소와 기질', '효소는 모양이 꼭 맞는 기질하고만 결합한다. 기질이 생성물로 바뀌어 떨어져 나간 뒤에도 효소는 처음 모양 그대로 남아 다음 기질과 결합한다.')),
+             '효소의 작용 — 활성화 에너지를 낮추고, 맞는 기질하고만 결합하며, 반응 뒤에도 그대로 남는다'),
+ '1306-02': ('<div class="wide" style="width:128mm; margin:0 auto;">' + pic('1306-02-cell-factory', '핵과 라이보솜') + '<div class="icap">핵 속의 DNA는 핵 밖으로 나가지 않는다. DNA의 정보를 옮겨 적은 RNA가 핵공을 지나 세포질로 나가면, 라이보솜이 그 정보대로 아미노산을 이어 단백질을 만든다.</div></div>',
+             '유전 정보의 흐름 — 전사는 핵 안에서, 번역은 세포질의 라이보솜에서 일어난다'),
+ '1306-04': ('<div class="irow one"><div style="flex:0 0 96mm;">' + pic('1306-04-ribosome', '번역하는 라이보솜') + '</div><div class="icap"><b>코돈표의 일부</b>' + CODON + '라이보솜은 RNA의 염기를 세 개씩 읽어 아미노산을 하나씩 잇는다.</div></div>',
+             '번역 — 라이보솜이 RNA의 코돈을 차례로 읽어 아미노산을 잇는다. 염기 9개는 아미노산 3개를 지정한다'),
+ '2103-02': (row(cell(50, '2103-02-leaf', '광합성', '이산화 탄소와 물이 빛에너지를 받아 포도당과 산소가 된다. 이산화 탄소는 환원된다.'), cell(50, '2103-02-plant', '화석 연료의 연소', '석탄 속의 탄소가 산소를 얻어 이산화 탄소가 된다. 탄소는 산화된다.'),
+                 cell(50, '2103-02-furnace', '철의 제련', '용광로에서 산화 철이 산소를 잃고 철이 된다. 산화 철은 환원된다.')),
+             '문명을 바꾼 세 반응 — 광합성, 화석 연료의 연소, 철의 제련은 모두 산소가 이동하는 산화·환원 반응이다'),
+})
+
 for bk in ('book', 'book2'):
     css = ROOT / bk / 'lecture-edition/lecture.css'; t = css.read_text()
     k = t.find('\n/* ── 삽화 그림(2026-12-30)'); css.write_text((t[:k] if k >= 0 else t).rstrip() + '\n' + CSS)
 done = []
 for cid, (items, cap) in D.items():
-    for f, *_ in items: assert (ROOT / 'content/illust' / f'{f}.webp').exists(), f
+    for f, *_ in ([] if isinstance(items, str) else items): assert (ROOT / 'content/illust' / f'{f}.webp').exists(), f
     p = ROOT / ('book' if cid[0] == '1' else 'book2') / 'lecture-edition' / f'L-{cid[:4]}.html'; s = p.read_text()
     i = s.index(f'<div class="a-lesson">개념 {cid[5:]}</div>'); j = s.index('<div class="a-fig', i)
     nxt = s.find('<div class="a-lesson">', i + 10); assert nxt < 0 or j < nxt, cid
@@ -232,6 +303,12 @@ for name, pairs in TXT.items():
     if s != o: p.write_text(s)
 # 「그림 읽는 법」: 새 그림에 맞춰 통째로 다시 쓴다 — 개념 id: [문장…]
 HOWTO = {
+ '1305-03': ['왼쪽 그래프의 세로축은 에너지, 가로축은 반응이 진행되는 순서이다. 왼쪽 평평한 곳이 반응물, 오른쪽 평평한 곳이 생성물의 에너지이다.',
+             '반응물에서 봉우리까지의 높이가 <b>활성화 에너지</b>이다. 효소는 이 봉우리만 낮추며, 반응물과 생성물의 에너지는 바꾸지 않는다.',
+             '오른쪽 그림은 왼쪽부터 순서대로 본다. 효소는 모양이 맞는 기질하고만 결합하고(기질 특이성), 반응이 끝나면 그대로 다시 쓰인다.'],
+ '1306-04': ['붉은 띠가 RNA이다. RNA의 염기는 처음부터 세 개씩 끊어 읽는다. 끊는 위치가 하나라도 밀리면 다른 아미노산이 나온다.',
+             '초록 덩어리가 라이보솜이다. RNA를 따라 코돈 하나만큼씩 옮겨 가며 위의 사슬에 아미노산을 하나씩 더한다. 그래서 아미노산의 수는 염기의 수를 3으로 나눈 값이다.',
+             '오른쪽 표에서 코돈을 찾는다. RNA 서열 AUGGUGCAU는 메싸이오닌, 발린, 히스티딘을 차례로 지정한다. 코돈표는 RNA를 기준으로 하므로 DNA 서열로 찾으면 안 된다.'],
  '2202-03': ['세 장면은 같은 논을 시간 순서로 그린 것이다. 왼쪽에서 오른쪽으로 읽는다.',
              '메뚜기(1차 소비자)는 세 마리에서 크게 늘었다가 네 마리로 줄어든다. 개구리(2차 소비자)는 두 마리에서 다섯 마리로 늘어난다. 벼(생산자)의 잎은 가운데 장면에서 뜯겨 있다가 오른쪽 장면에서 다시 자란다.',
              '오른쪽 장면 뒤에는 먹이가 줄어든 개구리도 차츰 줄어, 세 생물의 수가 모두 처음 수준으로 돌아온다.'],
@@ -247,7 +324,7 @@ HOWTO = {
              '문제를 풀 때는 두 방식의 문제점을 서로 바꾸어 놓은 선지를 골라낸다.'],
 }
 for cid, lines in HOWTO.items():
-    p = ROOT / 'book2/lecture-edition' / f'L-{cid[:4]}.html'; s = p.read_text()
+    p = ROOT / ('book' if cid[0] == '1' else 'book2') / 'lecture-edition' / f'L-{cid[:4]}.html'; s = p.read_text()
     i = s.index(f'<div class="a-lesson">개념 {cid[5:]}</div>'); a = s.index('<ol>', s.index('<div class="howto"', i)) + 4; b = s.index('</ol>', a)
     p.write_text(s[:a] + ''.join(f'\n      <li><b class="n">{n}</b>{x}</li>' for n, x in enumerate(lines, 1)) + '\n    ' + s[b:])
 print('바꾼 그림', len(done), done)
