@@ -16,7 +16,7 @@ D = {
     '흡열의 기술 — 냉각 팩(용해)과 빵 굽기(열분해)는 모두 열을 흡수하는 변화를 이용한다'),
  ('book2/chapter-2101', '4'): (57, [('2101-04-volcano-mass', '고생대 말의 대규모 화산 활동', '대규모 화산 활동으로 기후가 급격히 변하고 바다의 산소가 부족해져, 지질시대에서 가장 큰 규모의 멸종이 일어났다.'), ('2101-04-asteroid', '중생대 말의 소행성 충돌', '소행성 충돌로 먼지가 햇빛을 가려 광합성이 멈추고 먹이 사슬이 무너져, 공룡을 비롯한 많은 생물이 멸종하였다.')],
     '두 번의 대멸종 — 고생대 말에는 대규모 화산 활동이, 중생대 말에는 소행성 충돌이 환경을 급격히 바꾸었다'),
- ('book2/chapter-2102', '2'): (59, [('2102-02-giraffes', '목 길이가 서로 다른 기린 무리', '기린 무리에는 처음부터 목 길이가 서로 다른 변이가 있다. 목이 긴 기린이 높은 곳의 잎을 먹기에 유리하여 더 많이 살아남고 자손을 남긴다. 이 과정이 여러 세대에 걸쳐 되풀이되어 집단이 변한다.')],
+ ('book2/chapter-2102', '2'): (59, [('2102-02-giraffes-three', '여러 세대에 걸친 기린 무리의 변화', '처음부터 목 길이가 다양한 무리에서, 높은 곳의 잎을 먹기에 유리한 목이 긴 기린이 더 많이 살아남고 자손을 남긴다. 그래서 여러 세대가 지나면 목이 긴 기린이 많아진다. 한 마리의 목이 늘어난 것이 아니다.', 'wide')],
     '다윈의 설명으로 본 기린의 목 — 변이가 있는 집단에서 환경에 유리한 개체가 선택되어 집단이 진화한다'),
  ('book2/chapter-2102', '4'): (61, [('2102-01-ladybugs', '유전적 다양성', '같은 종의 무당벌레라도 개체마다 유전자가 달라 색과 무늬가 다양하다.'), ('2201-01-pond', '종 다양성', '한 생태계 안에 여러 종의 생물이 고르게 함께 산다.'), ('2102-04-ecosystems', '생태계 다양성', '숲, 강, 사막, 바다처럼 환경이 서로 다른 여러 생태계가 있다.')],
     "생물다양성의 세 층 — 층마다 '무엇의 다양함'인지가 다르다"),
@@ -28,6 +28,22 @@ D = {
     '생물적 요인의 세 역할 — 생산자, 소비자, 분해자'),
  ('book2/chapter-2202', '4'): (55, [('2202-04-broken-eco', '사람의 활동이 바꾼 생태계', '도로가 숲을 둘로 갈라 서식지가 나뉘고, 공장의 폐수가 강을 오염시키며, 지나친 고기잡이로 물고기가 줄어든다.')],
     '평형을 깨는 인간 활동 — 서식지 파괴, 환경 오염, 남획, 외래종 유입'),
+ ('book2/chapter-2202', '3'): (53, [('2202-03-paddy-three', '같은 논을 시간 순서로 본 세 장면', '메뚜기가 급증하면 벼가 줄지만, 먹이가 많아진 개구리가 늘어 메뚜기는 다시 줄고 벼가 자란다.', 'wide')],
+    '평형의 회복 — 급증한 메뚜기를 먹이 부족과 천적 증가가 함께 되돌린다'),
+ ('book2/chapter-2203', '4'): (59, [('2203-04-pacific-normal', '평상시에는 무역풍이 따뜻한 물을 서쪽으로 민다'), ('2203-04-pacific-elnino', '엘니뇨 시기에는 따뜻한 물이 동쪽까지 퍼진다')],
+    '엘니뇨의 구조 — 무역풍이 약해지면 따뜻한 물이 동쪽으로 되돌아온다'),
+ ('book2/chapter-2204', '1'): (42, [('2204-01-sun-cutaway', '태양의 속', '중심부(약 1500만 ℃)에서 수소 원자핵 4개가 합쳐져 헬륨 원자핵 1개가 된다. 이때 줄어든 질량만큼 에너지가 나와 빛과 열이 된다.')],
+    '수소 핵융합 — 생성물의 질량이 재료보다 조금 작고, 그 차이가 태양빛이 된다'),
+ ('book2/chapter-2204', '2'): (57, [('2204-02-sun-earth', '태양과 지구', '도달한 에너지의 약 30 %는 반사되고 약 70 %는 흡수된다. 저위도는 햇빛을 거의 수직으로 받고 고위도는 비스듬히 받는다. (크기와 거리는 실제 비율과 다르다.)')],
+    '에너지의 흐름 — 저위도에 더 많이 닿은 열을 대기와 해수의 순환이 고위도로 나른다'),
+ ('book2/chapter-2204', '3'): (50, [('2204-03-sun-to-fuel', '태양 에너지가 저장되고 쓰이는 곳', '숲은 광합성으로 태양 에너지를 저장하고, 소는 풀에서 그 에너지를 얻는다. 석탄과 석유는 옛 생물이 저장한 에너지이다.', 'wide')],
+    '생명과 연료의 에너지 전환 — 화석 연료는 수억 년 전에 저장된 태양 에너지이다'),
+ ('book2/chapter-2205', '3'): (50, [('2205-03-boiler-reactor', '물을 끓이는 두 가지 방법', '왼쪽 보일러는 석탄을 태우므로 이산화 탄소와 미세먼지가 나온다. 오른쪽 원자로는 핵분열의 열을 이용하므로 연기는 없지만 방사성 폐기물이 남는다.')],
+    '화력과 핵발전 — 빛과 그림자를 나란히 놓고 판단한다'),
+ ('book2/chapter-2301', '1'): (55, [('2301-01-bacteria-virus', '병원체가 늘어나는 두 가지 방식', '세균은 스스로 둘로 나뉘어 늘어난다. 바이러스는 숙주 세포 안에 들어가 그 세포를 이용하여 복제된다. (두 그림의 배율은 서로 다르다.)')],
+    '세균과 바이러스 — 증식 방식의 차이가 치료의 차이를 만든다'),
+ ('book2/chapter-2303', '4'): (50, [('2303-04-maker', '개발자는 안전장치를 설계에 넣는다'), ('2303-04-user', '사용자는 기술의 한계를 알고 바르게 쓴다')],
+    '이용 윤리의 두 축 — 개발자와 사용자, 각자의 몫이 있다'),
  ('book/chapter-11', '1'): (43, [('1306-01-cell-nucleus', '핵 속에는 DNA가 풀어져 들어 있다'), ('1306-01-chromosome-to-dna', '염색체를 풀면 단백질에 감긴 DNA가 나온다')],
     '설계도의 주소 체계 — 핵 속에 염색체가, 염색체 속에 DNA가, DNA 속에 유전자가 있다'),
  ('book/chapter-11', '5'): (44, [('1306-05-rbc-normal-flow', '정상', '글루탐산이 든 헤모글로빈은 낱개로 흩어져 있고, 둥근 적혈구가 혈관을 매끄럽게 지난다.'),
@@ -40,6 +56,7 @@ CSS = '''
   figure.ill .irow.multi{ gap:4mm; align-items:flex-start; }
   figure.ill .ilist{ display:grid; gap:3mm; margin:0 auto; } figure.ill .ilist .irow{ margin:0; justify-content:flex-start; }
   figure.ill img{ width:100%; height:auto; display:block; border-radius:2mm; }
+  figure.ill .pc{ position:relative; } figure.ill .lb{ position:absolute; transform:translate(-50%,-50%); font-size:8pt; font-weight:800; line-height:1; white-space:nowrap; color:#22303A; background:rgba(255,255,255,.9); padding:0.7mm 1.4mm; border-radius:1mm; }
   figure.ill .it{ font-size:8pt; font-weight:700; line-height:1.4; text-align:center; margin-top:1.6mm; word-break:keep-all; }
   figure.ill .icap{ font-size:8.8pt; line-height:1.6; word-break:keep-all; text-align:left; flex:1; } figure.ill .icap b{ display:block; font-size:9.4pt; color:var(--unit); margin-bottom:0.8mm; }
 '''
@@ -47,10 +64,16 @@ from PIL import Image
 def ar(f):
     w, h = Image.open(ROOT / 'content/illust' / f'{f}.webp').size; return w / h
 W = 130.0
+import json
+LABEL = json.loads((ROOT / 'content/illust/labels.json').read_text())
 def block(H, items, cap, no):
     """옛 그림 높이 H 를 넘지 않으면서 가장 꽉 차는 배치를 고른다. 높이를 억지로 맞추지 않는다(남는 높이는 단 끝으로 간다)."""
-    n = len(items); rs = [ar(it[0]) for it in items]; img = lambda f, t: f'<img src="../../content/illust/{f}.webp" alt="{html.escape(t)}">'
-    if n == 1:
+    n = len(items); rs = [ar(it[0]) for it in items]; img = lambda f, t: (f'<div class="pc"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}">'
+        + ''.join(f'<span class="lb" style="left:{x}%; top:{y}%;">{w}</span>' for x, y, w in LABEL.get(f, [])) + '</div>')
+    if n == 1 and len(items[0]) == 4:                                    # 긴 그림: 아래에 문장
+        f, t, s, _ = items[0]; w = min(W, (H - 11.0) * rs[0])
+        row = f'<div style="width:{w:.1f}mm; margin:0 auto;">{img(f, t)}</div><div class="icap" style="margin-top:2mm; text-align:center; text-wrap:balance;">{s}</div>'
+    elif n == 1:
         f, t, s = items[0]; w = min(H * rs[0], 84.0)
         row = f'<div class="irow" style="width:{W:.0f}mm;"><div style="flex:0 0 {w:.1f}mm;">{img(f, t)}</div><div class="icap"><b>{t}</b>{s}</div></div>'
     else:

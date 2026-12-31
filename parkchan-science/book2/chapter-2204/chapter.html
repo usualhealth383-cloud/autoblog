@@ -263,6 +263,14 @@
   /* 2026-10-13 개념 쪽 비교표(그림과 글의 배합) */
   table.ctab{ width:100%; border-collapse:collapse; font-size:8.8pt; line-height:1.55; margin:2.5mm 0 3mm; break-inside:avoid; } table.ctab th{ background:var(--unit); color:#fff; font-weight:800; padding:1.2mm 2mm; text-align:center; } table.ctab td{ border-bottom:0.25mm solid var(--line); padding:1.2mm 2mm; vertical-align:top; word-break:keep-all; } table.ctab td:first-child{ font-weight:800; color:var(--unit); white-space:nowrap; } table.ctab .cap{ caption-side:bottom; font-size:7.8pt; color:#6B7780; text-align:left; padding-top:1mm; }
   table.ctab td.c{ text-align:center; } table.ctab .an{ color:var(--sub); font-size:8pt; }   /* 가운데 칸(○·× 등) · 덧말(비유) */
+  /* 삽화 그림(2026-12-30): 옛 그림과 같은 높이 · 그림 안에 글 없음 · 그림은 제 비율 그대로(흰 띠 없음) */
+  figure.ill .irow{ display:flex; gap:5mm; align-items:center; justify-content:center; margin:0 auto; }
+  figure.ill .irow.multi{ gap:4mm; align-items:flex-start; }
+  figure.ill .ilist{ display:grid; gap:3mm; margin:0 auto; } figure.ill .ilist .irow{ margin:0; justify-content:flex-start; }
+  figure.ill img{ width:100%; height:auto; display:block; border-radius:2mm; }
+  figure.ill .pc{ position:relative; } figure.ill .lb{ position:absolute; transform:translate(-50%,-50%); font-size:8pt; font-weight:800; line-height:1; white-space:nowrap; color:#22303A; background:rgba(255,255,255,.9); padding:0.7mm 1.4mm; border-radius:1mm; }
+  figure.ill .it{ font-size:8pt; font-weight:700; line-height:1.4; text-align:center; margin-top:1.6mm; word-break:keep-all; }
+  figure.ill .icap{ font-size:8.8pt; line-height:1.6; word-break:keep-all; text-align:left; flex:1; } figure.ill .icap b{ display:block; font-size:9.4pt; color:var(--unit); margin-bottom:0.8mm; }
   /* 빠듯한 쪽 간격 조임(tools/fit_pages.js) */
   .cols.t1 .main figure{ margin:2.6mm 0; } .cols.t1 .expoint, .cols.t1 .saem{ margin:2.8mm 0; } .cols.t1 .gist{ margin:3mm 0; }
   .cols.t2 .main figure{ margin:2mm 0; } .cols.t2 .expoint, .cols.t2 .saem{ margin:2mm 0; } .cols.t2 .gist{ margin:2.4mm 0; } .cols.t2 p.body{ line-height:1.84; margin-bottom:2.8mm; }
@@ -370,54 +378,10 @@
       </table>
       <p class="body">놀라운 점은 저울에 있다. 융합으로 생긴 헬륨의 질량은 재료였던 수소 4개의 질량 합보다 <b>아주 조금 가볍다</b>. 그 <span class="u-amber">줄어든 질량만큼이 막대한 에너지로 바뀌어</span> 빛과 열로 쏟아져 나온다 — 질량이 에너지의 다른 모습이라는 것, 이것이 태양이 46억 년을 타고도 앞으로도 수십억 년을 더 탈 수 있는 비밀이다.</p>
 
-      <figure>
-        <svg width="495" height="158" viewBox="0 0 470 150" font-family="PC Sans">
-          <defs>
-            <marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#147D6F"/></marker>
-            <marker id="arrR" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 Z" fill="#D6455D"/></marker>
-          </defs>
-          <g font-size="10.4">
-            <text x="235" y="15" text-anchor="middle" font-size="12.4" font-weight="800" fill="#147D6F">수소 4개 → 헬륨 1개 — 줄어든 질량이 에너지가 된다</text>
-            <g transform="translate(0,26)" text-anchor="middle">
-              <!-- 수소 4개 -->
-              <g transform="translate(90,34)">
-                <g fill="#E8945E" stroke="#B4560E" stroke-width="1">
-                  <circle cx="-22" cy="-18" r="11"/><circle cx="22" cy="-18" r="11"/>
-                  <circle cx="-22" cy="20" r="11"/><circle cx="22" cy="20" r="11"/>
-                </g>
-                <g fill="#fff" font-weight="800" font-size="10.4">
-                  <text x="-22" y="-15">H</text><text x="22" y="-15">H</text>
-                  <text x="-22" y="23">H</text><text x="22" y="23">H</text>
-                </g>
-                <text y="48" font-size="10.4" fill="#5B6B77">수소 원자핵 4개</text>
-              </g>
-              <g transform="translate(168,34)">
-                <line x1="-14" y1="0" x2="14" y2="0" stroke="#147D6F" stroke-width="1.8" marker-end="url(#arrP)"/>
-                <text y="-9" font-size="10.4" fill="#0F6357" font-weight="800">초고온·초고압</text>
-                <text y="17" font-size="10.4" fill="#5B6B77">태양 중심부</text>
-              </g>
-              <!-- 헬륨 -->
-              <g transform="translate(240,34)">
-                <circle r="16" fill="#F3C24E" stroke="#C9820A" stroke-width="1.2"/>
-                <text y="4" fill="#7A3E14" font-weight="800" font-size="11.2">He</text>
-                <text y="48" font-size="10.4" fill="#5B6B77">헬륨 원자핵 1개</text>
-              </g>
-              <!-- 저울 -->
-              <g transform="translate(370,34)">
-                <rect x="-86" y="-34" width="172" height="78" rx="6" fill="#E7F5F1" stroke="#A9D9CE" stroke-width="1"/>
-                <text y="-19" font-size="11" font-weight="800" fill="#147D6F">질량의 저울</text>
-                <line x1="-52" y1="13" x2="52" y2="5" stroke="#5B6B77" stroke-width="1.6"/>
-                <path d="M0,9 l-5,10 h10 z" fill="#5B6B77"/>
-                <text x="-44" y="5" font-size="10.4" font-weight="800" fill="#B4560E">H 4개 (무겁다)</text>
-                <text x="46" y="-2" font-size="10.4" font-weight="800" fill="#C9820A">He 1개</text>
-                <text y="37" font-size="10.4" fill="#D6455D" font-weight="800">줄어든 질량 → 에너지!</text>
-              </g>
-            </g>
-          </g>
-          <text x="235" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#E8940A">질량은 에너지의 다른 모습 — 태양은 매초 질량 일부를 빛과 열로 바꾼다</text>
-        </svg>
-        <figcaption>그림 1 | 수소 핵융합 — 재료보다 가벼워진 생성물, 그 차이가 태양빛이다</figcaption>
-      </figure>
+      <figure class="ill">
+<div class="irow" style="width:130mm;"><div style="flex:0 0 56.0mm;"><div class="pc"><img src="../../content/illust/2204-01-sun-cutaway.webp" alt="태양의 속"><span class="lb" style="left:51%; top:57%;">중심부</span><span class="lb" style="left:38%; top:81%;">표면</span></div></div><div class="icap"><b>태양의 속</b>중심부(약 1500만 ℃)에서 수소 원자핵 4개가 합쳐져 헬륨 원자핵 1개가 된다. 이때 줄어든 질량만큼 에너지가 나와 빛과 열이 된다.</div></div>
+<figcaption>그림 1 | 수소 핵융합 — 생성물의 질량이 재료보다 조금 작고, 그 차이가 태양빛이 된다</figcaption>
+</figure>
 
       <div class="saem">
         <div class="avatar">박찬<br>쌤</div>
@@ -467,67 +431,10 @@
         <tr><td>대기·해수 순환</td><td class="c" colspan="2">남는 열을 저위도에서 고위도로 실어 나른다</td></tr>
       </table>
 
-      <figure>
-        <svg width="495" height="216" viewBox="0 0 620 270" font-family="PC Sans"><defs><linearGradient id="p22042_beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6D27A"/><stop offset="1" stop-color="#E8940A"/></linearGradient><marker id="p22042_bigR" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#D6455D"/></marker><radialGradient id="p22042_sunG" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.6" stop-color="#F3C24E"/><stop offset="1" stop-color="#E8940A"/></radialGradient><marker id="p22042_bigB" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E6690"/></marker><linearGradient id="p22042_spaceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3454"/><stop offset="1" stop-color="#3B5A84"/></linearGradient><clipPath id="p22042_clipA"><rect x="8" y="6" width="604" height="258" rx="10"/></clipPath></defs>
-      <g clip-path="url(#p22042_clipA)">
-        <rect x="8" y="6" width="604" height="258" fill="url(#p22042_spaceG)"/>
-        <g fill="#fff" opacity="0.8">
-          <circle cx="140" cy="20" r="1.5"/><circle cx="300" cy="18" r="1.3"/><circle cx="590" cy="250" r="1.5"/><circle cx="470" cy="70" r="1.2"/>
-          <circle cx="600" cy="120" r="1.3"/><circle cx="250" cy="256" r="1.3"/><circle cx="560" cy="18" r="1.2"/>
-        </g>
-        <!-- 태양 -->
-        <circle cx="22" cy="135" r="84" fill="#F3C24E" opacity="0.18"/>
-        <circle cx="22" cy="135" r="72" fill="url(#p22042_sunG)"/>
-        <text x="48" y="140" text-anchor="middle" font-size="14.8" font-weight="900" fill="#7A3E14">태양</text>
-        <!-- 태양 광선 -->
-        <g fill="url(#p22042_beamG)">
-          <g transform="translate(100,115)"><path d="M0,-3 C50,-3.6 80,-4.4 98,-5.2 L98,-11 L120,0 L98,11 L98,5.2 C80,4.4 50,3.6 0,3 Z"/></g>
-          <g transform="translate(100,135)"><path d="M0,-3 C50,-3.6 80,-4.4 98,-5.2 L98,-11 L120,0 L98,11 L98,5.2 C80,4.4 50,3.6 0,3 Z"/></g>
-          <g transform="translate(100,155)"><path d="M0,-3 C50,-3.6 80,-4.4 98,-5.2 L98,-11 L120,0 L98,11 L98,5.2 C80,4.4 50,3.6 0,3 Z"/></g>
-          <g transform="translate(100,50)"><path d="M0,-3 C70,-3.6 120,-4.4 148,-5.2 L148,-11 L170,0 L148,11 L148,5.2 C120,4.4 70,3.6 0,3 Z"/></g>
-          <g transform="translate(100,85)"><path d="M0,-3 C50,-3.6 80,-4.4 98,-5.2 L98,-11 L120,0 L98,11 L98,5.2 C80,4.4 50,3.6 0,3 Z"/></g>
-          <g transform="translate(236,80) rotate(-140)"><path d="M0,-2.4 C20,-2.8 36,-3.4 46,-4 L46,-8 L60,0 L46,8 L46,4 C36,3.4 20,2.8 0,2.4 Z"/></g>
-        </g>
-        <!-- 구름(반사) -->
-        <g fill="#fff" opacity="0.95"><circle cx="228" cy="86" r="10"/><circle cx="240" cy="80" r="12"/><circle cx="252" cy="87" r="9"/><rect x="220" y="86" width="40" height="8" rx="4"/></g>
-        <text x="176" y="30" text-anchor="middle" font-size="14.4" font-weight="900" fill="#fff">반사 약 30 %</text>
-        <!-- 지구 -->
-        <circle cx="330" cy="135" r="100" fill="#4C86B0" stroke="#8FB2C9" stroke-width="1.5"/>
-        <g fill="#6FA35E" opacity="0.95">
-          <path d="M290,100 q20,-18 44,-8 q18,8 6,26 q-16,14 -34,6 q-24,-8 -16,-24 Z"/>
-          <path d="M350,150 q22,-10 40,6 q12,16 -6,30 q-20,12 -34,-4 q-10,-18 0,-32 Z"/>
-          <path d="M262,150 q14,-6 24,6 q6,14 -8,22 q-16,4 -20,-10 q-2,-12 4,-18 Z"/>
-        </g>
-        <ellipse cx="330" cy="42" rx="34" ry="9" fill="#fff" opacity="0.9"/>
-        <ellipse cx="330" cy="228" rx="34" ry="9" fill="#fff" opacity="0.9"/>
-        <line x1="232" y1="135" x2="428" y2="135" stroke="#fff" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.8"/>
-        <!-- 위도 라벨 -->
-        <rect x="244" y="56" width="172" height="22" rx="5" fill="#fff" opacity="0.92"/>
-        <text x="330" y="72.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2E6690">고위도 — 비스듬히, 적게</text>
-        <rect x="239" y="124" width="168" height="22" rx="5" fill="#fff" opacity="0.92"/>
-        <text x="323" y="140.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B4560E">저위도 — 똑바로, 많이</text>
-        <rect x="253" y="194" width="140" height="22" rx="5" fill="#fff" opacity="0.92"/>
-        <text x="323" y="210.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0F6357">흡수 약 70 %</text>
-        <!-- 순환 화살표 -->
-        <path d="M412,138 C432,116 432,100 421,87" fill="none" stroke="#D6455D" stroke-width="4" marker-end="url(#p22042_bigR)"/>
-        <path d="M410,142 C428,168 422,188 392,208" fill="none" stroke="#2E6690" stroke-width="4" marker-end="url(#p22042_bigB)"/>
-        <!-- 적외선 방출 -->
-        <g transform="translate(404,58) rotate(-45)"><path d="M0,0 C10,-6 16,6 26,0 C36,-6 42,6 52,0" fill="none" stroke="#F08A9B" stroke-width="3" stroke-linecap="round"/><path d="M66,0 L52,-7 Q56,0 52,7 Z" fill="#F08A9B"/></g>
-        <g transform="translate(294,44) rotate(-70) scale(0.55)"><path d="M0,0 C10,-6 16,6 26,0 C36,-6 42,6 52,0" fill="none" stroke="#F08A9B" stroke-width="3" stroke-linecap="round"/><path d="M66,0 L52,-7 Q56,0 52,7 Z" fill="#F08A9B"/></g>
-        <!-- 오른쪽 설명 -->
-        <text x="452" y="36" font-size="13.5" font-weight="800" fill="#F08A9B">적외선 방출 (수지 균형)</text>
-        <text x="452" y="54" font-size="13.5" fill="#fff">흡수한 만큼 다시 내보낸다</text>
-        <text x="448" y="102" font-size="14" font-weight="900" fill="#F4A3B1">대기의 순환 — 바람</text>
-        <text x="448" y="134" font-size="13.5" fill="#fff">남는 열을 저위도에서</text>
-        <text x="448" y="150" font-size="13.5" fill="#fff">고위도로 실어 나른다</text>
-        <text x="448" y="192" font-size="14" font-weight="900" fill="#9CC8EA">해수의 순환 — 해류</text>
-        <!-- 아래 설명 -->
-        <text x="130" y="236" text-anchor="middle" font-size="13.5" fill="#fff">태양 에너지의 약 20억분의 1이</text>
-        <text x="130" y="254" text-anchor="middle" font-size="13.5" fill="#fff">지구에 도달한다</text>
-      </g>
-    </svg>
-        <figcaption>그림 2 | 에너지의 흐름 — 불균등하게 도착하고, 순환이 고르게 나른다</figcaption>
-      </figure>
+      <figure class="ill">
+<div class="irow" style="width:130mm;"><div style="flex:0 0 84.0mm;"><div class="pc"><img src="../../content/illust/2204-02-sun-earth.webp" alt="태양과 지구"><span class="lb" style="left:6%; top:50%;">태양</span><span class="lb" style="left:69%; top:18%;">고위도</span><span class="lb" style="left:69%; top:49%;">저위도</span></div></div><div class="icap"><b>태양과 지구</b>도달한 에너지의 약 30 %는 반사되고 약 70 %는 흡수된다. 저위도는 햇빛을 거의 수직으로 받고 고위도는 비스듬히 받는다. (크기와 거리는 실제 비율과 다르다.)</div></div>
+<figcaption>그림 2 | 에너지의 흐름 — 저위도에 더 많이 닿은 열을 대기와 해수의 순환이 고위도로 나른다</figcaption>
+</figure>
 
       <div class="expoint">
         <div class="boxtitle"><span class="ico">!</span>시험엔 이렇게</div>
@@ -572,49 +479,10 @@
       </table>
       <p class="body">그리고 아주 오래된 저장고가 있다. <span class="kw">화석 연료</span> — 수억 년 전의 생물이 광합성과 먹이 사슬로 모아 둔 화학 에너지가 땅속에서 석탄·석유·천연가스가 된 것이다. 곧 <b>화석 연료를 태우는 것은 '옛 태양 에너지'를 꺼내 쓰는 일</b>이다. 순식간에 꺼내 쓰는 그 청구서가 03에서 본 이산화 탄소이고, 그래서 '지금의 태양'을 직접 쓰려는 것이 다음 소단원의 신재생 에너지다.</p>
 
-      <figure>
-        <svg width="495" height="190" viewBox="0 0 470 180" font-family="PC Sans">
-          <g font-size="10.8">
-            <text x="235" y="15" text-anchor="middle" font-size="12.4" font-weight="800" fill="#147D6F">태양에서 밥상까지 — 에너지의 족보</text>
-            <g text-anchor="middle">
-              <g transform="translate(36,60)">
-                <circle r="20" fill="#F3C24E"/>
-                <text y="4" fill="#7A3E14" font-weight="800" font-size="10.8">태양</text>
-                <text y="38" font-size="10.4" fill="#5B6B77">빛에너지</text>
-              </g>
-              <line x1="60" y1="60" x2="78" y2="60" stroke="#147D6F" stroke-width="1.5" marker-end="url(#arrP)"/>
-              <g transform="translate(136,60)">
-                <rect x="-52" y="-28" width="104" height="56" rx="6" fill="#E7F5F1" stroke="#A9D9CE" stroke-width="1"/>
-                <text y="-9" font-weight="800" fill="#147D6F">광합성</text>
-                <text y="7" font-size="10.4" fill="#5B6B77">빛 → 화학 에너지</text>
-                <text y="21" font-size="10.4" fill="#5B6B77">(포도당에 저장)</text>
-              </g>
-              <line x1="190" y1="60" x2="206" y2="60" stroke="#147D6F" stroke-width="1.5" marker-end="url(#arrP)"/>
-              <g transform="translate(270,60)">
-                <rect x="-60" y="-28" width="120" height="56" rx="6" fill="#E7F5F1" stroke="#A9D9CE" stroke-width="1"/>
-                <text y="-9" font-weight="800" fill="#147D6F">먹이 사슬 · 우리 몸</text>
-                <text y="7" font-size="10.4" fill="#5B6B77">호흡: 화학 → 열·운동</text>
-                <text y="21" font-size="10.4" fill="#5B6B77">(체온과 움직임)</text>
-              </g>
-              <path d="M136,90 q0,40 60,43 h130" fill="none" stroke="#8A7A63" stroke-width="1.4" marker-end="url(#arrP)"/>
-              <g transform="translate(400,133)" text-anchor="middle">
-                <rect x="-69" y="-22" width="138" height="46" rx="6" fill="#F6F3EC" stroke="#C9BA9B" stroke-width="1"/>
-                <text y="-4" font-weight="800" font-size="10.4" fill="#7A6A45">화석 연료 — 옛 태양의 저장고</text>
-                <text y="13" font-size="10.4" fill="#5B6B77">수억 년 묵힌 화학 에너지</text>
-              </g>
-              <g transform="translate(401,60)">
-                <rect x="-68" y="-28" width="136" height="56" rx="6" fill="#FDF3E0" stroke="#E8C46B" stroke-width="1"/>
-                <text y="-9" font-weight="800" fill="#B4830A">전기 · 문명</text>
-                <text y="7" font-size="10.2" fill="#5B6B77">발전소가 화학·운동 에너지를</text>
-                <text y="21" font-size="10.2" fill="#5B6B77">전기 에너지로 (다음 소단원!)</text>
-              </g>
-              <line x1="402" y1="110" x2="402" y2="95" stroke="#8A7A63" stroke-width="1.4" marker-end="url(#arrP)"/>
-            </g>
-          </g>
-          <text x="235" y="174" text-anchor="middle" font-size="12" font-weight="800" fill="#E8940A">밥도 전기도 족보를 오르면 태양 — 화석 연료는 '옛 태양'의 통조림이다</text>
-        </svg>
-        <figcaption>그림 3 | 생명과 연료의 에너지 전환 — 광합성이 첫 저금, 화석 연료는 오래된 적금</figcaption>
-      </figure>
+      <figure class="ill">
+<div style="width:130.0mm; margin:0 auto;"><div class="pc"><img src="../../content/illust/2204-03-sun-to-fuel.webp" alt="태양 에너지가 저장되고 쓰이는 곳"></div></div><div class="icap" style="margin-top:2mm; text-align:center; text-wrap:balance;">숲은 광합성으로 태양 에너지를 저장하고, 소는 풀에서 그 에너지를 얻는다. 석탄과 석유는 옛 생물이 저장한 에너지이다.</div>
+<figcaption>그림 3 | 생명과 연료의 에너지 전환 — 화석 연료는 수억 년 전에 저장된 태양 에너지이다</figcaption>
+</figure>
 
       <div class="expoint">
         <div class="boxtitle"><span class="ico">!</span>시험엔 이렇게</div>
