@@ -238,6 +238,7 @@ ENERGY = f"""<svg viewBox="0 0 210 150" style="display:block; width:100%;"><path
 <text {TX} font-size="11" transform="translate(13 68) rotate(-90)" text-anchor="middle">에너지</text></svg>"""
 CODON = '<table style="width:100%; border-collapse:collapse; font-size:9pt; text-align:center; margin:1.5mm 0 2mm;"><tr style="color:var(--lb-dark); font-weight:800;"><td style="padding:1.2mm;">RNA의 코돈</td><td>아미노산</td></tr>' + ''.join(
     f'<tr style="border-top:0.2mm solid var(--lb-pale);"><td style="padding:1.5mm; font-weight:800; letter-spacing:.8mm;">{a}</td><td>{b}</td></tr>' for a, b in (('AUG', '메싸이오닌'), ('GUG', '발린'), ('CAU', '히스티딘'))) + '</table>'
+LOOP = '<svg viewBox="0 0 1672 905" style="position:absolute; inset:0; width:100%; height:100%;"><g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".95"><path d="M330 700C330 600 420 580 560 582L800 610"/><path d="M768 578L806 612L764 638"/><path d="M1010 690C1010 770 900 790 740 784L500 770"/><path d="M534 738L496 769L530 802"/></g></svg>'
 D.update({
  '1201-02': ([('1201-02-particle-steps', '우주가 식으면서 만들어진 입자', '빅뱅 직후에는 쿼크와 전자 같은 기본 입자가 있었다. 쿼크 세 개가 결합하여 양성자와 중성자가 되었고, 약 3분 뒤에는 양성자 두 개와 중성자 두 개가 결합하여 헬륨 원자핵이 되었다. 약 38만 년 뒤에는 원자핵이 전자와 결합하여 원자가 되었다. 양성자 한 개는 그대로 수소 원자핵이다.', 'wide')],
              '빅뱅 이후 입자가 생성된 순서 — 기본 입자, 양성자와 중성자, 헬륨 원자핵(약 3분), 원자(약 38만 년)의 차례이다'),
@@ -253,6 +254,8 @@ D.update({
              '기권의 층상 구조와 수권의 구성 — 비와 구름은 대류권에서, 유성은 중간권에서, 오로라는 열권에서 나타난다'),
  '1301-03': ([('1301-03-earth-cutaway', '지구의 속', '겉의 지각은 매우 얇다. 그 아래의 맨틀은 지권 부피의 약 80 %를 차지하며, 고체이지만 서서히 대류한다. 외핵은 액체이고, 철이 많은 외핵의 흐름이 지구 자기장을 만든다. 중심의 내핵은 고체이다.')],
              '지권의 층상 구조 — 지각, 맨틀, 외핵, 내핵 가운데 액체는 외핵뿐이다'),
+ '1302-01': ('<div class="irow one"><div style="flex:0 0 100mm; position:relative;">' + pic('1302-01-plate-section', '판과 맨틀') + LOOP + '</div><div class="icap"><b>판과 맨틀 대류</b>판은 지각과 맨틀의 가장 윗부분을 합친 단단한 암석층이다. 해양판은 얇고 밀도가 크며, 대륙판은 두껍고 밀도가 작다. 흰 화살표는 맨틀의 느린 대류를 나타내며, 판은 이 흐름을 따라 움직인다. 맨틀은 붉게 그렸지만 액체가 아니라 고체이다.</div></div>',
+             '판과 맨틀 대류 — 지구 내부 에너지가 맨틀을 대류시키고, 그 흐름을 따라 판이 움직인다'),
  '1305-03': (row(cell(62, None, '활성화 에너지', '효소가 있으면 넘어야 할 언덕이 낮아져 반응이 빨라진다.', ENERGY), cell(97, '1305-03-enzyme-fit', '효소와 기질', '효소는 모양이 꼭 맞는 기질하고만 결합한다. 기질이 생성물로 바뀌어 떨어져 나간 뒤에도 효소는 처음 모양 그대로 남아 다음 기질과 결합한다.')),
              '효소의 작용 — 활성화 에너지를 낮추고, 맞는 기질하고만 결합하며, 반응 뒤에도 그대로 남는다'),
  '1306-02': ('<div class="wide" style="width:128mm; margin:0 auto;">' + pic('1306-02-cell-factory', '핵과 라이보솜') + '<div class="icap">핵 속의 DNA는 핵 밖으로 나가지 않는다. DNA의 정보를 옮겨 적은 RNA가 핵공을 지나 세포질로 나가면, 라이보솜이 그 정보대로 아미노산을 이어 단백질을 만든다.</div></div>',
