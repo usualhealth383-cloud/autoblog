@@ -24,7 +24,7 @@ let left=0;const one=async f=>{const p=await b.newPage({viewport:{width:1000,hei
   return [run([...document.querySelectorAll('.cols')],gap,min),run([...document.querySelectorAll('.runhead')],pg=>pg.classList.contains('plus')?pgap(pg):null,0.2)]},[CSS,MIN,CHECK]);
  await p.close();const n=path.relative(ROOT,f).split('/')[0]+'/'+path.basename(path.dirname(f)).slice(8);
  for(const x of r.flat())if(x.g<x.min){left++;console.log('좁음',n,x.no+'쪽',x.g0,'→',x.g)}else if(x.lv!==x.had)console.log('맞춤',n,x.no+'쪽',x.g0,'→',x.g,x.lv);
- if(!CHECK&&r.flat().some(x=>x.lv!==x.had)){let s=fs.readFileSync(f,'utf8');for(const [j,cl] of [[0,'cols'],[1,'runhead']]){let i=-1;const m=new Map(r[j].map(x=>[x.k,x]));
+ if(!CHECK&&(r.flat().some(x=>x.lv!==x.had)||(r.flat().some(x=>x.had)&&!fs.readFileSync(f,'utf8').includes('빠듯한 쪽 간격 조임')))){let s=fs.readFileSync(f,'utf8');for(const [j,cl] of [[0,'cols'],[1,'runhead']]){let i=-1;const m=new Map(r[j].map(x=>[x.k,x]));
   s=s.replace(new RegExp(`<div class="${cl}(?: t\\d)?"`,'g'),a=>{i++;const x=m.get(i);return x&&x.lv?`<div class="${cl} ${x.lv}"`:a})}
   const a=s.indexOf('\n  /* 빠듯한 쪽 간격 조임'),e=s.indexOf('</style>');s=(a>=0?s.slice(0,a):s.slice(0,e).trimEnd())+CSS.trimEnd()+'\n'+s.slice(e);fs.writeFileSync(f,s)}};
 for(let i=0;i<files.length;i+=6)await Promise.all(files.slice(i,i+6).map(one));

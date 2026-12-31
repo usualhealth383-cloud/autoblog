@@ -263,6 +263,13 @@ table.rubric th{ background:#F4F1EA; font-weight:800; white-space:nowrap; }
   table.ctab{ width:100%; border-collapse:collapse; font-size:8.8pt; line-height:1.55; margin:2.5mm 0 3mm; break-inside:avoid; } table.ctab th{ background:var(--unit); color:#fff; font-weight:800; padding:1.2mm 2mm; text-align:center; } table.ctab td{ border-bottom:0.25mm solid var(--line); padding:1.2mm 2mm; vertical-align:top; word-break:keep-all; } table.ctab td:first-child{ font-weight:800; color:var(--unit); white-space:nowrap; } table.ctab .cap{ caption-side:bottom; font-size:7.8pt; color:#6B7780; text-align:left; padding-top:1mm; }
   table.ctab td.c{ text-align:center; } table.ctab .an{ color:var(--sub); font-size:8pt; }   /* 가운데 칸(○·× 등) · 덧말(비유) */
   .pq table.qtab{ border-collapse:collapse; margin:1.6mm 0 0.6mm 4mm; width:calc(100% - 4mm); font-family:'PC Sans'; font-size:8.2pt; line-height:1.45; } .pq table.qtab th, .pq table.qtab td{ border:0.25mm solid #B8C2CA; padding:0.6mm 1mm; text-align:center; vertical-align:middle; } .pq table.qtab th{ background:#F2F5F7; font-weight:800; white-space:nowrap; }
+  /* 삽화 그림(2026-12-30): 옛 그림과 같은 높이 · 그림 안에 글 없음 · 그림은 제 비율 그대로(흰 띠 없음) */
+  figure.ill .irow{ display:flex; gap:5mm; align-items:center; justify-content:center; margin:0 auto; }
+  figure.ill .irow.multi{ gap:4mm; align-items:flex-start; }
+  figure.ill .ilist{ display:grid; gap:3mm; margin:0 auto; } figure.ill .ilist .irow{ margin:0; justify-content:flex-start; }
+  figure.ill img{ width:100%; height:auto; display:block; border-radius:2mm; }
+  figure.ill .it{ font-size:8pt; font-weight:700; line-height:1.4; text-align:center; margin-top:1.6mm; word-break:keep-all; }
+  figure.ill .icap{ font-size:8.8pt; line-height:1.6; word-break:keep-all; text-align:left; flex:1; } figure.ill .icap b{ display:block; font-size:9.4pt; color:var(--unit); margin-bottom:0.8mm; }
   /* 빠듯한 쪽 간격 조임(tools/fit_pages.js) */
   .cols.t1 .main figure{ margin:2.6mm 0; } .cols.t1 .expoint, .cols.t1 .saem{ margin:2.8mm 0; } .cols.t1 .gist{ margin:3mm 0; }
   .cols.t2 .main figure{ margin:2mm 0; } .cols.t2 .expoint, .cols.t2 .saem{ margin:2mm 0; } .cols.t2 .gist{ margin:2.4mm 0; } .cols.t2 p.body{ line-height:1.84; margin-bottom:2.8mm; }
@@ -377,49 +384,11 @@ table.rubric th{ background:#F4F1EA; font-weight:800; white-space:nowrap; }
         <tr><td>유전자</td><td><b>특정 단백질 하나에 대한 정보가 담긴 부분</b></td><td>책 속의 한 단원</td></tr>
       </table>
 
-      <figure>
-        <svg width="494" height="164" viewBox="0 0 470 156" font-family="PC Sans">
-          <defs>
-            <marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#6B46C8"/></marker>
-            <marker id="arrR" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 Z" fill="#D6455D"/></marker>
-          </defs>
-          <g font-size="10.7">
-            <!-- ① 세포/핵 -->
-            <g transform="translate(64,12)">
-              <rect x="-54" y="0" width="108" height="112" rx="6" fill="#F5F1FC" stroke="#CFC0EE" stroke-width="0.9"/>
-              <ellipse cx="0" cy="38" rx="34" ry="26" fill="#fff" stroke="#9E85E0" stroke-width="1.2"/>
-              <circle cx="0" cy="38" r="14" fill="#E6DCF8" stroke="#6B46C8" stroke-width="1.2"/>
-              <text x="0" y="41" text-anchor="middle" font-size="10.3" fill="#6B46C8" font-weight="800">핵</text>
-              <text x="0" y="94" text-anchor="middle" font-weight="800">① 세포</text>
-              <text x="0" y="107" text-anchor="middle" fill="#5B6B77">핵 속에</text>
-            </g>
-            <line x1="124" y1="68" x2="140" y2="68" stroke="#9E85E0" stroke-width="1.8" marker-end="url(#arrP)"/>
-            <!-- ② 염색체 -->
-            <g transform="translate(198,12)">
-              <rect x="-54" y="0" width="108" height="112" rx="6" fill="#F5F1FC" stroke="#CFC0EE" stroke-width="0.9"/>
-              <path d="M-20,14 Q12,46 -20,80 M20,14 Q-12,46 20,80" stroke="#6B46C8" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="47" rx="6" ry="4.5" fill="#4A2FA0"/>
-              <text x="0" y="94" text-anchor="middle" font-weight="800">② 염색체</text>
-              <text x="0" y="107" text-anchor="middle" fill="#5B6B77">DNA 뭉치</text>
-            </g>
-            <line x1="258" y1="68" x2="274" y2="68" stroke="#9E85E0" stroke-width="1.8" marker-end="url(#arrP)"/>
-            <!-- ③ DNA와 유전자 -->
-            <g transform="translate(370,12)">
-              <rect x="-92" y="0" width="184" height="112" rx="6" fill="#FDF9F0" stroke="#EBCB9C" stroke-width="0.9"/>
-              <path d="M-76,24 q20,16 40,0 q20,-16 40,0 q20,16 40,0 q10,-8 20,-4" stroke="#9E85E0" stroke-width="2.4" fill="none"/>
-              <path d="M-76,40 q20,-16 40,0 q20,16 40,0 q20,-16 40,0 q10,8 20,4" stroke="#CFC0EE" stroke-width="2.4" fill="none"/>
-              <g stroke="#B8C2CA" stroke-width="1.2">
-                <line x1="-64" y1="26" x2="-64" y2="38"/><line x1="-48" y1="30" x2="-48" y2="34"/><line x1="-20" y1="26" x2="-20" y2="38"/><line x1="4" y1="30" x2="4" y2="34"/><line x1="28" y1="26" x2="28" y2="38"/><line x1="52" y1="30" x2="52" y2="34"/>
-              </g>
-              <rect x="-30" y="18" width="60" height="30" rx="4" fill="none" stroke="#D6455D" stroke-width="1.6" stroke-dasharray="4 2.5"/>
-              <text x="0" y="62" text-anchor="middle" font-size="10.4" fill="#D6455D" font-weight="800">유전자 — 단백질 하나의 정보 구간</text>
-              <text x="0" y="86" text-anchor="middle" font-weight="800">③ DNA 이중 나선</text>
-              <text x="0" y="100" text-anchor="middle" fill="#5B6B77">(염기 A·G·C·T)</text>
-            </g>
-          </g>
-          <text x="235" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#E8940A">염색체 ⊃ DNA ⊃ 유전자 — 유전 정보의 실체는 '염기의 순서'다</text>
-        </svg>
-        <figcaption>그림 1 | 설계도의 주소 체계 — 핵에서 염색체, DNA, 유전자로 확대해 들어간다</figcaption>
-      </figure>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#6B46C8"/></marker><marker id="arrR" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 Z" fill="#D6455D"/></marker></defs></svg>
+<figure class="ill">
+<div class="irow multi"><div style="flex:0 0 48.0mm;"><img src="../../content/illust/1306-01-cell-nucleus.webp" alt="핵 속에는 DNA가 풀어져 들어 있다"><div class="it">핵 속에는 DNA가 풀어져 들어 있다</div></div><div style="flex:0 0 64.0mm;"><img src="../../content/illust/1306-01-chromosome-to-dna.webp" alt="염색체를 풀면 단백질에 감긴 DNA가 나온다"><div class="it">염색체를 풀면 단백질에 감긴 DNA가 나온다</div></div></div>
+<figcaption>그림 1 | 설계도의 주소 체계 — 핵 속에 염색체가, 염색체 속에 DNA가, DNA 속에 유전자가 있다</figcaption>
+</figure>
 
       <div class="saem">
         <div class="avatar">박찬<br>쌤</div>
@@ -701,52 +670,10 @@ table.rubric th{ background:#F4F1EA; font-weight:800; white-space:nowrap; }
       <p class="body">'DNA → RNA → 단백질 → 형질'의 사슬이 정말 이어져 있다면, <b>첫 고리(염기 서열)가 바뀌면 마지막 고리(형질)도 바뀌어야</b> 한다. 실제 사례가 <span class="kw">낫 모양 적혈구 빈혈증</span>이다. 헤모글로빈 유전자의 ① 염기 <b>단 하나</b>가 바뀌면, ② 그 코돈이 지정하는 아미노산이 글루탐산에서 발린으로 <b>하나</b> 바뀌고, ③ 아미노산 서열이 달라진 헤모글로빈은 <b>다른 모양으로 접힌다</b>.</p>
       <p class="body">④ 변형된 헤모글로빈은 서로 엉겨 붙어 긴 막대처럼 굳고, 둥글넓적하던 적혈구를 <b>낫 모양</b>으로 찌그러뜨린다. ⑤ 낫 모양 적혈구는 산소를 잘 나르지 못하고 좁은 모세혈관을 막아 빈혈과 통증을 일으킨다. 염기 한 글자의 변화가 단백질을 거쳐 몸 전체의 형질로 증폭된 것이다 — <span class="u-amber">유전자가 단백질을 통해 형질을 결정한다</span>는 사실을 이보다 선명하게 보여 주는 증거는 없다.</p>
 
-      <figure>
-        <svg width="494" height="168.2" viewBox="0 0 470 160" font-family="PC Sans">
-          <g font-size="10.3" font-weight="800">
-            <!-- 정상 행 -->
-            <g transform="translate(10,10)">
-              <text x="-2" y="16" font-size="10.5" fill="#2E6B3A">정상</text>
-              <rect x="30" y="0" width="74" height="24" rx="4" fill="#EAF6EC" stroke="#5FA86A"/>
-              <text x="67" y="16" text-anchor="middle" fill="#2E6B3A">··· G A G ···</text>
-              <line x1="108" y1="12" x2="126" y2="12" stroke="#5FA86A" stroke-width="1.8" marker-end="url(#arrR)"/>
-              <circle cx="146" cy="12" r="10" fill="#5FA86A"/>
-              <text x="146" y="36" text-anchor="middle" fill="#2E6B3A">글루탐산</text>
-              <line x1="166" y1="12" x2="186" y2="12" stroke="#5FA86A" stroke-width="1.8" marker-end="url(#arrR)"/>
-              <path d="M214,2 q16,0 16,10 q0,10 -16,10 q-16,0 -16,-10 q0,-10 16,-10 Z" fill="#F6C98E" stroke="#E8940A" stroke-width="1.2" transform="translate(4,0)"/>
-              <text x="218" y="36" text-anchor="middle" fill="#B4560E">정상</text>
-              <text x="218" y="49" text-anchor="middle" fill="#B4560E">헤모글로빈</text>
-              <line x1="242" y1="12" x2="262" y2="12" stroke="#5FA86A" stroke-width="1.8" marker-end="url(#arrR)"/>
-              <g transform="translate(292,12)">
-                <circle r="15" fill="#FBEBEE" stroke="#D6455D" stroke-width="1.4"/>
-                <circle r="7" fill="#fff" stroke="#E3A0AC" stroke-width="1"/>
-              </g>
-              <text x="292" y="42" text-anchor="middle" fill="#5B6B77">둥근 적혈구</text>
-              <text x="350" y="16" fill="#2E6B3A">산소 운반 원활</text>
-            </g>
-            <!-- 돌연변이 행 -->
-            <g transform="translate(10,90)">
-              <text x="-2" y="16" font-size="10.5" fill="#A9556A">이상</text>
-              <rect x="30" y="0" width="74" height="24" rx="4" fill="#FBEBEE" stroke="#D6455D"/>
-              <text x="67" y="16" text-anchor="middle" fill="#D6455D">··· G <tspan fill="#E8940A">U</tspan> G ···</text>
-              <line x1="108" y1="12" x2="126" y2="12" stroke="#D6455D" stroke-width="1.8" marker-end="url(#arrR)"/>
-              <circle cx="146" cy="12" r="10" fill="#D6455D"/>
-              <text x="146" y="36" text-anchor="middle" fill="#A9556A">발린</text>
-              <line x1="166" y1="12" x2="186" y2="12" stroke="#D6455D" stroke-width="1.8" marker-end="url(#arrR)"/>
-              <path d="M200,4 l30,4 l-4,10 l-28,2 Z" fill="#D9BE93" stroke="#A08A55" stroke-width="1.2" transform="translate(4,0)"/>
-              <text x="218" y="36" text-anchor="middle" fill="#7A6A45">모양이 다른</text>
-              <text x="218" y="49" text-anchor="middle" fill="#7A6A45">헤모글로빈</text>
-              <line x1="242" y1="12" x2="262" y2="12" stroke="#D6455D" stroke-width="1.8" marker-end="url(#arrR)"/>
-              <path d="M280,24 q-4,-16 10,-22 q20,-8 26,4 q-16,2 -22,10 q-6,6 -14,8 Z" fill="#FBEBEE" stroke="#D6455D" stroke-width="1.4"/>
-              <text x="292" y="42" text-anchor="middle" fill="#A9556A">낫 모양 적혈구</text>
-              <text x="350" y="16" fill="#A9556A">빈혈·혈관 막힘</text>
-            </g>
-            <text x="235" y="77" text-anchor="middle" font-size="10.6" fill="#B4560E">염기 1개 차이 → 아미노산 1개 차이 → 단백질 모양 차이 → 형질 차이</text>
-          </g>
-          <text x="235" y="156" text-anchor="middle" font-size="11.3" font-weight="800" fill="#E8940A">한 글자 → 한 아미노산 → 단백질 모양 → 형질 — 사슬은 정말 이어져 있다</text>
-        </svg>
-        <figcaption>그림 5 | 낫 모양 적혈구 빈혈증 — 염기 하나가 형질까지 바꾸는 전 과정</figcaption>
-      </figure>
+      <figure class="ill">
+<div class="ilist" style="width:130mm;"><div class="irow"><div style="flex:0 0 62.0mm;"><img src="../../content/illust/1306-05-rbc-normal-flow.webp" alt="정상"></div><div class="icap"><b>정상</b>글루탐산이 든 헤모글로빈은 낱개로 흩어져 있고, 둥근 적혈구가 혈관을 매끄럽게 지난다.</div></div><div class="irow"><div style="flex:0 0 62.0mm;"><img src="../../content/illust/1306-05-rbc-sickle-block.webp" alt="낫 모양 적혈구 빈혈증"></div><div class="icap"><b>낫 모양 적혈구 빈혈증</b>염기 하나가 바뀌어 글루탐산 자리에 발린이 들어가면, 헤모글로빈이 막대로 엉겨 적혈구가 낫 모양이 되고 혈관을 막는다.</div></div></div>
+<figcaption>그림 5 | 낫 모양 적혈구 빈혈증 — 염기 하나의 변화가 형질까지 바꾼다</figcaption>
+</figure>
 
       <div class="gist">
         <div class="boxtitle"><span class="ico">알</span>알짜 정리 — 유전자에서 단백질까지 한 장 요약</div>

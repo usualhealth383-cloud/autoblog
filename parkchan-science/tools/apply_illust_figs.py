@@ -112,6 +112,20 @@ D = {
  '1305-05': ([('1305-05-ferment', '효소를 이용한 음식', '김치와 식혜는 미생물과 효소의 작용으로 만들어지고, 파인애플의 효소는 고기의 단백질을 분해하여 고기를 연하게 한다.'),
               ('1305-05-catalase', '감자의 카탈레이스 실험', '과산화 수소수에 생감자를 넣으면 거품이 많이 생기고, 삶은 감자를 넣으면 거품이 거의 생기지 않는다. 효소가 열에 변성되었기 때문이다.')],
              '생활 속 효소와 카탈레이스 실험 — 삶은 감자는 효소가 변성되어 거품이 생기지 않는다'),
+ '1101-03': ([('1101-03-time-six', '짧은 시간에서 긴 시간으로', '왼쪽부터 번개의 섬광, 초시계로 재는 몇 초, 달력의 한 달, 나무의 나이테, 공룡 화석, 은하의 차례로 시간이 길어진다. 아주 짧은 현상은 레이저로 포착하고, 아주 긴 시간은 방사성 동위 원소의 붕괴나 별빛으로 알아낸다.', 'wide')],
+             '시간의 규모 — 화학 반응의 찰나(10<sup>−15</sup>초)에서 우주의 나이(138억 년)까지 이어진다'),
+ '1103-03': ([('1103-03-standard-four', '표준이 지키는 곳', '왼쪽부터 시장의 저울, 병원의 혈압계, 주유소의 주유기, 공장의 측정 도구이다. 모두 국가 측정 표준에 맞추어 교정하므로 어디서 재어도 값을 믿을 수 있다.', 'wide')],
+             '측정 표준의 유용성 — 국가 측정 표준에 맞춘 도구가 거래, 의료, 산업을 지탱한다'),
+ '1104-05': ([('1104-05-phone-hub', '스마트폰에 연결된 세계', '스마트폰 하나로 병원의 의료 영상, 재난 경보, 인공위성의 위치 정보, 은행의 금융 서비스가 연결된다.')],
+             '정보 통신과 현대 문명 — 생활은 편리해졌지만 개인 정보 유출, 디지털 격차, 가짜 정보라는 숙제도 생겼다'),
+ '1306-01': ([('1306-01-cell-nucleus', '핵', '세포의 핵 속에는 DNA가 실타래처럼 풀어져 들어 있다.'),
+              ('1306-01-chromosome-to-dna', '염색체와 DNA', '염색체는 DNA가 단백질에 감겨 뭉친 덩어리이다. 염색체를 풀면 두 가닥이 꼬인 DNA가 나오고, DNA에서 단백질 하나의 정보가 담긴 부분이 유전자이다.')],
+             '설계도의 주소 체계 — 핵 속에 염색체가, 염색체 속에 DNA가, DNA 속에 유전자가 있다'),
+ '1306-05': ([('1306-05-hemoglobin-normal', '정상 헤모글로빈', '글루탐산이 들어 있는 헤모글로빈은 낱개로 흩어져 있다.', '정상'),
+              ('1306-05-rbc-normal-flow', '둥근 적혈구', '혈관을 매끄럽게 지나며 산소를 나른다.', '정상'),
+              ('1306-05-hemoglobin-mutant', '변형된 헤모글로빈', '글루탐산 자리에 발린이 들어가면 서로 엉겨 붙어 긴 막대가 된다.', '변이'),
+              ('1306-05-rbc-sickle-block', '낫 모양 적혈구', '좁은 혈관을 막아 빈혈과 통증을 일으킨다.', '변이')],
+             '낫 모양 적혈구 빈혈증 — 염기 하나가 바뀌면 아미노산, 단백질의 모양, 적혈구, 형질이 차례로 바뀐다'),
 }
 CSS = '''
 /* ── 삽화 그림(2026-12-30): 그림이 주인공, 글은 그림 밖에 온전한 문장으로. 그림은 제 비율 그대로(흰 띠 없음) ── */
@@ -123,22 +137,43 @@ CSS = '''
 .a-fig.ill .icap{ font-size:9pt; line-height:1.6; word-break:keep-all; color:var(--ink, #22303A); }
 .a-fig.ill .multi .icap{ margin-top:2mm; } .a-fig.ill .one .icap{ font-size:9.6pt; line-height:1.7; flex:1; }
 .a-fig.ill .icap b{ display:block; font-size:10pt; margin-bottom:0.8mm; color:var(--lb-dark); }
+.a-fig.ill .pc{ position:relative; } .a-fig.ill .lb{ position:absolute; transform:translate(-50%,-50%); font-size:9pt; font-weight:800; line-height:1; white-space:nowrap; color:#22303A; background:rgba(255,255,255,.9); padding:0.9mm 1.8mm; border-radius:1mm; }
+.a-fig.ill .wide .icap{ margin-top:2.6mm; }
+.a-fig.ill .cmp{ display:grid; grid-template-columns:9mm 70mm 1fr; gap:3mm; align-items:center; } .a-fig.ill .cmp + .cmp{ margin-top:3mm; padding-top:3mm; border-top:0.2mm solid var(--lb-pale); }
+.a-fig.ill .cmp .rl{ font-size:9.6pt; font-weight:900; color:var(--lb-dark); } .a-fig.ill .cmp .cell{ display:flex; gap:3mm; align-items:center; } .a-fig.ill .cmp .icap{ flex:1; font-size:8.8pt; line-height:1.5; }
 .a-fig.ill figcaption{ text-align:center; margin-top:3mm; word-break:keep-all; }
 '''
 from PIL import Image
 def ar(f):
     w, h = Image.open(ROOT / 'content/illust' / f'{f}.webp').size; return w / h
+def pic(f, t):
+    lab = ''.join(f'<span class="lb" style="left:{x}%; top:{y}%;">{w}</span>' for x, y, w in LABEL.get(f, []))
+    return f'<div class="pc"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}">{lab}</div>'
+# 그림 위 이름표: (가로 %, 세로 %, 낱말)
+LABEL = {
+ '1306-01-cell-nucleus': [(50, 63, '핵')],
+ '1306-01-chromosome-to-dna': [(9, 82, '염색체'), (42, 85, '단백질에 감긴 DNA'), (80, 74, 'DNA 이중 나선')],
+}
 W, GAP, HMAX = 164.0, 4.0, 56.0     # 그림 상자 안쪽 폭(mm) · 그림 사이 · 그림 높이 한도
 def block(items, cap):
     n = len(items)
-    if n == 1:
+    if n == 1 and len(items[0]) == 4:
+        f, t, s, _ = items[0]
+        inner = f'<div class="wide">{pic(f, t)}<div class="icap"><b>{t}</b>{s}</div></div>'
+    elif n == 1:
         f, t, s = items[0]; w = min(92.0, 60.0 * ar(f))
-        inner = (f'<div class="irow one"><div style="flex:0 0 {w:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"></div>'
+        inner = (f'<div class="irow one"><div style="flex:0 0 {w:.1f}mm;">{pic(f, t)}</div>'
                  f'<div class="icap"><b>{t}</b>{s}</div></div>')
+    elif len(items[0]) == 4:                                            # 두 줄 견주기: (삽화, 제목, 문장, 줄 이름)
+        inner = ''
+        for i in range(0, n, 2):
+            row = items[i:i + 2]
+            inner += f'<div class="cmp"><div class="rl">{row[0][3]}</div>' + ''.join(
+                f'<div class="cell"><div style="flex:0 0 {30.0 * ar(f) if ar(f) < 1.2 else 44.0:.1f}mm;">{pic(f, t)}</div><div class="icap"><b>{t}</b>{s}</div></div>' for f, t, s, _ in row) + '</div>'
     else:
         rs = [ar(f) for f, _, _ in items]; h = min(HMAX, (W - GAP * (n - 1)) / sum(rs)); tot = h * sum(rs) + GAP * (n - 1)
         inner = f'<div class="irow multi" style="width:{tot:.1f}mm;">' + ''.join(
-            f'<div style="flex:0 0 {h * r:.1f}mm;"><img src="../../content/illust/{f}.webp" alt="{html.escape(t)}"><div class="icap"><b>{t}</b>{s}</div></div>'
+            f'<div style="flex:0 0 {h * r:.1f}mm;">{pic(f, t)}<div class="icap"><b>{t}</b>{s}</div></div>'
             for (f, t, s), r in zip(items, rs)) + '</div>'
     return f'<div class="a-fig ill">\n{inner}\n<figcaption>그림 {{no}} | {cap}</figcaption>\n</div>'
 
@@ -147,7 +182,7 @@ for bk in ('book', 'book2'):
     k = t.find('\n/* ── 삽화 그림(2026-12-30)'); css.write_text((t[:k] if k >= 0 else t).rstrip() + '\n' + CSS)
 done = []
 for cid, (items, cap) in D.items():
-    for f, _, _ in items: assert (ROOT / 'content/illust' / f'{f}.webp').exists(), f
+    for f, *_ in items: assert (ROOT / 'content/illust' / f'{f}.webp').exists(), f
     p = ROOT / ('book' if cid[0] == '1' else 'book2') / 'lecture-edition' / f'L-{cid[:4]}.html'; s = p.read_text()
     i = s.index(f'<div class="a-lesson">개념 {cid[5:]}</div>'); j = s.index('<div class="a-fig', i)
     nxt = s.find('<div class="a-lesson">', i + 10); assert nxt < 0 or j < nxt, cid

@@ -77,7 +77,7 @@ for ch, items in E.items():
     p = ROOT / ('book2' if len(ch) == 4 else 'book') / f'chapter-{ch}' / 'chapter.html'; s = o = p.read_text()
     for a, b in items:
         if P + b in s: continue
-        ms = list(re.finditer(re.escape('<div class="pkey">' + P + a) + r'.*?</div>', s, re.S)); assert len(ms) == 1, (ch, a, len(ms))
-        s = s[:ms[0].start()] + '<div class="pkey">' + P + b + '</div>' + s[ms[0].end():]; n += 1
+        ms = list(re.finditer(r'(<div class="pkey"[^>]*>)' + re.escape(P + a) + r'.*?</div>', s, re.S)); assert len(ms) == 1, (ch, a, len(ms))
+        s = s[:ms[0].start()] + ms[0].group(1) + P + b + '</div>' + s[ms[0].end():]; n += 1
     if s != o: p.write_text(s)
 print('고친 한 줄 정리', n)

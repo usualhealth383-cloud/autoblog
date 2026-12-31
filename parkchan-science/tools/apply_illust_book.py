@@ -28,6 +28,11 @@ D = {
     '생물적 요인의 세 역할 — 생산자, 소비자, 분해자'),
  ('book2/chapter-2202', '4'): (55, [('2202-04-broken-eco', '사람의 활동이 바꾼 생태계', '도로가 숲을 둘로 갈라 서식지가 나뉘고, 공장의 폐수가 강을 오염시키며, 지나친 고기잡이로 물고기가 줄어든다.')],
     '평형을 깨는 인간 활동 — 서식지 파괴, 환경 오염, 남획, 외래종 유입'),
+ ('book/chapter-11', '1'): (43, [('1306-01-cell-nucleus', '핵 속에는 DNA가 풀어져 들어 있다'), ('1306-01-chromosome-to-dna', '염색체를 풀면 단백질에 감긴 DNA가 나온다')],
+    '설계도의 주소 체계 — 핵 속에 염색체가, 염색체 속에 DNA가, DNA 속에 유전자가 있다'),
+ ('book/chapter-11', '5'): (44, [('1306-05-rbc-normal-flow', '정상', '글루탐산이 든 헤모글로빈은 낱개로 흩어져 있고, 둥근 적혈구가 혈관을 매끄럽게 지난다.'),
+                                 ('1306-05-rbc-sickle-block', '낫 모양 적혈구 빈혈증', '염기 하나가 바뀌어 글루탐산 자리에 발린이 들어가면, 헤모글로빈이 막대로 엉겨 적혈구가 낫 모양이 되고 혈관을 막는다.')],
+    '낫 모양 적혈구 빈혈증 — 염기 하나의 변화가 형질까지 바꾼다'),
 }
 CSS = '''
   /* 삽화 그림(2026-12-30): 옛 그림과 같은 높이 · 그림 안에 글 없음 · 그림은 제 비율 그대로(흰 띠 없음) */
@@ -63,11 +68,19 @@ for (ch, no), (H, items, cap) in D.items():
     for it in items: assert (ROOT / 'content/illust' / f'{it[0]}.webp').exists(), it[0]
     p = ROOT / ch / 'chapter.html'; s = p.read_text()
     k = s.find('\n  /* 삽화 그림(2026-12-30)'); e = s.index('</style>')
-    s = (s[:k] if k >= 0 else s[:e].rstrip()) + CSS + s[e:]
+    fit = s.find('\n  /* 빠듯한 쪽 간격 조임'); tail = s[fit:e] if fit >= 0 else ''      # fit_pages.js 가 넣은 규칙은 살린다
+    base = s[:min(x for x in (k, fit, e) if x >= 0)].rstrip(); s = base + CSS + tail.lstrip('\n') + s[e:]
     m = None
     for mm in re.finditer(r'<figure[^>]*>(?:(?!</figure>).)*?<figcaption>그림 ' + no + r' \|.*?</figcaption>\s*</figure>', s, re.S): m = mm
     assert m, (ch, no)
     new = block(H, items, cap, no)
+    lost = [d for d in re.findall(r'<(marker|linearGradient|radialGradient|clipPath|pattern)\b[^>]*\bid="([^"]+)".*?</\1>', m.group(0), re.S)]
+    if m.group(0) != new:                                                 # 빼는 그림이 정의한 화살표를 다른 그림이 쓰면 남겨 둔다
+        rest = s[:m.start()] + s[m.end():]; keep = ''
+        for tag, i in lost:
+            if (f'#{i})' in rest or f'#{i}"' in rest) and f'id="{i}"' not in rest:
+                keep += re.search(rf'<{tag}\b[^>]*\bid="{re.escape(i)}".*?</{tag}>', m.group(0), re.S).group(0)
+        if keep: new = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{keep}</defs></svg>\n' + new
     if m.group(0) != new: s = s[:m.start()] + new + s[m.end():]; done.append(f'{ch[-4:]}-{no}')
     p.write_text(s)
 print('바꾼 그림', len(done), done)
